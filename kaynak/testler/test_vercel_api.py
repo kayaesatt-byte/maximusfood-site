@@ -701,7 +701,7 @@ def senaryo_mock_dogrudan():
     print("— B. sahte servislerin kendi davranisi (PHP testleri de buna guvenecek)")
     mock_sifirla()
     gecerli = {
-        "amount": {"currency": "EUR", "value": "24.29"}, "description": "europetaxi24 ET-260101-ABCDEF",
+        "amount": {"currency": "EUR", "value": "24.29"}, "description": "EuropaTaxi24 ET-260101-ABCDEF",
         "redirectUrl": "https://ornek.be/ok", "webhookUrl": "https://ornek.be/wh",
         "locale": "nl_BE", "method": ["bancontact", "creditcard"], "metadata": {"n": 1},
     }
@@ -937,7 +937,7 @@ def senaryo_paid():
         kontrol(h_php(t("nl", "em_paid")) in m["html"] and h_php(t("nl", "em_due")) in m["html"], "em_paid / em_due etiketleri")
         kontrol("24,29 €" in m["html"] and "97,15 €" in m["html"], "musteri e-postasinda kapora 24,29 ve kalan 97,15")
         kontrol(s.no in m["html"], "musteri e-postasinda referans")
-        kontrol(m["gonderen"]["email"] == GONDEREN and m["gonderen"]["name"] == "europetaxi24", f"gonderen: {m['gonderen']}")
+        kontrol(m["gonderen"]["email"] == GONDEREN and m["gonderen"]["name"] == "EuropaTaxi24", f"gonderen: {m['gonderen']}")
         # HTML kacisi (ad alaninda tirnak/etiket)
         kontrol("Jan &quot;J&quot; O&#039;Brien &amp; &lt;b&gt;Zn&lt;/b&gt;" in m["html"] and "<b>Zn</b>" not in m["html"],
                 "musteri e-postasi HTML kacisli olmali (tirnak/&/<b>)")
@@ -1257,7 +1257,7 @@ def senaryo_dogrulama():
     s = siparis_olustur("A", eposta="jan@voorbeeld.be\r\n")
     kontrol(s is not None and s.meta["e"] == "jan@voorbeeld.be", "sondaki satir sonu kirpilir")
     s = siparis_olustur("A", yolcu="99", buyuk="-3", kucuk="9", arac="bus")
-    kontrol(s is not None and (s.meta["p"], s.meta["g"], s.meta["s"], s.meta["c"]) == (7, 0, 4, "eco"), f"yan alanlar sinirlanir: {s.meta if s else None}")
+    kontrol(s is not None and (s.meta["p"], s.meta["g"], s.meta["s"], s.meta["c"]) == (6, 0, 4, "eco"), f"yan alanlar sinirlanir: {s.meta if s else None}")
     # 120 karakterlik adresler kabul (sinir)
     s = siparis_olustur("A", alis="Gent " + "a" * 115, varis="Brussels Airport " + "b" * 103, km="56")
     kontrol(s is not None and len(s.meta["a"]) == 120 and len(s.meta["b"]) == 120, "120 karakter adresler kabul edilir")
@@ -1882,7 +1882,7 @@ ORNEK_SIPARISLER = [
      "yolcu": 1, "buyuk": 0, "kucuk": 0, "arac": "eco", "ad": 'Jane "JJ" O\'Neil & Co <b>x</b>', "eposta": "jane@example.com", "telefon": "+44 20 7946 0958"},
     {"no": "ET-270101-ZZ9999", "dil": "tr", "alis": "Brüksel Havalimanı (Zaventem)", "varis": "Köln/Bonn Havalimanı (CGN)", "km": 230, "km_istemci": 230, "km_sunucu": 231,
      "toplam": 467.7, "kapora": 93.54, "kalan": 374.16, "tarih": "2027-01-01", "saat": "00:00", "donus_tarih": "2027-01-03", "donus_saat": "",
-     "yolcu": 7, "buyuk": 6, "kucuk": 4, "arac": "vip", "ad": "Şükrü Öztürk", "eposta": "sukru@ornek.com.tr", "telefon": "+90 532 000 00 00"},
+     "yolcu": 6, "buyuk": 6, "kucuk": 4, "arac": "vip", "ad": "Şükrü Öztürk", "eposta": "sukru@ornek.com.tr", "telefon": "+90 532 000 00 00"},
     {"no": "ET-260930-FR0001", "dil": "fr", "alis": "Bruxelles", "varis": "Paris Charles de Gaulle (CDG)", "km": 800, "km_istemci": 800, "km_sunucu": 800,
      "toplam": 1602.0, "kapora": 320.4, "kalan": 1281.6, "tarih": "2026-09-30", "saat": "12:00", "donus_tarih": "", "donus_saat": "",
      "yolcu": 4, "buyuk": 1, "kucuk": 2, "arac": "vip", "ad": "Élodie Dupont", "eposta": "elodie@exemple.fr", "telefon": "0032 493 83 98 98"},

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- ============================================================
-     europetaxi24: tek sablon. Cift suslu parantezli yer tutucular
+     EuropaTaxi24: tek sablon. Cift suslu parantezli yer tutucular
      build.py tarafindan strings.json + isletme.json degerleriyle
      doldurulur. Duzenledikten sonra: python3 kaynak/build.py
 
@@ -21,7 +21,7 @@
 <link rel="canonical" href="{{CANONICAL}}">
 {{HREFLANG_BLOKU}}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="europetaxi24">
+<meta property="og:site_name" content="EuropaTaxi24">
 <meta property="og:title" content="{{og_title}}">
 <meta property="og:description" content="{{og_desc}}">
 <meta property="og:url" content="{{CANONICAL}}">
@@ -80,7 +80,7 @@
 
 <header class="ust" id="ust">
   <div class="ust-ic">
-    <a class="marka" href="#top" aria-label="europetaxi24"><svg class="logo-svg" viewBox="0 0 704 100" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg></a>
+    <a class="marka" href="#top" aria-label="EuropaTaxi24"><svg class="logo-svg" viewBox="0 0 707 100" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg></a>
     <nav class="ana" aria-label="Site">
       <a href="#how">{{nav_how}}</a>
       <a href="#services">{{svc_title}}</a>
@@ -156,18 +156,6 @@
 
       <!-- ---------- ADIM 1: yolculuk ---------- -->
       <div class="adim acik" data-adim="1">
-        <div class="modlar" hidden role="group" aria-label="{{mode_label}}">
-          <button type="button" id="mod-km" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>{{mode_km}}</button>
-          <button type="button" id="mod-hava" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg>{{mode_airport}}</button>
-        </div>
-
-        <div class="hizli hizli--form" role="group" aria-labelledby="hizli-baslik">
-          <p class="et" id="hizli-baslik">{{quick_label}}</p>
-          <div class="hizli-liste">
-            {{HIZLI_SEKMELER}}
-          </div>
-        </div>
-
         <div class="rota">
           <label class="kutu kutu--ikon" for="f-alis">
             <svg class="i kutu-ikon" aria-hidden="true"><use href="#i-pin"/></svg>
@@ -234,12 +222,6 @@
           <p class="fiyat-meta"><span>{{price_km_label}}: <b id="p-mesafe">—</b></span><span>{{price_sure_label}}: <b id="p-sure">—</b></span></p>
           <p class="durum-satiri" id="p-durum" role="status">{{status_waiting}}</p>
           <p class="formul-satiri">{{price_formula}}</p>
-        </div>
-
-        <!-- havalimani sabit fiyat modu: hesaplayici kapanir, WhatsApp'a yonlendirir -->
-        <div class="hava-panel" id="hava-panel" hidden>
-          <p>{{airport_info}}</p>
-          <a class="btn btn--wa btn--tam" id="btn-hava-wa" href="{{WHATSAPP}}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>{{airport_wa_btn}}</a>
         </div>
 
         <button type="button" class="btn btn--amber btn--tam btn-ileri" id="btn-ileri-1">{{btn_next}}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -347,11 +329,14 @@
   </div>
 </section>
 
-<!-- ============================ GUVEN SERIDI ============================ -->
-<section class="guven" aria-label="{{trust_aria}}">
-  <ul class="guven-liste guven-liste--tek">
-    <li><b class="sayi">{{trust_1_n}}</b><span>{{trust_1_l}}</span></li>
-  </ul>
+<!-- ============================ HAVALIMANI SABIT FIYAT (sayfa ustu) ============================ -->
+<section class="hava" id="airport" aria-labelledby="hava-baslik">
+  <div class="dar">
+    <div class="bolum-baslik"><h2 id="hava-baslik">{{air_title}}</h2><p>{{air_sub}}</p></div>
+    <div class="hava-izgara">
+      {{HIZLI_SEKMELER}}
+    </div>
+  </div>
 </section>
 
 <!-- ============================ NASIL CALISIR ============================ -->
@@ -378,7 +363,7 @@
       </li>
       <li class="kart-adim">
         <div class="gorsel gorsel--sahne">
-          <div class="levha-kart"><small>europetaxi24</small><b>M. Janssen</b><span>{{NASIL_B}}</span></div>
+          <div class="levha-kart"><small>EuropaTaxi24</small><b>M. Janssen</b><span>{{NASIL_B}}</span></div>
         </div>
         <h3><span class="no">2.</span> {{how2_t}}</h3><p>{{how2_d}}</p>
       </li>
@@ -608,9 +593,8 @@
 <footer class="alt">
   <div class="alt-izgara">
     <div class="alt-marka">
-      <a class="marka" href="#top" aria-label="europetaxi24"><svg class="logo-svg" viewBox="0 0 704 100" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg></a>
+      <a class="marka" href="#top" aria-label="EuropaTaxi24"><svg class="logo-svg" viewBox="0 0 707 100" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg></a>
       <p class="aciklama">{{footer_desc}}</p>
-      <ul class="ulkeler ulkeler--koyu" aria-label="{{service_note}}">{{ULKE_CHIPS}}</ul>
     </div>
     <details class="alt-grup" open>
       <summary>{{nav_contact}}<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>

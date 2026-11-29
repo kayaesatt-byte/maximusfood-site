@@ -109,7 +109,7 @@ YER_ULKE = {
 ULKE_SIRASI = ("NL", "FR", "DE", "LU")   # zone_data sinir_otesi sirasi
 
 # Arac filosu (sartname): kod -> (marka, model) ; kapasite mesafe-verisi.json 'araclar'
-ARAC_MARKA = {"eco": ("Tesla", "Model 3"), "wagon": (None, None), "vip": ("Mercedes-Benz", "Vito")}
+ARAC_MARKA = {"eco": ("Tesla", "Model 3"), "wagon": ("Tesla", "Model Y"), "vip": ("Kia", "PV5")}
 
 _TUM_GUNLER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 _ULKE_ADI_ANAHTAR = "ulke_{}"
@@ -319,7 +319,7 @@ def _araclar(dil, ctx):
     s = _s(dil, ctx)
     araclar = ctx["veri"]["araclar"]
     liste = []
-    adlar = {"eco": s["veh_eco_model"], "wagon": s["veh_wagon_name"], "vip": s["veh_vip_model"]}
+    adlar = {"eco": s["veh_eco_name"], "wagon": s["veh_wagon_name"], "vip": s["veh_vip_name"]}
     for kod in ("eco", "wagon", "vip"):
         a = araclar[kod]
         marka, model = ARAC_MARKA[kod]

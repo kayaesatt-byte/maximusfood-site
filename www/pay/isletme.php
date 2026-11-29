@@ -3,7 +3,7 @@
 // OTOMATIK URETILDI — elle duzenlemeyin; kaynak dosyayi degistirip build.py calistirin.
 return json_decode(<<<'VERI'
 {
- "marka": "europetaxi24",
+ "marka": "EuropaTaxi24",
  "slogan": "Your Ride, Our Priority",
  "unvan": "CAN COMPANY",
  "kdv": "BE 1016.219.906",

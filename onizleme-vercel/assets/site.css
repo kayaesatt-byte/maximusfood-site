@@ -106,7 +106,7 @@ h3{font-size:1.28rem;line-height:1.2;font-weight:700;letter-spacing:-.015em}
 .ust.kaydi{border-bottom-color:var(--line);box-shadow:0 8px 24px -18px rgba(18,17,16,.35)}
 .ust-ic{max-width:1304px;margin-inline:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;min-height:64px}
 .marka{display:inline-flex;align-items:center;color:var(--ink);text-decoration:none;flex:none}
-.logo-svg{display:block;height:26px;width:auto;aspect-ratio:704/100}
+.logo-svg{display:block;height:26px;width:auto;aspect-ratio:707/100}
 .ana{display:none}
 .ust-sag{margin-left:auto;display:flex;align-items:center;gap:10px}
 .ust-cta{display:none;min-height:46px;padding:0 20px;border-radius:14px;font-size:.98rem}
@@ -182,16 +182,10 @@ h3{font-size:1.28rem;line-height:1.2;font-weight:700;letter-spacing:-.015em}
 .adim.acik{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;animation:adimGir .35s var(--ease)}
 
 /* mod secici (segmentli) */
-.modlar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg-2);border-radius:16px}
-.modlar > *{min-width:0}
-.modlar button{overflow-wrap:anywhere;hyphens:auto;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 8px;border:0;border-radius:12px;background:transparent;
   font-size:.88rem;font-weight:700;color:var(--ink-2);line-height:1.15}
-.modlar button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.modlar .i{width:18px;height:18px}
 
 /* hizli rotalar: dar ekranda formun icinde, genis ekranda hero metninin altinda */
 .hizli{display:grid;gap:6px;min-width:0}
-.hizli--hero{display:none}
 .hizli-liste{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px;scroll-snap-type:x proximity}
 .hizli-liste::-webkit-scrollbar{display:none}
 .hizli-sekme{flex:none;display:grid;gap:2px;text-align:left;padding:9px 14px;border:1.5px solid var(--line-2);border-radius:16px;background:#fff;scroll-snap-align:start}
@@ -259,7 +253,6 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 .durum-satiri.hata{color:var(--hata);font-weight:600}
 .formul-satiri{font-size:.76rem;color:var(--soluk)}
 .fiyat-panel.guncel{animation:fiyatPop .8s var(--ease)}
-.hava-panel{display:grid;gap:14px;padding:16px;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--bg);font-size:.95rem;color:var(--ink-2)}
 
 /* arac secimi */
 .grup{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -512,13 +505,6 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 @media (min-width:900px){
   .hero{margin-inline:auto;max-width:1304px}
   .hero-ic{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:48px;align-items:start;padding:56px 48px 48px}
-  .hizli--hero{display:grid;margin-top:6px;color:#fff}
-  .hizli--hero .et{color:rgba(255,255,255,.75)}
-  .hizli--hero .hizli-liste{margin-inline:0;padding-inline:0;flex-wrap:wrap;overflow:visible}
-  .hizli--hero .hizli-sekme{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff}
-  .hizli--hero .hizli-sekme:hover{border-color:#fff}
-  .hizli--hero .hs-yol .i{color:rgba(255,255,255,.7)}
-  .hizli--form{display:none}
   .hero-alt{font-size:1.14rem}
   .ikili--yan{grid-template-columns:1fr 1fr}
   .ikili--yan .sayac{display:grid;gap:4px}
@@ -566,8 +552,7 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
   .fiyat-detay{grid-template-columns:1fr}
 }
 @media (max-width:420px){
-  .modlar .i{display:none}
-}
+  }
 @media (max-width:379px){
   .logo-svg{height:23px}
   .dil-menu summary{padding:0 9px}
@@ -599,7 +584,6 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 }
 
 /* Musteri yorumlari */
-.modlar[hidden]{display:none}
 .guven-liste--tek{grid-template-columns:1fr}
 @media (min-width:760px){.guven-liste--tek{grid-template-columns:minmax(0,320px)}}
 .yorum-izgara{display:grid;gap:12px}
@@ -611,3 +595,11 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 .yorum figcaption span{color:var(--ink-2);font-size:.82rem}
 @media (min-width:760px){.yorum-izgara{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1080px){.yorum-izgara{grid-template-columns:repeat(3,1fr)}}
+
+/* Havalimani sabit fiyat kartlari (hero altinda) */
+.hava{padding-block:clamp(36px,6vw,64px) 0}
+.hava-izgara{display:grid;gap:10px}
+.hava-kart{width:100%;padding:16px 18px;border-radius:var(--r-m)}
+.hava-kart .hs-yol{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:700}
+.hava-kart .hs-fiyat{font-size:1.5rem;letter-spacing:-.02em}
+@media (min-width:760px){.hava-izgara{grid-template-columns:repeat(3,1fr)}}

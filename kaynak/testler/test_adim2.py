@@ -135,7 +135,7 @@ for yer_tutucu in ["{{CANONICAL}}", "{{HREFLANG_BLOKU}}", "{{OG_LOCALE_ALT_BLOKU
                    "{{meta_title}}", "{{meta_desc}}", "{{og_title}}", "{{og_desc}}"]:
     kontrol(yer_tutucu in sablon, f"template.html {yer_tutucu} yer tutucusu kalmali")
 # Mevcut kimlikler/nitelikler (tarayici testi + mantik buna dayanir)
-KIMLIKLER = ["f-alis", "f-varis", "btn-swap", "mod-km", "mod-hava", "fiyat-panel", "hava-panel", "btn-hava-wa",
+KIMLIKLER = ["f-alis", "f-varis", "btn-swap", "fiyat-panel",
              "p-fiyat", "p-kapora", "p-kalan", "p-mesafe", "p-sure", "p-durum", "f-tarih", "f-saat", "f-donus",
              "donus-alani", "f-donus-tarih", "f-donus-saat", "s-yolcu", "s-buyuk", "s-kucuk", "f-ad", "f-eposta",
              "f-telefon", "f-iptal", "hata-kutu", "btn-ileri-1", "btn-ileri-2", "ozet", "o-alis", "btn-online", "btn-wa",
@@ -149,7 +149,7 @@ for dil, h in sayfalar.items():
                       (r'class="adim acik" data-adim="1"', "sihirbaz adim 1"),
                       (r'class="adim" data-adim="3"', "sihirbaz adim 3"),
                       (r'class="chip[^"]*" href="#rezervasyon" data-alis="gent" data-varis="bru"', ".chip[data-alis][data-varis]"),
-                      (r'class="hizli-sekme" data-alis="brussels" data-varis="crl"', "hizli baslat sekmesi")]:
+                      (r'class="hizli-sekme hava-kart" data-alis="brussels" data-varis="crl"', "hizli baslat sekmesi")]:
         kontrol(re.search(kalip, h) is not None, f"[{dil}] {ad} eksik")
     for d2 in DILLER:
         kontrol(f'href="/{d2}/" data-dil="{d2}"' in h, f"[{dil}] a[data-dil={d2}] dil baglantisi eksik")

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""europetaxi24 logosu: assets/logo.svg + logo-ic.svg (sablona gomulen, currentColor) uretir.
+"""EuropaTaxi24 logosu: assets/logo.svg + logo-ic.svg (sablona gomulen, currentColor) uretir.
 Yazi, Archivo (wght 800) govde cizgilerinden SVG yoluna cevrilir: yazi tipi olmadan da ayni gorunur.
 Calistir: python3 kaynak/gorsel-kaynak/logo_uret.py"""
 from pathlib import Path
@@ -47,7 +47,7 @@ def isaret(x=0, y=0, boy=100):
 
 H = 44            # buyuk harf yuksekligi
 G, CH, PAD = 118, 62, 16   # metin baslangici, "24" rozet yuksekligi, rozet ic bosluk
-yol_ana, x_son = yaz("EUROPETAXI", G, 70, H)
+yol_ana, x_son = yaz("EUROPATAXI", G, 70, H)
 w24 = yer("24", H)
 cx = x_son + 14
 yol_24, _ = yaz("24", cx + PAD, 70, H)
@@ -55,7 +55,7 @@ cw = w24 + 2 * PAD
 genislik = cx + cw + 4
 
 
-def kilit(renk_metin, cls="", etiket="europetaxi24"):
+def kilit(renk_metin, cls="", etiket="EuropaTaxi24"):
     return (f'<svg {cls}xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {genislik:.0f} 100" role="img" aria-label="{etiket}">'
             f'{isaret(0, 0, 100)}'
             f'<path d="{yol_ana}" fill="{renk_metin}"/>'

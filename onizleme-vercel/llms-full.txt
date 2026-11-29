@@ -1,9 +1,9 @@
-# europetaxi24 (full text)
+# EuropaTaxi24 (full text)
 
-> Full text of https://europetaxi24.be in French (Belgium), Dutch (Belgium), English and Turkish. europetaxi24 is a taxi and airport transfer service based in Zaventem, Belgium, operated by CAN COMPANY (VAT BE 1016.219.906). Last updated: 2026-11-13.
+> Full text of https://europetaxi24.be in French (Belgium), Dutch (Belgium), English and Turkish. EuropaTaxi24 is a taxi and airport transfer service based in Zaventem, Belgium, operated by CAN COMPANY (VAT BE 1016.219.906). Last updated: 2026-11-29.
 
 ## Company facts (language independent)
-- Trading name: europetaxi24. Legal entity: CAN COMPANY. VAT: BE 1016.219.906.
+- Trading name: EuropaTaxi24. Legal entity: CAN COMPANY. VAT: BE 1016.219.906.
 - Business address: Excelsiorlaan 31, 1930 Zaventem, Belgium.
 - Phone and WhatsApp: +32 493 83 98 98 (https://wa.me/32493839898). Email: Europataxisrl@gmail.com.
 - Price formula: €10 base fare + €1.99 per kilometre. Deposit 20% online, balance to the driver.
@@ -12,23 +12,23 @@
 ## Français (fr-BE): https://europetaxi24.be/fr/
 
 ### Taxi & transfert aéroport · Belgique et Benelux
-Votre taxi dans le Benelux, au prix fixé d'avance. Indiquez votre départ et votre destination : le prix exact s'affiche immédiatement. Acompte de 20 % en ligne, le reste au chauffeur. Belgique, Pays-Bas, Luxembourg, France, Allemagne, 7j/7.
+Votre taxi dans le Benelux, au prix fixé d'avance. Indiquez votre départ et votre destination : le prix exact s'affiche immédiatement. Acompte de 20 % en ligne, le reste au chauffeur. 7j/7, partout où vous voulez aller.
 
 ### Comment ça marche
 - Indiquez votre trajet: Départ, arrivée, date : le prix exact s'affiche immédiatement.
 - Réservez en 2 minutes: Acompte de 20 % en ligne ou confirmation directe par WhatsApp.
 - Voyagez l'esprit libre: Votre chauffeur est là à l'heure. Le solde se règle dans la voiture.
 
-### Pourquoi europetaxi24
+### Pourquoi EuropaTaxi24
 - Prix fixe, zéro surprise: Le prix affiché à la réservation est celui que vous payez. Pas de compteur qui tourne.
 - Disponible jour et nuit: Vols matinaux, arrivées tardives : nous roulons 7j/7, 24h/24.
 - Aéroports et longue distance: Zaventem, Charleroi, Schiphol, Paris, Cologne : transferts en Belgique, au Benelux et au-delà.
 - Chauffeurs professionnels: Chauffeurs agréés et véhicules récents, assurés et bien entretenus.
 
 ### Notre flotte
-- Économie: Tesla Model 3 (4 passagers · 2 grandes + 2 petites valises)
-- Break: Grand volume de coffre (4 passagers · 4 grandes + 2 petites valises)
-- Business / VIP Van: Mercedes Vito (7 passagers · 6 grandes + 4 petites valises)
+- Tesla Model 3: Économie (4 passagers · 2 grandes + 2 petites valises)
+- Tesla Model Y: SUV électrique, grand coffre (4 passagers · 4 grandes + 2 petites valises)
+- Kia PV5: Van électrique (6 passagers · 6 grandes + 4 petites valises)
 
 ### Trajets populaires
 Prix calculés avec notre formule : 10 € + 1,99 € par km.
@@ -46,7 +46,7 @@ Prix calculés avec notre formule : 10 € + 1,99 € par km.
 | Bruges → Brussels Airport (Zaventem) | 107 km | 222,93 € | 44,59 € | 178,34 € |
 | Liège → Brussels Airport (Zaventem) | 90 km | 189,10 € | 37,82 € | 151,28 € |
 
-### Zones desservies : Belgique et pays voisins
+### Zones de service : Belgique et pays voisins
 Prix indicatifs au départ du centre de Bruxelles, calculés avec notre formule (10 € + 1,99 € par km). Le prix exact de votre trajet s'affiche à la réservation.
 - Transferts aéroport: Brussels Airport (Zaventem) (13 km, 35,87 €); Aéroport de Charleroi (CRL) (55 km, 119,45 €); Aéroport d'Eindhoven (EIN) (118 km, 244,82 €); Amsterdam Schiphol (AMS) (193 km, 394,07 €); Aéroport de Cologne/Bonn (CGN) (230 km, 467,70 €); Paris Charles de Gaulle (CDG) (283 km, 573,17 €); Paris Orly (ORY) (322 km, 650,78 €)
 - Villes en Belgique: Louvain (27 km, 63,73 €); Malines (27 km, 63,73 €); Anvers (45 km, 99,55 €); Gand (56 km, 121,44 €); Namur (64 km, 137,36 €); Mons (67 km, 143,33 €); Hasselt (83 km, 175,17 €); Courtrai (90 km, 189,10 €); Bruges (100 km, 209,00 €); Liège (100 km, 209,00 €); Ostende (114 km, 236,86 €)
@@ -74,7 +74,7 @@ Aux aéroports, l'attente est gratuite pendant 60 minutes après l'atterrissage.
 Oui : Allemagne, France, Luxembourg et Pays-Bas. Paris, Amsterdam, Cologne ou Schiphol, le prix se calcule de la même façon.
 
 **Combien de passagers et de bagages ?**
-Jusqu'à 7 passagers et 6 grandes valises avec notre Mercedes Vito. Pour 4 passagers ou moins, la Tesla Model 3 ou le break suffit.
+Jusqu'à 6 passagers et 6 grandes valises avec notre Kia PV5. Pour 4 passagers ou moins, la Tesla Model 3 ou la Tesla Model Y suffit.
 
 **Combien coûte un taxi de Bruxelles à l'aéroport de Zaventem (BRU) ?**
 Du centre de Bruxelles à Brussels Airport (Zaventem), le transfert aéroport fait environ 13 km, soit 35,87 € au tarif kilométrique (10 € + 1,99 € par km). Depuis Gand (environ 56 km), comptez 121,44 €. Le prix confirmé à la réservation est définitif ; pour le forfait aéroport, demandez le prix du jour par WhatsApp. Acompte de 20 % en ligne, le reste au chauffeur.
@@ -89,30 +89,30 @@ Oui, nous roulons 7j/7 et 24h/24, y compris pour les vols matinaux et les arriv�
 Nous roulons vers l'Allemagne, la France, le Luxembourg et les Pays-Bas avec la même formule (10 € + 1,99 € par km). Au départ de Bruxelles : Amsterdam Schiphol, environ 193 km, soit 394,07 € ; Paris, environ 315 km, soit 636,85 €. Le prix exact s'affiche avant de réserver.
 
 ### Informations société
-europetaxi24 est un service de CAN COMPANY, TVA BE 1016.219.906.
+EuropaTaxi24 est un service de CAN COMPANY, TVA BE 1016.219.906.
 E-mail: Europataxisrl@gmail.com · Téléphone: +32 493 83 98 98
 CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium
 
 ## Nederlands (nl-BE): https://europetaxi24.be/nl/
 
 ### Taxi & luchthavenvervoer · België en Benelux
-Uw taxi in de Benelux, met vaste prijs op voorhand. Geef uw vertrek- en aankomstadres in en u ziet meteen de exacte prijs. Voorschot van 20 % online, de rest betaalt u aan de chauffeur. België, Nederland, Luxemburg, Frankrijk, Duitsland, 7 dagen op 7.
+Uw taxi in de Benelux, met vaste prijs op voorhand. Geef uw vertrek- en aankomstadres in en u ziet meteen de exacte prijs. Voorschot van 20 % online, de rest betaalt u aan de chauffeur. 7 dagen op 7, overal waar u naartoe wilt.
 
 ### Zo werkt het
 - Geef uw rit in: Vertrek, aankomst, datum: de exacte prijs verschijnt meteen.
 - Reserveer in 2 minuten: Voorschot van 20 % online of rechtstreeks bevestigen via WhatsApp.
 - Reis zonder zorgen: Uw chauffeur staat op tijd klaar. De rest betaalt u in de wagen.
 
-### Waarom europetaxi24
+### Waarom EuropaTaxi24
 - Vaste prijs, geen verrassingen: De prijs bij de reservering is de prijs die u betaalt. Geen draaiende teller.
 - Dag en nacht beschikbaar: Vroege vluchten, late aankomsten: wij rijden 7 dagen op 7, dag en nacht.
 - Luchthavens en lange afstand: Zaventem, Charleroi, Schiphol, Parijs, Keulen: ritten in België, de Benelux en daarbuiten.
 - Professionele chauffeurs: Vergunde chauffeurs en recente, verzekerde en goed onderhouden wagens.
 
 ### Onze vloot
-- Economy: Tesla Model 3 (4 passagiers · 2 grote + 2 kleine koffers)
-- Break: Extra grote koffer (4 passagiers · 4 grote + 2 kleine koffers)
-- Business / VIP Van: Mercedes Vito (7 passagiers · 6 grote + 4 kleine koffers)
+- Tesla Model 3: Economy (4 passagiers · 2 grote + 2 kleine koffers)
+- Tesla Model Y: Elektrische SUV, grote koffer (4 passagiers · 4 grote + 2 kleine koffers)
+- Kia PV5: Elektrische van (6 passagiers · 6 grote + 4 kleine koffers)
 
 ### Populaire ritten
 Prijzen volgens onze formule: 10 € + 1,99 € per km.
@@ -158,7 +158,7 @@ Op de luchthaven wachten we gratis tot 60 minuten na de landing. Op andere adres
 Ja: Duitsland, Frankrijk, Luxemburg en Nederland. Of het nu Parijs, Amsterdam, Keulen of Schiphol is, de prijs wordt op dezelfde manier berekend.
 
 **Hoeveel passagiers en bagage kunnen mee?**
-Tot 7 passagiers en 6 grote koffers met onze Mercedes Vito. Voor 4 passagiers of minder volstaat de Tesla Model 3 of de break.
+Tot 6 passagiers en 6 grote koffers met onze Kia PV5. Voor 4 passagiers of minder volstaat de Tesla Model 3 of de Tesla Model Y.
 
 **Wat kost een luchthaventransfer van Brussel naar Brussels Airport (Zaventem, BRU)?**
 Van Brussel-centrum naar Brussels Airport (Zaventem) is het luchthavenvervoer ongeveer 13 km, of 35,87 € volgens het kilometertarief (10 € + 1,99 € per km). Vanuit Gent (ongeveer 56 km) betaalt u 121,44 €. De prijs die bij de reservering wordt bevestigd, is definitief; voor de vaste luchthavenprijs vraagt u de dagprijs via WhatsApp. Voorschot van 20 % online, de rest aan de chauffeur.
@@ -173,30 +173,30 @@ Ja, wij rijden 7 dagen op 7 en 24 uur op 24, ook voor vroege vluchten en late aa
 Wij rijden naar Duitsland, Frankrijk, Luxemburg en Nederland met dezelfde formule (10 € + 1,99 € per km). Vanuit Brussel: Amsterdam Schiphol is ongeveer 193 km, dus 394,07 €; Parijs is ongeveer 315 km, dus 636,85 €. De exacte prijs ziet u voordat u boekt.
 
 ### Bedrijfsgegevens
-europetaxi24 is een dienst van CAN COMPANY, BTW BE 1016.219.906.
+EuropaTaxi24 is een dienst van CAN COMPANY, BTW BE 1016.219.906.
 E-mail: Europataxisrl@gmail.com · Telefoon: +32 493 83 98 98
 CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium
 
 ## English (en): https://europetaxi24.be/en/
 
 ### Taxi & airport transfers · Belgium and Benelux
-Your taxi across the Benelux, priced before you ride. Enter your pickup and drop-off address and see the exact price instantly. Pay a 20% deposit online; the rest goes to your driver. Belgium, the Netherlands, Luxembourg, France and Germany, every day.
+Your taxi across the Benelux, priced before you ride. Enter your pickup and drop-off address and see the exact price instantly. Pay a 20% deposit online; the rest goes to your driver. Every day, wherever you want to go.
 
 ### How it works
 - Enter your trip: Pickup, drop-off, date: your exact price appears instantly.
 - Book in 2 minutes: Pay a 20% deposit online or confirm directly on WhatsApp.
 - Travel with peace of mind: Your driver arrives on time. The rest is paid in the car.
 
-### Why europetaxi24
+### Why EuropaTaxi24
 - Fixed price, zero surprises: The price you see at booking is the price you pay. No running meter.
 - Available day and night: Early flights, late arrivals: we're on the road 24/7.
 - Airports and long distance: Zaventem, Charleroi, Schiphol, Paris, Cologne: transfers across Belgium, the Benelux and beyond.
 - Professional drivers: Licensed drivers and modern, insured, well-maintained vehicles.
 
 ### Our fleet
-- Economy: Tesla Model 3 (4 passengers · 2 large + 2 small bags)
-- Station Wagon: Extra-large boot (4 passengers · 4 large + 2 small bags)
-- Business / VIP Van: Mercedes Vito (7 passengers · 6 large + 4 small bags)
+- Tesla Model 3: Economy (4 passengers · 2 large + 2 small bags)
+- Tesla Model Y: Electric SUV, large boot (4 passengers · 4 large + 2 small bags)
+- Kia PV5: Electric van (6 passengers · 6 large + 4 small bags)
 
 ### Popular routes
 Prices follow our formula: €10 + €1.99 per km.
@@ -242,7 +242,7 @@ At airports, waiting is free for 60 minutes after landing. At other addresses, t
 Yes: Germany, France, Luxembourg and the Netherlands. Paris, Amsterdam, Cologne or Schiphol, the price is calculated the same way.
 
 **How many passengers and bags fit?**
-Up to 7 passengers and 6 large suitcases in our Mercedes Vito. For 4 passengers or fewer, the Tesla Model 3 or the station wagon is plenty.
+Up to 6 passengers and 6 large suitcases in our Kia PV5. For 4 passengers or fewer, the Tesla Model 3 or the Tesla Model Y is plenty.
 
 **How much is a taxi from Brussels to Brussels Airport (Zaventem, BRU)?**
 From central Brussels to Brussels Airport (Zaventem), the airport transfer is about 13 km, so €35.87 at the per-kilometre rate (€10 + €1.99 per km). From Ghent (about 56 km) it is €121.44. The price confirmed at booking is final; for the fixed airport price, ask for today's price on WhatsApp. Pay a 20% deposit online and the rest to the driver.
@@ -257,30 +257,30 @@ Yes, we are available every day, 24 hours a day, including for early flights and
 We drive to Germany, France, Luxembourg and the Netherlands with the same formula (€10 + €1.99 per km). From Brussels: Amsterdam Schiphol is about 193 km, so €394.07; Paris is about 315 km, so €636.85. The exact price is shown before you book.
 
 ### Company details
-europetaxi24 is a service of CAN COMPANY, VAT BE 1016.219.906.
+EuropaTaxi24 is a service of CAN COMPANY, VAT BE 1016.219.906.
 Email: Europataxisrl@gmail.com · Phone: +32 493 83 98 98
 CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium
 
 ## Türkçe (tr): https://europetaxi24.be/tr/
 
 ### Taksi & havalimanı transferi · Belçika ve Benelüks
-Benelüks'te taksiniz, fiyatı baştan belli. Nereden nereye gideceğinizi yazın, kesin fiyatı anında görün. %20 kaporayı online ödeyin, kalanı şoföre verin. Belçika, Hollanda, Lüksemburg, Fransa ve Almanya, her gün.
+Benelüks'te taksiniz, fiyatı baştan belli. Nereden nereye gideceğinizi yazın, kesin fiyatı anında görün. %20 kaporayı online ödeyin, kalanı şoföre verin. Her gün, gitmek istediğiniz her yere.
 
 ### Nasıl çalışır
 - Yolculuğunuzu girin: Alış, varış, tarih: kesin fiyat anında ekranda.
 - 2 dakikada ayırtın: %20 kaporayı online ödeyin ya da doğrudan WhatsApp'tan onaylayın.
 - İçiniz rahat yolculuk edin: Şoförünüz saatinde kapınızda. Kalan tutar araçta ödenir.
 
-### Neden europetaxi24
+### Neden EuropaTaxi24
 - Sabit fiyat, sürpriz yok: Rezervasyonda gördüğünüz fiyat, ödeyeceğiniz fiyattır. İşleyen taksimetre yok.
 - Gece gündüz hizmet: Sabah uçuşları, gece varışları: her gün 7/24 yoldayız.
 - Havalimanı ve uzun mesafe: Zaventem, Charleroi, Schiphol, Paris, Köln: Belçika, Benelüks ve ötesine transfer.
 - Profesyonel şoförler: Lisanslı şoförler; yeni, sigortalı ve bakımlı araçlar.
 
 ### Filomuz
-- Ekonomi: Tesla Model 3 (4 yolcu · 2 büyük + 2 küçük valiz)
-- Station Wagon: Ekstra geniş bagaj (4 yolcu · 4 büyük + 2 küçük valiz)
-- Business / VIP Van: Mercedes Vito (7 yolcu · 6 büyük + 4 küçük valiz)
+- Tesla Model 3: Ekonomi (4 yolcu · 2 büyük + 2 küçük valiz)
+- Tesla Model Y: Elektrikli SUV, geniş bagaj (4 yolcu · 4 büyük + 2 küçük valiz)
+- Kia PV5: Elektrikli van (6 yolcu · 6 büyük + 4 küçük valiz)
 
 ### Popüler rotalar
 Fiyatlar formülümüzle hesaplanır: 10 € + km başına 1,99 €.
@@ -326,7 +326,7 @@ Havalimanlarında iniş sonrası 60 dakika bekleme ücretsizdir. Diğer adresler
 Evet: Almanya, Fransa, Lüksemburg ve Hollanda. Paris, Amsterdam, Köln veya Schiphol; fiyat aynı şekilde hesaplanır.
 
 **Kaç yolcu ve valiz sığar?**
-Mercedes Vito'muz en fazla 7 yolcu ve 6 büyük valiz alır. 4 yolcu ve altı için Tesla Model 3 veya station wagon yeterlidir.
+Kia PV5'imiz en fazla 6 yolcu ve 6 büyük valiz alır. 4 yolcu ve altı için Tesla Model 3 veya Tesla Model Y yeterlidir.
 
 **Brüksel'den Brüksel Havalimanı'na (Zaventem, BRU) transfer ne kadar tutar?**
 Brüksel merkezinden Brussels Airport'a (Zaventem) havalimanı transferi yaklaşık 13 km'dir; kilometre tarifesiyle (10 € + km başına 1,99 €) 35,87 € tutar. Gent'ten (yaklaşık 56 km) 121,44 € tutar. Rezervasyonda onaylanan fiyat kesindir; havalimanı sabit fiyatı için günün fiyatını WhatsApp'tan sorabilirsiniz. %20 kaporayı online ödersiniz, kalanı şoföre verirsiniz.
@@ -341,6 +341,6 @@ Evet, her gün 7/24 hizmet veriyoruz; sabah erken uçuşlar ve geç saatteki var
 Almanya, Fransa, Lüksemburg ve Hollanda'ya aynı formülle (10 € + km başına 1,99 €) gidiyoruz. Brüksel çıkışlı örnekler: Amsterdam Schiphol yaklaşık 193 km, 394,07 €; Paris yaklaşık 315 km, 636,85 €. Kesin fiyat rezervasyondan önce görüntülenir.
 
 ### Şirket bilgileri
-europetaxi24, CAN COMPANY şirketinin hizmetidir; KDV no BE 1016.219.906.
+EuropaTaxi24, CAN COMPANY şirketinin hizmetidir; KDV no BE 1016.219.906.
 E-posta: Europataxisrl@gmail.com · Telefon: +32 493 83 98 98
 CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium

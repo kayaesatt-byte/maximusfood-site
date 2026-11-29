@@ -10,7 +10,7 @@
 //    ad 2-80, e-posta ASCII <=100 (yerel kisim <=64, TLD >=2 harf, IP-literal/tirnak yok),
 //    telefon >=8 rakam ve <=25 karakter, km tam sayi 1..800 (bas sifir/ondalik/us yok)
 //  * tarih gecerli takvim gunu ve Europe/Brussels'e gore bugun..+365 gun; saat HH:MM; donus >= gidis ve <= +365
-//  * yolcu 1-7 / buyuk 0-6 / kucuk 0-4 sinirlanir (hata vermez); arac eco|wagon|vip (aksi eco); dil fr|nl|en|tr (aksi fr)
+//  * yolcu 1-6 / buyuk 0-6 / kucuk 0-4 sinirlanir (hata vermez); arac eco|wagon|vip (aksi eco); dil fr|nl|en|tr (aksi fr)
 //  * DIZI ve TEKRAR EDEN alanlar (alis[]=x, alis=a&alis=b, ad[k]=..) reddedilir
 //  * regex'lerde `$` yerine `\z` (sondaki satir sonu kabul edilmez)
 // Ham istek govdesi kendimiz cozulur (php://input): PHP'nin $_POST'u tekrar eden alanlarda sessizce SON degeri
@@ -326,7 +326,7 @@ function girdi_dogrula(array $ham, ?\DateTimeInterface $simdi = null): array
             'saat' => $saat,
             'donus_tarih' => $donusTarih,
             'donus_saat' => $donusSaat,
-            'yolcu' => girdi_sinirla($al('yolcu'), 1, 7, 1),
+            'yolcu' => girdi_sinirla($al('yolcu'), 1, 6, 1),
             'buyuk' => girdi_sinirla($al('buyuk'), 0, 6, 0),
             'kucuk' => girdi_sinirla($al('kucuk'), 0, 4, 0),
             'arac' => in_array($arac, ['eco', 'wagon', 'vip'], true) ? $arac : 'eco',

@@ -2174,8 +2174,8 @@
    "alan": "yolcu",
    "deger": "99",
    "gecerli": true,
-   "sebep": "99 -> 7",
-   "temiz": 7
+   "sebep": "99 -> 6",
+   "temiz": 6
   },
   {
    "alan": "yolcu",
@@ -2188,8 +2188,8 @@
    "alan": "yolcu",
    "deger": "7",
    "gecerli": true,
-   "sebep": "7",
-   "temiz": 7
+   "sebep": "7 -> 6 (ust sinir)",
+   "temiz": 6
   },
   {
    "alan": "buyuk",

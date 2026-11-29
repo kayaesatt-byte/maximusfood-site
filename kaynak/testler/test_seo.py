@@ -290,7 +290,7 @@ kontrol("voorschot" in nl_tum, "NL: 'voorschot' (Flaman) kullanilmali")
 nl_birlesik = " ".join(birlesik["nl"].values()).lower()
 kontrol("kredietkaart" in nl_birlesik and "voorschot" in nl_birlesik and "instapgeld" in nl_birlesik
         and "aanbetaling" not in nl_birlesik, "NL birlesik metin: kredietkaart/voorschot/instapgeld var, aanbetaling yok")
-kontrol("break" in nl_birlesik and "luchthavenvervoer" in nl_birlesik, "NL: break/luchthavenvervoer beklenir")
+kontrol("luchthavenvervoer" in nl_birlesik, "NL: luchthavenvervoer beklenir")
 kontrol("aanbetaling" not in HAVUZ["llms-full.txt"].lower(), "llms-full: 'aanbetaling' yok olmali")
 nl_llms = LLMS_FULL[LLMS_FULL.index("## Nederlands"):LLMS_FULL.index("## English")]
 kontrol("kredietkaart" in nl_llms and "voorschot" in nl_llms, "llms-full NL blogu kredietkaart+voorschot icermeli")
@@ -484,8 +484,8 @@ for d in DILLER:
 
     # filo
     filo = isl["owns"]
-    kontrol([c["vehicleSeatingCapacity"] for c in filo] == [4, 4, 7], f"[{d}] filo kapasiteleri 4/4/7")
-    kontrol(filo[0]["name"] == "Tesla Model 3" and filo[2]["name"] == "Mercedes Vito", f"[{d}] filo adlari")
+    kontrol([c["vehicleSeatingCapacity"] for c in filo] == [4, 4, 6], f"[{d}] filo kapasiteleri 4/4/6")
+    kontrol(filo[0]["name"] == "Tesla Model 3" and filo[1]["name"] == "Tesla Model Y" and filo[2]["name"] == "Kia PV5", f"[{d}] filo adlari")
 
     # teklifler: KESIN tablodan yeniden hesaplanan fiyatlarla esit
     teklifler = {o["@id"]: o for o in isl["makesOffer"]}
@@ -650,7 +650,7 @@ for d in DILLER:
 for parca in ("€10", "€1.99", "per kilometre", isletme["telefon"], isletme["eposta"], isletme["adres"],
               isletme["kdv"], isletme["unvan"], isletme["whatsapp"], "24/7", f"Last updated: {BUGUN}",
               "60 minutes", "15 minutes", "€0.50", "24 hours", "Bancontact", "Apple Pay", "20%",
-              "Tesla Model 3", "Mercedes Vito", ALAN + "/llms-full.txt", ALAN + "/sitemap.xml"):
+              "Tesla Model 3", "Kia PV5", ALAN + "/llms-full.txt", ALAN + "/sitemap.xml"):
     kontrol(parca in LLMS, f"llms.txt '{parca}' icermeli")
 kontrol(len(LLMS.encode("utf-8")) <= 20 * 1024, f"llms.txt {len(LLMS.encode('utf-8'))} bayt > 20KB")
 kontrol(len(LLMS_FULL.encode("utf-8")) <= 80 * 1024, f"llms-full.txt {len(LLMS_FULL.encode('utf-8'))} bayt > 80KB")
@@ -764,7 +764,7 @@ kontrol(SECURITY.endswith("\n"), "security.txt satir sonuyla bitmeli")
 print("— I. manifest.webmanifest + PNG ikonlar")
 json.loads(json.dumps(MANIFEST))
 kontrol(seo.manifest_json(ctx).endswith("\n") and json.loads(seo.manifest_json(ctx)) == MANIFEST, "manifest_json gecerli")
-for k, v in (("name", "europetaxi24"), ("short_name", "europetaxi24"), ("start_url", "/"), ("scope", "/"),
+for k, v in (("name", "EuropaTaxi24"), ("short_name", "EuropaTaxi24"), ("start_url", "/"), ("scope", "/"),
              ("background_color", "#0A0A0C"), ("theme_color", "#0A0A0C"), ("lang", "fr-BE"), ("id", "/")):
     kontrol(MANIFEST.get(k) == v, f"manifest.{k} = {MANIFEST.get(k)!r}, beklenen {v!r}")
 kontrol(MANIFEST["display"] in ("minimal-ui", "standalone", "browser"), "manifest.display")

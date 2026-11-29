@@ -33,7 +33,7 @@ function miniSayfa(dil, baslik, icerikHtml, yenile, yenileUrl) {
 '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
 '<meta name="robots" content="noindex,nofollow">\n' +
 '<meta name="color-scheme" content="dark">\n' +
-'<title>' + h(baslik) + ' · europetaxi24</title>\n' +
+'<title>' + h(baslik) + ' · EuropaTaxi24</title>\n' +
 '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">\n' +
 yenileEtiketi + '\n' +
 '<style>\n' +

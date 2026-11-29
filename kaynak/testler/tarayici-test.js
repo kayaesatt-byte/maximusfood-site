@@ -98,7 +98,7 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   await sayfa.waitForTimeout(250);
   kontrol(await sayfa.isVisible('#ozet'), 'Adim 3 ozeti acilmali');
   kontrol((await sayfa.textContent('#o-varis')).includes('Brussels Airport'), 'Ozet varis adresini gostermeli');
-  kontrol((await sayfa.textContent('#o-arac')).includes('Break'), 'Ozet secilen araci gostermeli');
+  kontrol((await sayfa.textContent('#o-arac')).includes('Tesla Model Y'), 'Ozet secilen araci gostermeli');
   kontrol((await sayfa.textContent('.ozet-fiyat .on [data-v="kapora"]')).includes('24,29'), 'Ozet kaporayi gostermeli (24,29)');
   await sayfa.click('.adim[data-adim="3"] .btn-geri');
   await sayfa.waitForTimeout(200);
@@ -134,28 +134,20 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
     kontrol(!satirlar.some((s, i) => s.trim() === '' && i > 1), 'WA mesajinda bos satir olmamali:\n' + metin);
     kontrol(metin.includes('121,44'), 'WA mesajinda fiyat olmali');
     kontrol(metin.includes('Gand') && metin.includes('Brussels Airport'), 'WA mesajinda rota olmali');
-    kontrol(metin.includes('Break'), 'WA mesajinda secilen arac olmali');
+    kontrol(metin.includes('Tesla Model Y'), 'WA mesajinda secilen arac olmali');
   }
   // adim 1'e don (sihirbaz basina)
   await sayfa.click('.adim[data-adim="3"] .btn-geri');
   await sayfa.click('.adim[data-adim="2"] .btn-geri');
   await sayfa.waitForTimeout(200);
 
-  // 10. Sayac sinirlari: yolcu 7'de + pasif (6 tik: 1 -> 7; sinirda buton zaten tiklanamaz)
-  for (let i = 0; i < 6; i++) await sayfa.click('[data-sayac="yolcu"][data-yon="1"]');
+  // 10. Sayac sinirlari: yolcu 6'da + pasif (5 tik: 1 -> 6)
+  for (let i = 0; i < 5; i++) await sayfa.click('[data-sayac="yolcu"][data-yon="1"]');
   await sayfa.waitForTimeout(150);
   const deger = await sayfa.textContent('#s-yolcu');
-  kontrol(deger.trim() === '7', 'Yolcu sayaci 7 ile sinirli olmali: ' + deger);
+  kontrol(deger.trim() === '6', 'Yolcu sayaci 6 ile sinirli olmali: ' + deger);
   const artiKapali = await sayfa.getAttribute('[data-sayac="yolcu"][data-yon="1"]', 'class');
   kontrol(artiKapali.includes('kapali'), 'Sinirda + butonu pasif gorunmeli');
-
-  // 11. Havalimani modu: panel degisir, WhatsApp butonu cikar
-  await sayfa.$eval('#mod-hava', e => e.click()); // mod anahtari gizli, mantik duruyor
-  await sayfa.waitForTimeout(200);
-  kontrol(await sayfa.isHidden('#fiyat-panel'), 'Hava modunda fiyat paneli kapanmali');
-  kontrol(await sayfa.isVisible('#btn-hava-wa'), 'Hava modunda WA fiyat sorma butonu gorunmeli');
-  kontrol(await sayfa.isHidden('#btn-ileri-1'), 'Hava modunda devam butonu gizlenmeli');
-  await sayfa.$eval('#mod-km', e => e.click());
 
   // 12. Swap
   await sayfa.click('#btn-swap');
@@ -206,11 +198,11 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   await jp.goto(TABAN + '/fr/', { waitUntil: 'load' });
   await jp.waitForTimeout(2200);
   // ekranin ustundeki icerik hemen gorunur; asagidaki bolumler kaydirinca gorunur (CSS animation-timeline, JS'siz)
-  for (const q of ['h1', '#rezervasyon', '.hizli-sekme', '.rez']) {
+  for (const q of ['h1', '#rezervasyon', '.rez']) {
     const g = await jp.evaluate((s) => { const cs = getComputedStyle(document.querySelector(s)); return cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0.99; }, q);
     kontrol(g, 'JS kapaliyken ekran ustundeki ' + q + ' gorunur olmali');
   }
-  for (const q of ['.guven-liste', '.kart-adim', '.neden', '.kart-filo', '.chip', '.sss details', '.kapanis h2', 'footer.alt']) {
+  for (const q of ['.hava-izgara', '.kart-adim', '.neden', '.kart-filo', '.chip', '.sss details', '.kapanis h2', 'footer.alt']) {
     await jp.evaluate((s) => document.querySelector(s).scrollIntoView({ block: 'center', behavior: 'instant' }), q);
     await jp.waitForTimeout(250);
     const g = await jp.evaluate((s) => { const cs = getComputedStyle(document.querySelector(s)); return cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0.99; }, q);

@@ -8,7 +8,7 @@
     "min_km": 1,
     "max_km": 800,
     "tolerans_yuzde": 12,
-    "yolcu_max": 7,
+    "yolcu_max": 6,
     "buyuk_valiz_max": 6,
     "kucuk_valiz_max": 4,
     "ort_hiz_kmh": 70
@@ -1537,7 +1537,7 @@
       "kucuk": 2
     },
     "vip": {
-      "yolcu": 7,
+      "yolcu": 6,
       "buyuk": 6,
       "kucuk": 4
     }

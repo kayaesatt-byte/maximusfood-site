@@ -100,7 +100,6 @@ function dahiliMesafe(girdiA, girdiB){
 
 /* ---- durum ---- */
 var durum = {
-  mod: "km",              // "km" | "hava"
   km: null,               // hesaplanan mesafe (yoksa fiyat YOK)
   sureDk: null,
   kaynak: null,           // "google" | "dahili"
@@ -108,7 +107,7 @@ var durum = {
   googleAktif: false,
   sayac: { yolcu: 1, buyuk: 0, kucuk: 0 }
 };
-var SAYAC_SINIR = { yolcu: {min:1, max:7}, buyuk: {min:0, max:6}, kucuk: {min:0, max:4} };
+var SAYAC_SINIR = { yolcu: {min:1, max:6}, buyuk: {min:0, max:6}, kucuk: {min:0, max:4} };
 
 /* ---- fiyat paneli guncelle ---- */
 var sonToplam = null;        // fiyat degisti mi? (vurgu animasyonu icin)
@@ -236,7 +235,6 @@ function googleHesapla(){
 
 /* Genel hesap: Google secimleri tamsa Google, degilse dahili */
 function hesapla(){
-  if (durum.mod !== "km") return;
   if (durum.googleAktif && gSecim.alis && gSecim.varis){ googleHesapla(); return; }
   dahiliHesapla();
 }
@@ -299,30 +297,6 @@ $("btn-swap").addEventListener("click", function(){
   var g = gSecim.alis; gSecim.alis = gSecim.varis; gSecim.varis = g;
   sekmeTemizle();
   hesapla();
-});
-
-/* ---- mod secici ---- */
-function modAyarla(m){
-  durum.mod = m;
-  var km = m === "km";
-  $("mod-km").setAttribute("aria-pressed", km ? "true" : "false");
-  $("mod-hava").setAttribute("aria-pressed", km ? "false" : "true");
-  $("fiyat-panel").hidden = !km;
-  $("hava-panel").hidden = km;
-  $("btn-ileri-1").hidden = !km;
-  if (km) hesapla();
-}
-$("mod-km").addEventListener("click", function(){ modAyarla("km"); });
-$("mod-hava").addEventListener("click", function(){ modAyarla("hava"); });
-
-/* Havalimani modu WhatsApp butonu: doldurulan alanlari mesaja ekle */
-$("btn-hava-wa").addEventListener("click", function(ev){
-  var satirlar = [SOZ.airport_wa_msg];
-  var a = $("f-alis").value.trim(), b = $("f-varis").value.trim();
-  if (a && b) satirlar.push(doldur(SOZ.wa_route, {from:a, to:b}));
-  var t = $("f-tarih").value;
-  if (t) satirlar.push(doldur(SOZ.wa_date, {date: tarihYaz(t, $("f-saat").value)}));
-  ev.currentTarget.href = WA_LINK + "?text=" + encodeURIComponent(satirlar.join("\n"));
 });
 
 /* ---- tarih sinirlari: gecmis tarih secilemesin ---- */
@@ -431,7 +405,6 @@ document.querySelectorAll(".chip, .hizli-sekme").forEach(function(c){
       if (sekme) c.setAttribute("aria-pressed", "true");
       vurguErtele = true;     /* parlama kaydirma bittikten sonra */
       adimGoster(1, false);
-      modAyarla("km");
       hesapla();
       vurguErtele = false;
     }
@@ -482,7 +455,7 @@ function tarihZaman(tarih, saat){ return new Date(tarih + "T" + saat); }
 function adim1Dogrula(){
   if (!$("f-alis").value.trim() || !$("f-varis").value.trim())
     return {mesaj: SOZ.val_route, odak: $("f-alis")};
-  if (durum.mod === "km" && durum.km === null)
+  if (durum.km === null)
     return {mesaj: SOZ.val_price, odak: $("f-alis")};
   if (!$("f-tarih").value || !$("f-saat").value)
     return {mesaj: SOZ.val_date, odak: !$("f-tarih").value ? $("f-tarih") : $("f-saat")};
@@ -633,7 +606,6 @@ $("btn-wa").addEventListener("click", function(){
   if (h){ hataGoster(h.mesaj, h.odak); return; }
   var aracAd = aracAdi();
   var satirlar = [SOZ.wa_title, ""];
-  if (durum.mod === "hava") satirlar.push(SOZ.wa_mode_airport);
   satirlar.push(doldur(SOZ.wa_route, {from: $("f-alis").value.trim(), to: $("f-varis").value.trim()}));
   satirlar.push(doldur(SOZ.wa_date, {date: tarihYaz($("f-tarih").value, $("f-saat").value)}));
   if ($("f-donus").checked && $("f-donus-tarih").value)
@@ -642,7 +614,7 @@ $("btn-wa").addEventListener("click", function(){
   if (durum.sayac.buyuk > 0 || durum.sayac.kucuk > 0)
     satirlar.push(doldur(SOZ.wa_bags, {big: durum.sayac.buyuk, small: durum.sayac.kucuk}));
   satirlar.push(doldur(SOZ.wa_vehicle, {vehicle: aracAd}));
-  if (durum.mod === "km" && durum.km !== null){
+  if (durum.km !== null){
     var toplam = Math.round((SABIT.ACILIS + durum.km * SABIT.KM_UCRET) * 100) / 100;
     var kapora = Math.round(toplam * SABIT.KAPORA_YUZDE) / 100;
     satirlar.push(doldur(SOZ.wa_price, {price: paraFormat(toplam)}));

@@ -136,6 +136,22 @@ def fiyat_hesapla(km):
     return toplam, kapora, round(toplam - kapora, 2)
 
 
+# Musteri onayli "des" (baslangic) fiyatlari: SADECE gorunen kartlarda kullanilir.
+# Odeme tutari her zaman fiyat_hesapla() (acilis + km) ile hesaplanir; bu tablo onu degistirmez.
+DES_FIYAT = {
+    ("brussels", "bru"): 30, ("brussels", "crl"): 120, ("gent", "bru"): 120, ("antwerpen", "bru"): 80,
+    ("brugge", "bru"): 220, ("liege", "bru"): 190, ("brussels", "ams"): 400, ("brussels", "paris"): 640,
+    ("brussels", "luxembourg"): 440, ("brussels", "koln"): 430,
+}
+# sayfa ustundeki havalimani sabit fiyat kartlari (alis, varis)
+HAVA_KARTLARI = [("brussels", "bru"), ("brussels", "crl"), ("brussels", "ams")]
+
+
+def para_yuvarlak(dil, deger):
+    """Yuvarlak tutar: 30 € / €30"""
+    return f"€{deger}" if dil == "en" else f"{deger} €"
+
+
 def para_tam(dil, deger):
     """Tam tutar bicimi (chip fiyatlari): 99,55 € / €99.55"""
     if dil == "en":
@@ -303,7 +319,7 @@ for dil in DILLER:
     rota_kartlari = []
     for i, (a, b) in enumerate(list(veri["populer"]) + [("brussels", "luxembourg"), ("brussels", "koln")]):
         km = rota_km(a, b)
-        toplam, _, _ = fiyat_hesapla(km)
+        toplam = DES_FIYAT[(a, b)]
         rota_kartlari.append(
             f'<a class="chip dest-kart t{i % 4 + 1}{" foto" if foto_anahtari(a, b) else ""}" href="#rezervasyon" data-alis="{a}" data-varis="{b}">'
             + (f'<img class="dk-foto" src="/assets/foto/{foto_anahtari(a, b)}.webp" alt="" width="640" height="849" loading="lazy" decoding="async">'
@@ -312,20 +328,19 @@ for dil in DILLER:
                if (b == "bru" and a != "brussels") else
                f'<span class="dk-yol">{esc(YERLER[a]["ad"][dil])} →</span><b class="dk-ad">{esc(YERLER[b]["ad"][dil])}</b>') +
             f'<span class="dk-alt">{km} km</span>'
-            f'<span class="dk-fiyat">{esc(s["zones_from"].replace("{price}", para_tam(dil, toplam)))}'
+            f'<span class="dk-fiyat">{esc(s["zones_from"].replace("{price}", para_yuvarlak(dil, toplam)))}'
             f'<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>'
         )
 
-    # hizli baslat sekmeleri: hero'da tek dokunusla forma yuklenen ilk 4 populer rota
+    # sayfa ustundeki havalimani sabit fiyat kartlari (tek dokunusla forma yuklenir)
     hizli = []
-    for a, b in veri["populer"][:4]:
-        toplam, _, _ = fiyat_hesapla(rota_km(a, b))
+    for a, b in HAVA_KARTLARI:
         hizli.append(
-            f'<button type="button" class="hizli-sekme" data-alis="{a}" data-varis="{b}" aria-pressed="false">'
+            f'<button type="button" class="hizli-sekme hava-kart" data-alis="{a}" data-varis="{b}" aria-pressed="false">'
             f'<span class="hs-yol"><span class="hs-nereden">{esc(YERLER[a]["ad"][dil])}</span>'
             f'<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>'
             f'<span class="hs-nereye">{esc(YERLER[b]["ad"][dil])}</span></span>'
-            f'<b class="hs-fiyat">{para_tam(dil, toplam)}</b></button>'
+            f'<b class="hs-fiyat">{esc(s["zones_from"].replace("{price}", para_yuvarlak(dil, DES_FIYAT[(a, b)])))}</b></button>'
         )
 
     # hero/altbilgi ulke etiketleri (bayrak: saf CSS)

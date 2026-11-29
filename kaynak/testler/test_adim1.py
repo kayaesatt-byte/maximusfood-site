@@ -186,8 +186,8 @@ kontrol(SABIT["kapora_yuzde"] == 20, "kapora_yuzde 20 olmali")
 kontrol(SABIT["yol_katsayisi"] == 1.17, "yol_katsayisi 1.17 olmali")
 kontrol(SABIT["min_km"] == 1 and SABIT["max_km"] == 800, "km siniri 1-800 olmali")
 kontrol(SABIT["tolerans_yuzde"] == 12, "tolerans_yuzde 12 olmali")
-kontrol((SABIT["yolcu_max"], SABIT["buyuk_valiz_max"], SABIT["kucuk_valiz_max"]) == (7, 6, 4),
-        "sayac limitleri 7/6/4 olmali (Vito kapasitesi)")
+kontrol((SABIT["yolcu_max"], SABIT["buyuk_valiz_max"], SABIT["kucuk_valiz_max"]) == (6, 6, 4),
+        "sayac limitleri 6/6/4 olmali (Kia PV5 kapasitesi)")
 
 # ================================================================ C. YERLER
 print("— C. yerler tablosu")
@@ -301,7 +301,7 @@ print("— H. isletme / araclar / populer rotalar / dil bekcileri")
 
 # Isletme sabitleri (sartname §1, birebir)
 isletme = json.loads((KOK / "isletme.json").read_text(encoding="utf-8"))
-kontrol(isletme["marka"] == "europetaxi24", "isletme.marka yanlis")
+kontrol(isletme["marka"] == "EuropaTaxi24", "isletme.marka yanlis")
 kontrol(isletme["slogan"] == "Your Ride, Our Priority", "isletme.slogan yanlis")
 kontrol(isletme["unvan"] == "CAN COMPANY", "isletme.unvan yanlis")
 kontrol(isletme["kdv"] == "BE 1016.219.906", "isletme.kdv yanlis")
@@ -319,7 +319,7 @@ for yasak in ["necatican", "ceylan"]:
 araclar = veri["araclar"]
 kontrol(araclar["eco"] == {"yolcu": 4, "buyuk": 2, "kucuk": 2}, "eco kapasitesi 4/2+2 olmali")
 kontrol(araclar["wagon"] == {"yolcu": 4, "buyuk": 4, "kucuk": 2}, "wagon kapasitesi 4/4+2 olmali")
-kontrol(araclar["vip"] == {"yolcu": 7, "buyuk": 6, "kucuk": 4}, "vip kapasitesi 7/6+4 olmali")
+kontrol(araclar["vip"] == {"yolcu": 6, "buyuk": 6, "kucuk": 4}, "vip kapasitesi 6/6+4 olmali")
 kontrol(araclar["vip"]["yolcu"] == SABIT["yolcu_max"]
         and araclar["vip"]["buyuk"] == SABIT["buyuk_valiz_max"]
         and araclar["vip"]["kucuk"] == SABIT["kucuk_valiz_max"],
