@@ -38,41 +38,39 @@ def yer(metin, yukseklik, aralik=0.015):
 
 # ---- isaret (100x100): amber kare + tavan lambasi + 'E' seritleri
 def isaret(x=0, y=0, boy=100):
-    s = boy / 100
-    t = f'transform="translate({x} {y}) scale({s})"'
-    return (f'<g {t}><rect width="100" height="100" rx="26" fill="{AMBER}"/>'
-            f'<rect x="39" y="20" width="22" height="18" rx="5" fill="{INK}"/>'
-            f'<path d="M31.5 33h38a5.5 5.5 0 0 1 0 11H42.5v6.5h19a5.5 5.5 0 0 1 0 11h-19V67h27a5.5 5.5 0 0 1 0 11h-38a5.5 5.5 0 0 1-5.5-5.5v-34a5.5 5.5 0 0 1 5.5-5.5Z" fill="{INK}"/></g>')
+    """Simge: amber daire + A noktasindan B noktasina giden yol (rota)."""
+    t = f'transform="translate({x} {y}) scale({boy / 100})"'
+    return (f'<g {t}><circle cx="50" cy="50" r="50" fill="{AMBER}"/>'
+            f'<g transform="translate(6 -1)"><path d="M26 70V56h16V44h16V32" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="26" cy="72" r="7" fill="{INK}"/><circle cx="62" cy="30" r="7" fill="{INK}"/></g></g>')
 
 
 H = 44            # buyuk harf yuksekligi
-G, CH, PAD = 118, 62, 16   # metin baslangici, "24" rozet yuksekligi, rozet ic bosluk
-yol_ana, x_son = yaz("EUROPATAXI", G, 70, H)
-w24 = yer("24", H)
-cx = x_son + 14
-yol_24, _ = yaz("24", cx + PAD, 70, H)
-cw = w24 + 2 * PAD
-genislik = cx + cw + 4
+G = 116           # metin baslangici
+yol_ana, x_son = yaz("EUROPATAXI", G, 60, H)
+yol_24, x_24 = yaz("24", x_son + 12, 60, H)
+genislik = x_24 + 4
 
 
 def kilit(renk_metin, cls="", etiket="EuropaTaxi24"):
+    """Yatay logo: simge + EUROPATAXI (renk_metin) + 24 (amber) + noktali yol cizgisi."""
     return (f'<svg {cls}xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {genislik:.0f} 100" role="img" aria-label="{etiket}">'
             f'{isaret(0, 0, 100)}'
             f'<path d="{yol_ana}" fill="{renk_metin}"/>'
-            f'<rect x="{cx:.1f}" y="{70 - H / 2 - CH / 2 + 1:.1f}" width="{cw:.1f}" height="{CH}" rx="16" fill="{AMBER}"/>'
-            f'<path d="{yol_24}" fill="{INK}"/></svg>')
+            f'<path d="{yol_24}" fill="{AMBER}"/>'
+            f'<path d="M{G} 82h{genislik - G - 4:.0f}" stroke="{renk_metin}" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" fill="none"/></svg>')
 
 
 (KAYNAK / "assets" / "logo.svg").write_text(kilit(INK) + "\n", encoding="utf-8")
 # sablona gomulen sembol: sayfada BIR kez tanimlanir, baslikta ve altbilgide <use> ile cagrilir (currentColor)
 _sembol = kilit("currentColor").replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<symbol id="et-logo" ', 1).replace("</svg>", "</symbol>")
 (KAYNAK / "logo-ic.svg").write_text('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' + _sembol + "</svg>\n", encoding="utf-8")
-# tek isaret (favicon): kare, dolgulu
+# favicon: tek simge (daire)
 (KAYNAK / "assets" / "favicon.svg").write_text(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + isaret()[len(f'<g transform="translate(0 0) scale(1.0)">'):-4] + '</svg>\n'
-    if False else
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="%s"/>'
-    '<rect x="39" y="20" width="22" height="18" rx="5" fill="%s"/>'
-    '<path d="M31.5 33h38a5.5 5.5 0 0 1 0 11H42.5v6.5h19a5.5 5.5 0 0 1 0 11h-19V67h27a5.5 5.5 0 0 1 0 11h-38a5.5 5.5 0 0 1-5.5-5.5v-34a5.5 5.5 0 0 1 5.5-5.5Z" fill="%s"/></svg>\n' % (AMBER, INK, INK),
-    encoding="utf-8")
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + isaret()[len('<g transform="translate(0 0) scale(1.0)">'):-4] + '</svg>\n', encoding="utf-8")
+# PNG ikonlar icin kaynaklar (tam kare amber, simge guvenli alanda): maskable + apple-touch
+(KAYNAK / "gorsel-kaynak" / "ikon-kare.svg").write_text(
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="{AMBER}"/>'
+    f'<g transform="translate(12.5 12.5) scale(.75)"><g transform="translate(6 -1)"><path d="M26 70V56h16V44h16V32" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+    f'<circle cx="26" cy="72" r="7" fill="{INK}"/><circle cx="62" cy="30" r="7" fill="{INK}"/></g></g></svg>\n', encoding="utf-8")
 print("logo hazir:", round(genislik), "x 100")
