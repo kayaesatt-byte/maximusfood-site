@@ -121,6 +121,7 @@ def js_sabitleri_oku(metin, kaynak_adi, zorunlu):
     desen = {
         "acilis_ucreti": r"ACILIS:\s*([\d.]+)",
         "km_ucreti": r"KM_UCRET:\s*([\d.]+)",
+        "dahil_km": r"DAHIL_KM:\s*([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE:\s*([\d.]+)",
         "yol_katsayisi": r"YOL_KATSAYI:\s*([\d.]+)",
         "min_km": r"MIN_KM:\s*([\d.]+)",
@@ -156,6 +157,7 @@ if create_php.is_file():
     php_desen = {
         "acilis_ucreti": r"ACILIS_UCRETI\W+([\d.]+)",
         "km_ucreti": r"KM_UCRETI\W+([\d.]+)",
+        "dahil_km": r"DAHIL_KM\W+([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE\W+([\d.]+)",
         "min_km": r"MIN_KM\W+([\d.]+)",
         "max_km": r"MAX_KM\W+([\d.]+)",
@@ -199,6 +201,7 @@ def statik_doldur(dil, metin):
     degerler = {
         "base": para_goster(dil, SABIT["acilis_ucreti"]),
         "perkm": para_goster(dil, SABIT["km_ucreti"]),
+        "incl": str(int(SABIT["dahil_km"])),
         "pct": str(SABIT["kapora_yuzde"]),
         "company": isletme["unvan"],
         "vat": isletme["kdv"],

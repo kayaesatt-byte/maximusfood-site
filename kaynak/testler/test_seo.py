@@ -144,14 +144,14 @@ for d in DILLER:
 
 
 def fiyat(km):
-    toplam = round(SABIT["acilis_ucreti"] + km * SABIT["km_ucreti"] + 1e-9, 2)
+    toplam = round(SABIT["acilis_ucreti"] + max(0, km - SABIT["dahil_km"]) * SABIT["km_ucreti"] + 1e-9, 2)
     kapora = round(toplam * SABIT["kapora_yuzde"] / 100 + 1e-9, 2)
     return toplam, kapora, round(toplam - kapora, 2)
 
 
 def bagimsiz_fiyat(km):
     """sartname formulu, sabitlere bakmadan: 10 EUR + 1,99 EUR/km."""
-    return round(10 + km * 1.99 + 1e-9, 2)
+    return round(10 + max(0, km - 3) * 1.99 + 1e-9, 2)
 
 
 ctx = dict(strings=birlesik, veri=veri, isletme=isletme, alan=ALAN, diller=DILLER,
@@ -249,7 +249,7 @@ for k in sorted(set().union(*[set(seo_strings[d]) for d in DILLER])):
                 f"'{k}' yer tutucu kumeleri diller arasinda ayni degil: {kumeler}")
     # override anahtarlarinin yer tutuculari strings.json'daki 4 dille uyumlu alt kume olmali
     for d in kumeler:
-        yasal = {"pct", "base", "perkm", "company", "vat", "email", "company_email", "year", "price"} | \
+        yasal = {"pct", "base", "perkm", "incl", "company", "vat", "email", "company_email", "year", "price"} | \
                 {p + "_" + c for p in ("km", "price") for c in seo.ROTA_KODLARI}
         kontrol(kumeler[d] <= yasal, f"[{d}] '{k}' bilinmeyen yer tutucu: {sorted(kumeler[d] - yasal)}")
 

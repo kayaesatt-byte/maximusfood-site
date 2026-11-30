@@ -138,7 +138,7 @@ for yer_tutucu in ["{{CANONICAL}}", "{{HREFLANG_BLOKU}}", "{{OG_LOCALE_ALT_BLOKU
 KIMLIKLER = ["f-alis", "f-varis", "btn-swap", "fiyat-panel",
              "p-fiyat", "p-kapora", "p-kalan", "p-mesafe", "p-sure", "p-durum", "f-tarih", "f-saat", "f-donus",
              "donus-alani", "f-donus-tarih", "f-donus-saat", "s-yolcu", "s-buyuk", "s-kucuk", "f-ad", "f-eposta",
-             "f-telefon", "f-iptal", "hata-kutu", "btn-ileri-1", "btn-ileri-2", "ozet", "o-alis", "btn-online", "btn-wa",
+             "f-telefon", "f-iptal", "hata-kutu", "btn-ileri-1", "btn-ileri-2", "ozet", "o-alis", "btn-online",
              "rezervasyon", "yer-listesi"]
 for dil, h in sayfalar.items():
     for k in KIMLIKLER:

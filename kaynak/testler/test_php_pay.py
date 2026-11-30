@@ -1263,8 +1263,8 @@ def senaryo_birim_depo():
 
     kod = r"""
     $o = [];
-    $s0 = ['no' => 'ET-260101-ABCDEF', 'durum' => 'beklemede', 'kapora' => 24.29, 'mollie_id' => 'tr_x', 'mollie_durum' => 'open'];
-    $paid = static fn (array $ek = []): array => array_replace_recursive(['status' => 'paid', 'id' => 'tr_x', 'amount' => ['currency' => 'EUR', 'value' => '24.29'], 'paidAt' => '2026-09-28T10:00:00+00:00'], $ek);
+    $s0 = ['no' => 'ET-260101-ABCDEF', 'durum' => 'beklemede', 'kapora' => 23.09, 'mollie_id' => 'tr_x', 'mollie_durum' => 'open'];
+    $paid = static fn (array $ek = []): array => array_replace_recursive(['status' => 'paid', 'id' => 'tr_x', 'amount' => ['currency' => 'EUR', 'value' => '23.09'], 'paidAt' => '2026-09-28T10:00:00+00:00'], $ek);
     $d = static fn (array $s, array $odeme): array => siparis_odeme_uygula($s, $odeme);
     $durum = static fn (array $s, array $odeme): string => siparis_odeme_uygula($s, $odeme)['durum'];
     $odendi = $d($s0, $paid());
@@ -1279,7 +1279,7 @@ def senaryo_birim_depo():
         'paid_24_3' => $durum($s0, $paid(['amount' => ['value' => '24.3']])),
         'paid_iade' => $durum($s0, $paid(['amountRefunded' => ['currency' => 'EUR', 'value' => '5.00']])),
         'paid_iade_sifir' => $durum($s0, $paid(['amountRefunded' => ['currency' => 'EUR', 'value' => '0.00']])),
-        'paid_chargeback' => $durum($s0, $paid(['amountChargedBack' => ['currency' => 'EUR', 'value' => '24.29']])),
+        'paid_chargeback' => $durum($s0, $paid(['amountChargedBack' => ['currency' => 'EUR', 'value' => '23.09']])),
         'paid_ikisi' => $durum($s0, $paid(['amountRefunded' => ['value' => '1.00'], 'amountChargedBack' => ['value' => '1.00']])),
         'paid_uyus_ve_iade' => $durum($s0, $paid(['amount' => ['value' => '1.00'], 'amountRefunded' => ['value' => '1.00']])),
         'odendi_canceled' => $durum($odendi, ['status' => 'canceled']),
@@ -1290,9 +1290,9 @@ def senaryo_birim_depo():
         'odendi_canceled_ayni_dizi' => $d($odendi, ['status' => 'canceled']) === $odendi,
         'iade_expired' => $durum($iade, ['status' => 'expired']),
         'iade_paid_iadesiz' => $durum($iade, $paid()),
-        'chargeback_paid_temiz' => $durum($d($s0, $paid(['amountChargedBack' => ['currency' => 'EUR', 'value' => '24.29']])), $paid()),
+        'chargeback_paid_temiz' => $durum($d($s0, $paid(['amountChargedBack' => ['currency' => 'EUR', 'value' => '23.09']])), $paid()),
         'uyus_paid_dogru_tutar' => $durum($uyus, $paid()),
-        'iade_paid_chargeback' => $durum($iade, $paid(['amountChargedBack' => ['currency' => 'EUR', 'value' => '24.29']])),
+        'iade_paid_chargeback' => $durum($iade, $paid(['amountChargedBack' => ['currency' => 'EUR', 'value' => '23.09']])),
         'uyus_failed' => $durum($uyus, ['status' => 'failed']),
         'bekl_expired' => $durum($s0, ['status' => 'expired']),
         'bekl_failed' => $durum($s0, ['status' => 'failed']),
@@ -1337,7 +1337,7 @@ def senaryo_birim_depo():
                 "bekl_canceled": "iptal", "bekl_authorized": "beklemede", "bekl_pending": "beklemede", "baslatilamadi_open": "beklemede", "yok_status": "beklemede"}
     for k, v in beklenen.items():
         kontrol(m[k] == v, f"siparis_odeme_uygula[{k}]: beklenen {v!r} bulunan {m[k]!r}")
-    kontrol(o["odeme_alanlari"] == ["24.29 EUR", "0.00", "0.00", "2026-09-28T10:00:00+00:00", "5.00"], f"odeme alanlari: {o['odeme_alanlari']}")
+    kontrol(o["odeme_alanlari"] == ["23.09 EUR", "0.00", "0.00", "2026-09-28T10:00:00+00:00", "5.00"], f"odeme alanlari: {o['odeme_alanlari']}")
     kontrol(o["bayrak"] == [{"musteri": False, "sirket": False}, {"musteri": True, "sirket": True}, {"musteri": True, "sirket": False}, {"musteri": True, "sirket": False},
                             {"musteri": True, "sirket": True}], f"alici bayraklari (eski tek bayrak dahil): {o['bayrak']}")
     kontrol(o["no"] == [True, False, False, False, False, False, False, False], f"siparis_no_gecerli (\\z: sondaki \\n kabul edilmez): {o['no']}")
@@ -1566,7 +1566,7 @@ def senaryo_temizle():
         sayac[0] += 1
         no = f"ET-{(simdi - timedelta(days=olusturma_gun)).strftime('%y%m%d')}-{sayac[0]:06X}"
         s = {"no": no, "olusturma": iso(olusturma_gun), "durum": durum, "dil": "nl", "alis": "Korenmarkt 77, Gent", "varis": "Brussels Airport (Zaventem)", "km": 56,
-             "toplam": 121.44, "kapora": 24.29, "kalan": 97.15, "tarih": gun(yolculuk_gun_once), "saat": "14:30",
+             "toplam": 115.47, "kapora": 23.09, "kalan": 92.38, "tarih": gun(yolculuk_gun_once), "saat": "14:30",
              "donus_tarih": gun(donus_gun_once) if donus_gun_once is not None else "", "donus_saat": "", "yolcu": 3, "buyuk": 1, "kucuk": 0, "arac": "wagon",
              "ad": "Jan Peeters", "eposta": "jan@voorbeeld.be", "telefon": "+32 470 11 22 33", "mollie_id": "tr_abc", "km_sunucu": None}
         s.update(ek)
@@ -1634,7 +1634,7 @@ def senaryo_temizle():
         s = json.loads((od / f"{no}.json").read_text(encoding="utf-8"))
         kontrol(s["ad"] == "[anonim]" and s["alis"] == "[anonim]" and s["varis"] == "[anonim]" and s["eposta"] == "" and s["telefon"] == "" and "anonim" in s,
                 f"{no} kisisel alanlar anonimlestirilmeli: {s['ad']} {s['eposta']}")
-        kontrol(s["no"] == no and s["tarih"] and s["toplam"] == 121.44 and s["kapora"] == 24.29 and s["kalan"] == 97.15 and s["km"] == 56 and s["mollie_id"] == "tr_abc" and s["durum"] in DURUM_ODENMIS_TEST,
+        kontrol(s["no"] == no and s["tarih"] and s["toplam"] == 115.47 and s["kapora"] == 23.09 and s["kalan"] == 92.38 and s["km"] == 56 and s["mollie_id"] == "tr_abc" and s["durum"] in DURUM_ODENMIS_TEST,
                 f"{no} referans/tarih/tutar/durum SAKLANMALI: {s}")
         kontrol(json.dumps(s).count("jan@voorbeeld.be") == 0 and "Peeters" not in json.dumps(s) and "470" not in json.dumps(s), f"{no} anonim kayitta kisisel veri kalmamali")
         kontrol(oct((od / f"{no}.json").stat().st_mode & 0o777) == "0o600", f"{no} anonimlestirme sonrasi izin 0600")
@@ -1699,7 +1699,7 @@ def senaryo_mutlu_yol():
     loc = y.baslik("location")
     kontrol(re.fullmatch(rf"http://127\.0\.0\.1:{PORTLAR['mock']}/checkout/tr_[A-Za-z0-9]{{10}}", loc or "") is not None, f"Location mock checkout olmali: {loc}")
     o = s.odeme
-    kontrol(o["amount"] == {"currency": "EUR", "value": "24.29"}, f"odeme tutari 24.29: {o['amount']}")
+    kontrol(o["amount"] == {"currency": "EUR", "value": "23.09"}, f"odeme tutari 23.09: {o['amount']}")
     kontrol(o["description"] == "EuropaTaxi24 " + s.no and re.fullmatch(r"ET-\d{6}-[0-9A-F]{6}", s.no) is not None, f"description/no: {o['description']}")
     kontrol(o["status"] == "open" and o["locale"] == "nl_BE", "durum open, locale nl_BE")
     kontrol(o["redirectUrl"] == f"http://127.0.0.1:{PORTLAR['A']}/pay/success.php?order={s.no}&dil=nl", f"redirectUrl: {o['redirectUrl']}")
@@ -1707,7 +1707,7 @@ def senaryo_mutlu_yol():
     kontrol(o["metadata"] == {"order_id": s.no}, f"metadata yalniz order_id (kisisel veri Mollie'ye GITMEZ): {o['metadata']}")
     d = s.dosya()
     kontrol(d["durum"] == "beklemede" and d["mollie_id"] == s.id and d["mollie_durum"] == "open", f"siparis dosyasi durumu: {d['durum']} {d['mollie_id']}")
-    kontrol((d["toplam"], d["kapora"], d["kalan"], d["km"], d["km_istemci"], d["km_sunucu"], d["km_kaynak"]) == (121.44, 24.29, 97.15, 56, 56, None, "istemci"),
+    kontrol((d["toplam"], d["kapora"], d["kalan"], d["km"], d["km_istemci"], d["km_sunucu"], d["km_kaynak"]) == (115.47, 23.09, 92.38, 56, 56, None, "istemci"),
             f"siparis fiyat/km alanlari: {d['toplam']} {d['kapora']} {d['kalan']} {d['km']} {d['km_kaynak']}")
     kontrol(d["alis"] == "Korenmarkt 77, Gent" and d["ad"] == "Jan Peeters" and d["eposta"] == "jan@voorbeeld.be" and d["telefon"] == "+32 470 11 22 33" and d["arac"] == "wagon"
             and (d["yolcu"], d["buyuk"], d["kucuk"]) == (3, 2, 1) and d["tarih"] == tarih(10) and d["saat"] == "14:30", "siparis kisisel/yolculuk alanlari")
@@ -1763,7 +1763,7 @@ def senaryo_mutlu_yol():
     kontrol(y is not None and s.yanit.baslik("cache-control") == "no-store", f"create 303 yanitinda Cache-Control: no-store ({s.yanit.baslik('cache-control')})")
     # sahte fiyat alanlari YOK SAYILIR
     sf = siparis_olustur("A", toplam="1.00", fiyat="1", kapora="0.01", tutar="0.10", price="1", amount="1.00", total="1")
-    kontrol(sf is not None and sf.odeme["amount"]["value"] == "24.29" and sf.dosya()["toplam"] == 121.44, "sahte toplam/fiyat/kapora/tutar alanlari YOK SAYILMALI")
+    kontrol(sf is not None and sf.odeme["amount"]["value"] == "23.09" and sf.dosya()["toplam"] == 115.47, "sahte toplam/fiyat/kapora/tutar alanlari YOK SAYILMALI")
 
 
 def paid_yap(sip, **q):
@@ -1784,10 +1784,10 @@ def senaryo_paid():
     if len(musteri) == 1 and len(sirket) == 1:
         m, sk = musteri[0], sirket[0]
         kontrol(m["konu"] == t("nl", "em_subject", ref=s.no) and "Uw reservering" in m["konu"], f"musteri konusu Flamanca: {m['konu']}")
-        kontrol("voorschot" in m["html"].lower() and "24,29 €" in m["html"] and "97,15 €" in m["html"] and s.no in m["html"], "musteri govdesi: voorschot, 24,29, 97,15, referans")
+        kontrol("voorschot" in m["html"].lower() and "23,09 €" in m["html"] and "92,38 €" in m["html"] and s.no in m["html"], "musteri govdesi: voorschot, 23,09, 92,38, referans")
         kontrol(m["gonderen"]["email"] == GONDEREN and m["gonderen"]["name"] == "EuropaTaxi24", f"gonderen: {m['gonderen']}")
         kontrol("Jan &quot;J&quot; O&#039;Brien &amp; &lt;b&gt;Zn&lt;/b&gt;" in m["html"] and "<b>Zn</b>" not in m["html"], "musteri e-postasi HTML kacisli")
-        kontrol("ARACTA TAHSIL: 97,15 EUR" in sk["metin"] and "Odenen kapora: 24,29 EUR" in sk["metin"] and "Toplam       : 121,44 EUR" in sk["metin"], f"is emri tutarlari:\n{sk['metin']}")
+        kontrol("ARACTA TAHSIL: 92,38 EUR" in sk["metin"] and "Odenen kapora: 23,09 EUR" in sk["metin"] and "Toplam       : 115,47 EUR" in sk["metin"], f"is emri tutarlari:\n{sk['metin']}")
         kontrol("Donus        : " in sk["metin"] and ", saat 18:00" in sk["metin"], "is emrinde donus")
         kontrol(sk["konu"].startswith("Yeni rezervasyon · " + s.no + " · "), f"sirket konusu: {sk['konu']}")
         kontrol("<pre" in sk["html"] and "&gt;" in sk["html"], "sirket e-postasi <pre> icinde kacisli")
@@ -1795,7 +1795,7 @@ def senaryo_paid():
     d = s.dosya()
     kontrol(d["durum"] == "odendi" and d["mollie_durum"] == "paid" and d["eposta_musteri"] is True and d["eposta_sirket"] is True and d["eposta_gonderildi"] is True,
             f"siparis: odendi + alici bayraklari true: {d['durum']} {d['eposta_musteri']} {d['eposta_sirket']}")
-    kontrol(d["eposta_kaydi"]["musteri"] == "brevo" and d["eposta_kaydi"]["sirket"] == "brevo" and d["odenen_tutar"] == "24.29 EUR", f"eposta_kaydi/odenen_tutar: {d.get('eposta_kaydi')} {d.get('odenen_tutar')}")
+    kontrol(d["eposta_kaydi"]["musteri"] == "brevo" and d["eposta_kaydi"]["sirket"] == "brevo" and d["odenen_tutar"] == "23.09 EUR", f"eposta_kaydi/odenen_tutar: {d.get('eposta_kaydi')} {d.get('odenen_tutar')}")
     # tekrar webhook -> e-posta ARTMAZ
     r2 = mock("POST", f"/__test/webhook/{s.id}", {})
     kontrol(r2["webhook"]["kod"] == 200 and len(postalar()) == 2, f"tekrar webhook e-posta artirmamali ({len(postalar())})")
@@ -1905,7 +1905,7 @@ def senaryo_eposta_hatalari():
     musteri_eml = [e for e in emls if e["to"] == "jan@voorbeeld.be"]
     kontrol(len(musteri_eml) == 1 and musteri_eml[0]["reply_to"] == SIRKET_EPOSTA and GONDEREN in musteri_eml[0]["from"], f"musteri e-postasi Reply-To: company_email ({musteri_eml[0]['reply_to'] if musteri_eml else None})")
     sirket_eml = [e for e in emls if e["to"] == SIRKET_EPOSTA]
-    kontrol(len(sirket_eml) == 1 and "ARACTA TAHSIL: 97,15 EUR" in sirket_eml[0]["metin"], "sirket e-postasi mail() ile: duz metin is emri")
+    kontrol(len(sirket_eml) == 1 and "ARACTA TAHSIL: 92,38 EUR" in sirket_eml[0]["metin"], "sirket e-postasi mail() ile: duz metin is emri")
     mock_sifirla()
     mail_temizle("A")
     # (e) Mollie ulasilamaz -> 500; duzelince tam iki e-posta
@@ -2007,7 +2007,7 @@ def senaryo_success():
     mock("POST", f"/__test/paid/{s.id}", {})
     y = istek("A", "GET", f"/pay/success.php?order={s.no}&dil=nl")
     kontrol(y.kod == 200 and th("nl", "succ_paid_t") in y.metin, f"paid sayfasi: {yanit_h1(y)}")
-    kontrol(th("nl", "succ_paid_d", rest="97,15 €") in y.metin and 'name="robots" content="noindex,nofollow"' in y.metin and 'http-equiv="refresh"' not in y.metin, "paid: kalan tutar 97,15, noindex, yenileme yok")
+    kontrol(th("nl", "succ_paid_d", rest="92,38 €") in y.metin and 'name="robots" content="noindex,nofollow"' in y.metin and 'http-equiv="refresh"' not in y.metin, "paid: kalan tutar 92,38, noindex, yenileme yok")
     y = istek("A", "GET", f"/pay/success.php?order={s.no}&dil=en")
     kontrol(th("nl", "succ_paid_t") in y.metin, "siparis dili (nl) dil parametresinden ustun")
     # ---- CANLI sorgu: webhook henuz gelmedi (webhook=0) ama Mollie paid diyor -> paid sayfasi, dosya guncellenir
@@ -2098,13 +2098,13 @@ def senaryo_fiyat_km():
         s = siparis_olustur("A", **ek)
         return s, len(odemeler()) - n0
     s, _ = dene(km="1")
-    kontrol(s is not None and s.odeme["amount"]["value"] == "24.29" and s.dosya()["km"] == 56 and s.dosya()["km_kaynak"] == "dahili", f"km=1 (Gent->BRU) -> dahili 56 (24.29): {s.dosya() if s else siparis_olustur.son.kod}")
+    kontrol(s is not None and s.odeme["amount"]["value"] == "23.09" and s.dosya()["km"] == 56 and s.dosya()["km_kaynak"] == "dahili", f"km=1 (Gent->BRU) -> dahili 56 (23.09): {s.dosya() if s else siparis_olustur.son.kod}")
     s, _ = dene(km="50")
-    kontrol(s is not None and s.dosya()["km"] == 50 and s.odeme["amount"]["value"] == "21.90", "km=50 (56'nin %10.7 alti) -> istemci kabul")
+    kontrol(s is not None and s.dosya()["km"] == 50 and s.odeme["amount"]["value"] == "20.71", "km=50 (56'nin %10.7 alti) -> istemci kabul")
     s, _ = dene(km="49")
     kontrol(s is not None and s.dosya()["km"] == 56, "km=49 (%12.5 alti) -> 56")
     s, _ = dene(km="100")
-    kontrol(s is not None and s.dosya()["km"] == 100 and s.odeme["amount"]["value"] == "41.80", "istemci daha yuksekse (100) kabul")
+    kontrol(s is not None and s.dosya()["km"] == 100 and s.odeme["amount"]["value"] == "40.61", "istemci daha yuksekse (100) kabul")
     # tanimayan adres + Google yok -> RET + WhatsApp
     n0, f0 = len(odemeler()), len(siparis_dosyalari("A"))
     for dil in DILLER:
@@ -2116,7 +2116,7 @@ def senaryo_fiyat_km():
     y = istek("A", "POST", "/pay/create.php", form(alis="Xyz Straat 1", varis="Paris Charles de Gaulle (CDG)", km="1"))
     kontrol(y.kod == 422 and len(odemeler()) == n0, "tanimayan alis + km=1 -> RET (fail-open KAPANDI)")
     s, _ = dene(km="1", alis="Gent", varis="Luxembourg")
-    kontrol(s is not None and s.dosya()["km"] == 275 and s.dosya()["km_kaynak"] == "dahili" and s.odeme["amount"]["value"] == "111.45", f"km=1 Gent->Luxembourg -> haversine 275 km (111.45): {s.dosya()['km'] if s else siparis_olustur.son.kod}")
+    kontrol(s is not None and s.dosya()["km"] == 275 and s.dosya()["km_kaynak"] == "dahili" and s.odeme["amount"]["value"] == "110.26", f"km=1 Gent->Luxembourg -> haversine 275 km (110.26): {s.dosya()['km'] if s else siparis_olustur.son.kod}")
     y = istek("A", "POST", "/pay/create.php", form(alis="Gent", varis="Ghent", km="10"))
     kontrol(y.kod == 422, "alis ve varis ayni yer -> dogrulanamaz -> 422")
     for kotu in ["0", "-5", "801", "9999", "abc", "", "56.5", "1e2", "٥٦", "056", "+", " "]:
@@ -2125,7 +2125,7 @@ def senaryo_fiyat_km():
     y = istek("A", "POST", "/pay/create.php", {k: v for k, v in form().items() if k != "km"})
     kontrol(y.kod == 422 and th("nl", "err_km") in y.metin, "km alani yok -> 422")
     s, _ = dene(km="800", alis="Gent", varis="Luxembourg")
-    kontrol(s is not None and s.dosya()["km"] == 800 and s.odeme["amount"]["value"] == "320.40", "km=800 sinir kabul (istemci yuksek)")
+    kontrol(s is not None and s.dosya()["km"] == 800 and s.odeme["amount"]["value"] == "319.21", "km=800 sinir kabul (istemci yuksek)")
     # Mollie anahtari yok: siparis olusur ama odeme baslamaz (sunucu C'de Mollie var; D'de de var) — anahtarsiz ortam unit'te
 
 
@@ -2139,11 +2139,11 @@ def senaryo_google():
         return s, siparis_olustur.son
     mock("POST", "/__test/google/set?meters=56400", {})
     s, y = olustur(km="30")
-    kontrol(s is not None and s.dosya()["km"] == 56 and s.dosya()["km_sunucu"] == 56 and s.dosya()["km_kaynak"] == "google" and s.odeme["amount"]["value"] == "24.29", f"google 56.4 km -> 56, km_sunucu=56: {s.dosya() if s else y.kod}")
+    kontrol(s is not None and s.dosya()["km"] == 56 and s.dosya()["km_sunucu"] == 56 and s.dosya()["km_kaynak"] == "google" and s.odeme["amount"]["value"] == "23.09", f"google 56.4 km -> 56, km_sunucu=56: {s.dosya() if s else y.kod}")
     log = mock("GET", "/__test/google/log")["istekler"]
     kontrol(len(log) >= 1 and log[-1]["key_var"] is True and log[-1]["origins"] == "Korenmarkt 77, Gent" and log[-1]["destinations"] == "Brussels Airport (Zaventem)", f"Google istegi: {log[-1:]}")
     s, y = olustur(km="55")
-    kontrol(s is not None and s.dosya()["km"] == 55 and s.dosya()["km_kaynak"] == "istemci" and s.odeme["amount"]["value"] == "23.89", "istemci google'a yakin -> istemci kalir")
+    kontrol(s is not None and s.dosya()["km"] == 55 and s.dosya()["km_kaynak"] == "istemci" and s.odeme["amount"]["value"] == "22.70", "istemci google'a yakin -> istemci kalir")
     s, y = olustur(km="49")
     kontrol(s is not None and s.dosya()["km"] == 56, "istemci uzaksa google")
     s, y = olustur(km="56", alis="Rue Inconnue 5, Petite Ville", varis="Autre Lieu 9, Nulle Part")
@@ -2258,7 +2258,7 @@ def senaryo_dogrulama():
         paid_yap(s)
         sk = bul_posta(SIRKET_EPOSTA)[0]["metin"]
         satirlar = [l for l in sk.split("\n") if l.startswith("ARACTA TAHSIL")]
-        kontrol(satirlar == ["ARACTA TAHSIL: 97,15 EUR"], f"sahte ARACTA TAHSIL satiri OLMAMALI: {satirlar}")
+        kontrol(satirlar == ["ARACTA TAHSIL: 92,38 EUR"], f"sahte ARACTA TAHSIL satiri OLMAMALI: {satirlar}")
     # ESKI siparis dosyasi (dogrulama oncesi veri): mailer yine tek satira indirir
     mock_sifirla()
     s = siparis_olustur("A")
@@ -2270,7 +2270,7 @@ def senaryo_dogrulama():
     yol.write_text(json.dumps(dd), encoding="utf-8")
     paid_yap(s)
     sk = bul_posta(SIRKET_EPOSTA)
-    kontrol(len(sk) == 1 and [l for l in sk[0]["metin"].split("\n") if l.startswith("ARACTA TAHSIL")] == ["ARACTA TAHSIL: 97,15 EUR"], "eski (kirli) siparis dosyasinda da sahte satir yok")
+    kontrol(len(sk) == 1 and [l for l in sk[0]["metin"].split("\n") if l.startswith("ARACTA TAHSIL")] == ["ARACTA TAHSIL: 92,38 EUR"], "eski (kirli) siparis dosyasinda da sahte satir yok")
 
 
 def senaryo_koruma():
@@ -2401,7 +2401,7 @@ def senaryo_webhook_koruma():
     # ---- mollie_id ESLESMESI: baska (gecerli, odenmis) bir odemenin metadata'si siparisi isaret ederse ISLENMEZ
     mock_sifirla()
     s = siparis_olustur("A")
-    kod, sahte = mollie_ham("POST", "payments", {"amount": {"currency": "EUR", "value": "24.29"}, "description": "sahte", "redirectUrl": "https://x.be/a",
+    kod, sahte = mollie_ham("POST", "payments", {"amount": {"currency": "EUR", "value": "23.09"}, "description": "sahte", "redirectUrl": "https://x.be/a",
                                                  "webhookUrl": f"http://127.0.0.1:{p}/pay/webhook.php", "metadata": {"order_id": s.no}})
     r = mock("POST", f"/__test/paid/{sahte['id']}", {})
     kontrol(r["webhook"]["kod"] == 200 and "siparis yok" in r["webhook"]["govde"] and not postalar() and s.dosya()["durum"] == "beklemede" and s.dosya()["mollie_id"] == s.id,
@@ -2517,7 +2517,7 @@ def senaryo_orders():
     html = y.metin
     kontrol(y.kod == 200 and "Rezervasyonlar" in html and odendi.no in html and bekleyen.no in html and xss.no in html, "panel listesi")
     kontrol("Piet Odendi" in html and 'href="tel:+32470998877"' in html, "musteri adi + tiklanabilir tel:")
-    kontrol("ÖDENDİ" in html and "BEKLİYOR" in html and "araçta 97,15 €" in html and "kapora 24,29 €" in html and "121,44 €" in html, "rozetler + tutarlar")
+    kontrol("ÖDENDİ" in html and "BEKLİYOR" in html and "araçta 92,38 €" in html and "kapora 23,09 €" in html and "115,47 €" in html, "rozetler + tutarlar")
     kontrol("Tahsil edilen kapora" in html and "Araçta beklenen" in html and "↩ " in html, "ozet kartlari + donus")
     kontrol("✉ müşteri ✓ · şirket ✓" in html, "e-posta durumu (alici basina)")
     kontrol("<script" not in html.lower(), "panelde HICBIR <script> etiketi olmamali")
@@ -2891,7 +2891,7 @@ def senaryo_log_hijyeni():
 
 ORNEK_SIPARISLER = [
     {"no": "ET-260829-TEST01", "dil": "nl", "alis": "Gent", "varis": "Brussels Airport (Zaventem)", "km": 56, "km_istemci": 56, "km_sunucu": 56,
-     "toplam": 121.44, "kapora": 24.29, "kalan": 97.15, "tarih": "2026-09-01", "saat": "06:30", "donus_tarih": "2026-09-08",
+     "toplam": 115.47, "kapora": 23.09, "kalan": 92.38, "tarih": "2026-09-01", "saat": "06:30", "donus_tarih": "2026-09-08",
      "donus_saat": "18:00", "yolcu": 3, "buyuk": 2, "kucuk": 1, "arac": "wagon", "ad": "Jan Peeters", "eposta": "jan@voorbeeld.be",
      "telefon": "+32 470 11 22 33"},
     {"no": "ET-261001-ABC123", "dil": "en", "alis": 'Rue "de" la Loi 16 & <Bruxelles>', "varis": "Antwerp's Centraal", "km": 800, "km_istemci": 780, "km_sunucu": None,

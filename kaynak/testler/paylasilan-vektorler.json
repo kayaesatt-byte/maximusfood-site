@@ -5,254 +5,255 @@
   "km_ucret": 1.99,
   "kapora_yuzde": 20,
   "min_km": 1,
-  "max_km": 800
+  "max_km": 800,
+  "dahil_km": 3
  },
  "fiyat": [
   {
    "km": 1,
+   "toplam": 10.0,
+   "kapora": 2.0,
+   "kalan": 8.0
+  },
+  {
+   "km": 2,
+   "toplam": 10.0,
+   "kapora": 2.0,
+   "kalan": 8.0
+  },
+  {
+   "km": 3,
+   "toplam": 10.0,
+   "kapora": 2.0,
+   "kalan": 8.0
+  },
+  {
+   "km": 4,
    "toplam": 11.99,
    "kapora": 2.4,
    "kalan": 9.59
   },
   {
-   "km": 2,
+   "km": 5,
    "toplam": 13.98,
    "kapora": 2.8,
    "kalan": 11.18
   },
   {
-   "km": 3,
+   "km": 6,
    "toplam": 15.97,
    "kapora": 3.19,
    "kalan": 12.78
   },
   {
-   "km": 4,
+   "km": 7,
    "toplam": 17.96,
    "kapora": 3.59,
    "kalan": 14.37
   },
   {
-   "km": 5,
-   "toplam": 19.95,
-   "kapora": 3.99,
-   "kalan": 15.96
-  },
-  {
-   "km": 6,
-   "toplam": 21.94,
-   "kapora": 4.39,
-   "kalan": 17.55
-  },
-  {
-   "km": 7,
+   "km": 10,
    "toplam": 23.93,
    "kapora": 4.79,
    "kalan": 19.14
   },
   {
-   "km": 10,
+   "km": 12,
+   "toplam": 27.91,
+   "kapora": 5.58,
+   "kalan": 22.33
+  },
+  {
+   "km": 13,
    "toplam": 29.9,
    "kapora": 5.98,
    "kalan": 23.92
   },
   {
-   "km": 12,
-   "toplam": 33.88,
-   "kapora": 6.78,
-   "kalan": 27.1
-  },
-  {
-   "km": 13,
-   "toplam": 35.87,
-   "kapora": 7.17,
-   "kalan": 28.7
-  },
-  {
    "km": 22,
-   "toplam": 53.78,
-   "kapora": 10.76,
-   "kalan": 43.02
+   "toplam": 47.81,
+   "kapora": 9.56,
+   "kalan": 38.25
   },
   {
    "km": 29,
-   "toplam": 67.71,
-   "kapora": 13.54,
-   "kalan": 54.17
+   "toplam": 61.74,
+   "kapora": 12.35,
+   "kalan": 49.39
   },
   {
    "km": 45,
-   "toplam": 99.55,
-   "kapora": 19.91,
-   "kalan": 79.64
+   "toplam": 93.58,
+   "kapora": 18.72,
+   "kalan": 74.86
   },
   {
    "km": 56,
-   "toplam": 121.44,
-   "kapora": 24.29,
-   "kalan": 97.15
+   "toplam": 115.47,
+   "kapora": 23.09,
+   "kalan": 92.38
   },
   {
    "km": 57,
-   "toplam": 123.43,
-   "kapora": 24.69,
-   "kalan": 98.74
+   "toplam": 117.46,
+   "kapora": 23.49,
+   "kalan": 93.97
   },
   {
    "km": 89,
-   "toplam": 187.11,
-   "kapora": 37.42,
-   "kalan": 149.69
+   "toplam": 181.14,
+   "kapora": 36.23,
+   "kalan": 144.91
   },
   {
    "km": 100,
-   "toplam": 209.0,
-   "kapora": 41.8,
-   "kalan": 167.2
+   "toplam": 203.03,
+   "kapora": 40.61,
+   "kalan": 162.42
   },
   {
    "km": 114,
-   "toplam": 236.86,
-   "kapora": 47.37,
-   "kalan": 189.49
+   "toplam": 230.89,
+   "kapora": 46.18,
+   "kalan": 184.71
   },
   {
    "km": 115,
-   "toplam": 238.85,
-   "kapora": 47.77,
-   "kalan": 191.08
+   "toplam": 232.88,
+   "kapora": 46.58,
+   "kalan": 186.3
   },
   {
    "km": 153,
-   "toplam": 314.47,
-   "kapora": 62.89,
-   "kalan": 251.58
+   "toplam": 308.5,
+   "kapora": 61.7,
+   "kalan": 246.8
   },
   {
    "km": 178,
-   "toplam": 364.22,
-   "kapora": 72.84,
-   "kalan": 291.38
+   "toplam": 358.25,
+   "kapora": 71.65,
+   "kalan": 286.6
   },
   {
    "km": 203,
-   "toplam": 413.97,
-   "kapora": 82.79,
-   "kalan": 331.18
+   "toplam": 408.0,
+   "kapora": 81.6,
+   "kalan": 326.4
   },
   {
    "km": 220,
-   "toplam": 447.8,
-   "kapora": 89.56,
-   "kalan": 358.24
+   "toplam": 441.83,
+   "kapora": 88.37,
+   "kalan": 353.46
   },
   {
    "km": 228,
-   "toplam": 463.72,
-   "kapora": 92.74,
-   "kalan": 370.98
+   "toplam": 457.75,
+   "kapora": 91.55,
+   "kalan": 366.2
   },
   {
    "km": 257,
-   "toplam": 521.43,
-   "kapora": 104.29,
-   "kalan": 417.14
+   "toplam": 515.46,
+   "kapora": 103.09,
+   "kalan": 412.37
   },
   {
    "km": 281,
-   "toplam": 569.19,
-   "kapora": 113.84,
-   "kalan": 455.35
+   "toplam": 563.22,
+   "kapora": 112.64,
+   "kalan": 450.58
   },
   {
    "km": 306,
-   "toplam": 618.94,
-   "kapora": 123.79,
-   "kalan": 495.15
+   "toplam": 612.97,
+   "kapora": 122.59,
+   "kalan": 490.38
   },
   {
    "km": 315,
-   "toplam": 636.85,
-   "kapora": 127.37,
-   "kalan": 509.48
+   "toplam": 630.88,
+   "kapora": 126.18,
+   "kalan": 504.7
   },
   {
    "km": 331,
-   "toplam": 668.69,
-   "kapora": 133.74,
-   "kalan": 534.95
+   "toplam": 662.72,
+   "kapora": 132.54,
+   "kalan": 530.18
   },
   {
    "km": 356,
-   "toplam": 718.44,
-   "kapora": 143.69,
-   "kalan": 574.75
+   "toplam": 712.47,
+   "kapora": 142.49,
+   "kalan": 569.98
   },
   {
    "km": 406,
-   "toplam": 817.94,
-   "kapora": 163.59,
-   "kalan": 654.35
+   "toplam": 811.97,
+   "kapora": 162.39,
+   "kalan": 649.58
   },
   {
    "km": 456,
-   "toplam": 917.44,
-   "kapora": 183.49,
-   "kalan": 733.95
+   "toplam": 911.47,
+   "kapora": 182.29,
+   "kalan": 729.18
   },
   {
    "km": 511,
+   "toplam": 1020.92,
+   "kapora": 204.18,
+   "kalan": 816.74
+  },
+  {
+   "km": 514,
    "toplam": 1026.89,
    "kapora": 205.38,
    "kalan": 821.51
   },
   {
-   "km": 514,
-   "toplam": 1032.86,
-   "kapora": 206.57,
-   "kalan": 826.29
-  },
-  {
    "km": 562,
-   "toplam": 1128.38,
-   "kapora": 225.68,
-   "kalan": 902.7
+   "toplam": 1122.41,
+   "kapora": 224.48,
+   "kalan": 897.93
   },
   {
    "km": 637,
-   "toplam": 1277.63,
-   "kapora": 255.53,
-   "kalan": 1022.1
+   "toplam": 1271.66,
+   "kapora": 254.33,
+   "kalan": 1017.33
   },
   {
    "km": 712,
-   "toplam": 1426.88,
-   "kapora": 285.38,
-   "kalan": 1141.5
+   "toplam": 1420.91,
+   "kapora": 284.18,
+   "kalan": 1136.73
   },
   {
    "km": 762,
-   "toplam": 1526.38,
-   "kapora": 305.28,
-   "kalan": 1221.1
+   "toplam": 1520.41,
+   "kapora": 304.08,
+   "kalan": 1216.33
   },
   {
    "km": 787,
-   "toplam": 1576.13,
-   "kapora": 315.23,
-   "kalan": 1260.9
+   "toplam": 1570.16,
+   "kapora": 314.03,
+   "kalan": 1256.13
   },
   {
    "km": 799,
-   "toplam": 1600.01,
-   "kapora": 320.0,
-   "kalan": 1280.01
+   "toplam": 1594.04,
+   "kapora": 318.81,
+   "kalan": 1275.23
   },
   {
    "km": 800,
-   "toplam": 1602.0,
-   "kapora": 320.4,
-   "kalan": 1281.6
+   "toplam": 1596.03,
+   "kapora": 319.21,
+   "kalan": 1276.82
   }
  ],
  "km_karar": [
@@ -1148,7 +1149,7 @@
    "not": "URL ozel karakterleri rawurlencode ile gonderilir"
   },
   {
-   "alis": "Gent\u0085",
+   "alis": "Gent",
    "varis": "Brussels",
    "cagri": true,
    "not": "C1 kontrol karakteri (U+0085) engellenmez: yalniz C0 + DEL + '|'"
@@ -1207,7 +1208,7 @@
    "not": "TAB (C0)"
   },
   {
-   "alis": "Gent\u007f",
+   "alis": "Gent",
    "varis": "Brussels",
    "cagri": false,
    "not": "DEL"
@@ -1764,14 +1765,14 @@
   },
   {
    "alan": "ad",
-   "deger": "Jan\u200bPeeters\ufeff",
+   "deger": "Jan​Peeters﻿",
    "gecerli": true,
    "sebep": "sifir genislikli/BOM karakterler silinir",
    "temiz": "JanPeeters"
   },
   {
    "alan": "ad",
-   "deger": "Jan\u202ePeeters",
+   "deger": "Jan‮Peeters",
    "gecerli": true,
    "sebep": "bidi yonlendirme karakteri silinir",
    "temiz": "JanPeeters"

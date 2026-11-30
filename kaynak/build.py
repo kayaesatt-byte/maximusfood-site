@@ -13,6 +13,7 @@ Kurallar (sartname):
 """
 import datetime
 import json
+import math
 import re
 import shutil
 import sys
@@ -63,6 +64,7 @@ def js_sabitleri_oku(metin):
     desen = {
         "acilis_ucreti": r"ACILIS:\s*([\d.]+)",
         "km_ucreti": r"KM_UCRET:\s*([\d.]+)",
+        "dahil_km": r"DAHIL_KM:\s*([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE:\s*([\d.]+)",
         "yol_katsayisi": r"YOL_KATSAYI:\s*([\d.]+)",
         "min_km": r"MIN_KM:\s*([\d.]+)",
@@ -89,6 +91,7 @@ if create_php.exists():
     php_desen = {
         "acilis_ucreti": r"ACILIS_UCRETI\W+([\d.]+)",
         "km_ucreti": r"KM_UCRETI\W+([\d.]+)",
+        "dahil_km": r"DAHIL_KM\W+([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE\W+([\d.]+)",
         "min_km": r"MIN_KM\W+([\d.]+)",
         "max_km": r"MAX_KM\W+([\d.]+)",
@@ -131,7 +134,7 @@ def para_goster(dil, deger):
 
 
 def fiyat_hesapla(km):
-    toplam = round(SABIT["acilis_ucreti"] + km * SABIT["km_ucreti"] + 1e-9, 2)
+    toplam = round(SABIT["acilis_ucreti"] + max(0, km - SABIT["dahil_km"]) * SABIT["km_ucreti"] + 1e-9, 2)
     kapora = round(toplam * SABIT["kapora_yuzde"] / 100 + 1e-9, 2)
     return toplam, kapora, round(toplam - kapora, 2)
 
@@ -414,7 +417,11 @@ for dil in DILLER:
         z = seo.zone_data(dil, SEO_CTX)
 
         def satir(o):
-            fiyat_etiketi = s["zones_from"].replace("{price}", o["fiyat_metin"])
+            # gorunen liste: yuvarlak "des" fiyati (musteri istegi). Musteri onayli deger varsa o, yoksa
+            # formul fiyatinin ustundeki ilk 5 EUR kati. Odeme tutari hep fiyat_hesapla() ile hesaplanir.
+            yuvarlak = DES_FIYAT.get((o["alis_anahtar"], o["varis_anahtar"]),
+                                     math.ceil(o["fiyat"] / 5 - 1e-9) * 5)
+            fiyat_etiketi = s["zones_from"].replace("{price}", para_yuvarlak(dil, yuvarlak))
             return (f'<a class="chip sat" href="#rezervasyon" data-alis="{o["alis_anahtar"]}" '
                     f'data-varis="{o["varis_anahtar"]}"><span class="sat-ad"><b>{esc(o["ad"])}</b>'
                     f'<small>{esc(o["ulke_ad"])} · {o["km"]} km</small></span>'

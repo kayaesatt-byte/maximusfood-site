@@ -15,6 +15,7 @@ declare(strict_types=1);
 //      build.py derleme sirasinda esitligi kontrol eder (sartname §4).
 const ACILIS_UCRETI  = 10.00;  // indi-bindi (EUR)
 const KM_UCRETI      = 1.99;   // km basina (EUR)
+const DAHIL_KM        = 3;      // acilis ucretine dahil ilk km
 const KAPORA_YUZDE   = 20;     // on odeme yuzdesi
 const MIN_KM         = 1;
 const MAX_KM         = 800;
@@ -27,7 +28,7 @@ require_once __DIR__ . '/mailer.php';
 /** Toplam / kapora / aracta odenecek. Iki ondalik. */
 function fiyat_hesapla(int $km): array
 {
-    $toplam = round(ACILIS_UCRETI + $km * KM_UCRETI, 2);
+    $toplam = round(ACILIS_UCRETI + max(0, $km - DAHIL_KM) * KM_UCRETI, 2);
     $kapora = round($toplam * KAPORA_YUZDE / 100, 2);
     $kalan  = round($toplam - $kapora, 2);
     return [$toplam, $kapora, $kalan];

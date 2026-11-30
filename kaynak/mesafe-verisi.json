@@ -3,6 +3,7 @@
   "sabitler": {
     "acilis_ucreti": 10.0,
     "km_ucreti": 1.99,
+    "dahil_km": 3,
     "kapora_yuzde": 20,
     "yol_katsayisi": 1.17,
     "min_km": 1,

@@ -209,6 +209,7 @@ def _yer_tutucular(dil, ctx):
     d = {
         "base": para_goster(dil, sabit["acilis_ucreti"]),
         "perkm": para_goster(dil, sabit["km_ucreti"]),
+        "incl": str(int(sabit["dahil_km"])),
         "pct": str(sabit["kapora_yuzde"]),
         "company": isl["unvan"],
         "vat": isl["kdv"],
@@ -662,13 +663,14 @@ def llms_txt(ctx):
     s = _s(en, ctx)
     base, perkm = para_goster(en, sabit["acilis_ucreti"]), para_goster(en, sabit["km_ucreti"])
     pct = sabit["kapora_yuzde"]
+    incl = int(sabit["dahil_km"])
     havalimanlari = ", ".join(f'{yer_adi(ctx, k, en)}' for k in ALAN_HAVALIMANLARI)
     L = []
     L.append(f'# {isl["marka"]}')
     L.append("")
     L.append(f'> {isl["marka"]} is a taxi and airport transfer service based in Zaventem, Belgium, operated by '
              f'{isl["unvan"]} (VAT {isl["kdv"]}). Every ride has a price fixed in advance: a base fare of {base} '
-             f'plus {perkm} per kilometre. The service runs 24/7 across Belgium and to Germany, France, '
+             f'(first {incl} km included) plus {perkm} per kilometre beyond that. The service runs 24/7 across Belgium and to Germany, France, '
              f'Luxembourg and the Netherlands. The website is available in French (Belgium), Dutch (Belgium), '
              f'English and Turkish.')
     L.append("")
@@ -696,7 +698,7 @@ def llms_txt(ctx):
              f'or WhatsApp ({isl["whatsapp"]}).')
     L.append("")
     L.append("## Pricing")
-    L.append(f"- Formula: total price = {base} base fare + {perkm} per kilometre driven.")
+    L.append(f"- Formula: total price = {base} base fare (first {incl} km included) + {perkm} for each kilometre beyond {incl} km.")
     L.append("- The price shown at booking is final. There is no night or weekend surcharge.")
     L.append(f"- Airport flat rate: for airports a fixed airport price is also offered; today's price can be "
              f"requested on WhatsApp ({isl['whatsapp']}).")
@@ -750,8 +752,8 @@ def llms_full_txt(ctx):
     L.append(f'- Trading name: {isl["marka"]}. Legal entity: {isl["unvan"]}. VAT: {isl["kdv"]}.')
     L.append(f'- Business address: {isl["adres"]}.')
     L.append(f'- Phone and WhatsApp: {isl["telefon"]} ({isl["whatsapp"]}). Email: {isl["eposta"]}.')
-    L.append(f"- Price formula: {para_goster('en', sabit['acilis_ucreti'])} base fare + "
-             f"{para_goster('en', sabit['km_ucreti'])} per kilometre. Deposit {sabit['kapora_yuzde']}% online, "
+    L.append(f"- Price formula: {para_goster('en', sabit['acilis_ucreti'])} base fare (first {int(sabit['dahil_km'])} km included) + "
+             f"{para_goster('en', sabit['km_ucreti'])} per additional kilometre. Deposit {sabit['kapora_yuzde']}% online, "
              f"balance to the driver.")
     L.append("- Availability: every day, 24 hours a day. Area: Belgium, Germany, France, Luxembourg, Netherlands.")
     L.append("")

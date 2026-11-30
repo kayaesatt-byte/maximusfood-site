@@ -17,6 +17,7 @@
 var SABIT = {
   ACILIS: 10.00,        // indi-bindi (EUR)
   KM_UCRET: 1.99,       // km basina (EUR)
+  DAHIL_KM: 3,          // acilis ucretine dahil ilk km (ucretsiz)
   KAPORA_YUZDE: 20,     // on odeme yuzdesi
   YOL_KATSAYI: 1.17,    // haversine -> karayolu katsayisi
   MIN_KM: 1,
@@ -135,7 +136,7 @@ function paneliGuncelle(){
     if (onlineDetay) onlineDetay.textContent = doldur(SOZ.paym_online_d, {deposit:"—", rest:"—"});
     return;
   }
-  var toplam = Math.round((SABIT.ACILIS + durum.km * SABIT.KM_UCRET) * 100) / 100;
+  var toplam = Math.round((SABIT.ACILIS + Math.max(0, durum.km - SABIT.DAHIL_KM) * SABIT.KM_UCRET) * 100) / 100;
   var kapora = Math.round(toplam * SABIT.KAPORA_YUZDE) / 100;
   var kalan  = Math.round((toplam - kapora) * 100) / 100;
   degerYaz("toplam", paraFormat(toplam));
@@ -597,37 +598,6 @@ $("btn-online").addEventListener("click", function(){
   document.body.appendChild(f);
   odemeGonderildi = true;
   f.submit();
-});
-
-/* ---- WhatsApp ile onayla: bos/yarim satir olmadan mesaj kur ---- */
-$("btn-wa").addEventListener("click", function(){
-  hataTemizle();
-  var h = ortakDogrula();   /* iletisim WhatsApp'ta OPSIYONEL */
-  if (h){ hataGoster(h.mesaj, h.odak); return; }
-  var aracAd = aracAdi();
-  var satirlar = [SOZ.wa_title, ""];
-  satirlar.push(doldur(SOZ.wa_route, {from: $("f-alis").value.trim(), to: $("f-varis").value.trim()}));
-  satirlar.push(doldur(SOZ.wa_date, {date: tarihYaz($("f-tarih").value, $("f-saat").value)}));
-  if ($("f-donus").checked && $("f-donus-tarih").value)
-    satirlar.push(doldur(SOZ.wa_return, {date: tarihYaz($("f-donus-tarih").value, $("f-donus-saat").value)}));
-  satirlar.push(doldur(SOZ.wa_pax, {pax: durum.sayac.yolcu}));
-  if (durum.sayac.buyuk > 0 || durum.sayac.kucuk > 0)
-    satirlar.push(doldur(SOZ.wa_bags, {big: durum.sayac.buyuk, small: durum.sayac.kucuk}));
-  satirlar.push(doldur(SOZ.wa_vehicle, {vehicle: aracAd}));
-  if (durum.km !== null){
-    var toplam = Math.round((SABIT.ACILIS + durum.km * SABIT.KM_UCRET) * 100) / 100;
-    var kapora = Math.round(toplam * SABIT.KAPORA_YUZDE) / 100;
-    satirlar.push(doldur(SOZ.wa_price, {price: paraFormat(toplam)}));
-    satirlar.push(doldur(SOZ.wa_deposit, {deposit: paraFormat(kapora)}));
-    satirlar.push(doldur(SOZ.wa_rest, {rest: paraFormat(Math.round((toplam-kapora)*100)/100)}));
-  }
-  var ad = $("f-ad").value.trim(), ep = $("f-eposta").value.trim(), tel = $("f-telefon").value.trim();
-  if (ad) satirlar.push(doldur(SOZ.wa_name, {name: ad}));
-  if (tel) satirlar.push(doldur(SOZ.wa_phone, {phone: tel}));
-  if (ep) satirlar.push(doldur(SOZ.wa_email, {email: ep}));
-  /* bos/yarim satir suzgeci: ust uste bos satir birakma */
-  var temiz = satirlar.filter(function(s, i){ return !(s === "" && i > 1); });
-  window.open(WA_LINK + "?text=" + encodeURIComponent(temiz.join("\n")), "_blank", "noopener");
 });
 
 /* baslangic durumu */
