@@ -102,6 +102,7 @@ export function RegisterForm() {
         <div className="sm:col-span-2"><Field label={t.auth.street + " *"}><input name="street" required autoComplete="street-address" className={input} /></Field></div>
         <Field label={t.auth.postcode + " *"}><input name="postcode" required autoComplete="postal-code" className={input} /></Field>
         <Field label={t.auth.city + " *"}><input name="city" required autoComplete="address-level2" className={input} /></Field>
+        <div className="sm:col-span-2"><Field label={t.auth.sells + " *"}><input name="sells" required maxLength={300} placeholder={t.auth.sellsPlaceholder} className={input} /></Field></div>
         <Field label={t.auth.heardFrom}>
           <select name="heardFrom" className={input} defaultValue="">
             <option value="">—</option>
