@@ -196,6 +196,8 @@ export const nl = {
     terms: "Door te registreren aanvaardt u dat Maximus uw gegevens gebruikt om uw bestellingen te verwerken (B2B).",
     extraPhones: "Andere WhatsApp-nummers die bestellen",
     extraPhonesHint: "Optioneel. Nummers van uw medewerkers, één per regel (maximaal 5). Bestellingen van deze nummers komen op uw zaak.",
+    sells: "Welke producten verkoopt u? (kort)",
+    sellsPlaceholder: "bv. döner, pizza, frieten, sauzen",
     heardFrom: "Hoe hoorde u van ons? (optioneel)",
     heardFromDetail: "Naam van de verkoper of toelichting (optioneel)",
     heardFromOptions: [{ value: "salesperson", label: "Een verkoper van Maximus" }, { value: "whatsapp", label: "WhatsApp" }, { value: "social", label: "Instagram of Facebook" }, { value: "google", label: "Google" }, { value: "acquaintance", label: "Via een kennis of collega" }, { value: "other", label: "Andere" }],

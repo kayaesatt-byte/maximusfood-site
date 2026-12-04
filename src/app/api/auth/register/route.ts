@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { getStore } from "@/server/store";
 import { hashPassword, publicProfile, setSessionCookie } from "@/server/auth";
 import { notifyOwnerNewRegistration } from "@/server/notify";
 import { parsePhones, validPhone } from "@/server/phones";
 import { parseHeardFrom } from "@/server/heard-from";
+import { parseSells } from "@/server/sells";
 
 
 export async function POST(req: Request) {
@@ -24,8 +25,9 @@ export async function POST(req: Request) {
   const postcode = (body.postcode ?? "").trim();
   const city = (body.city ?? "").trim();
   const extraPhones = parsePhones(body.extraPhones);
+  const sells = parseSells(body.sells);
   const consent = body.consent === "on" || body.consent === "true" || (body.consent as unknown) === true;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8 || !company || !firstName || !lastName || !validPhone(phone) || !street || !postcode || !city) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8 || !company || !firstName || !lastName || !validPhone(phone) || !street || !postcode || !city || !sells) {
     return NextResponse.json({ error: "required" }, { status: 400 });
   }
   if (!consent) return NextResponse.json({ error: "consent" }, { status: 400 });
@@ -50,10 +52,12 @@ export async function POST(req: Request) {
     country: (body.country ?? "BE").trim() || "BE",
     businessType: (body.businessType ?? "").trim() || undefined,
     ...parseHeardFrom(body),
+    sells,
     lang: body.lang === "tr" ? "tr" : "nl",
     status: "pending",
   });
-  void notifyOwnerNewRegistration(customer);
+  // after(): sunucusuz ortamda yanıt dönünce işlem kesilmesin, bildirim bitene kadar çalışsın.
+  after(() => notifyOwnerNewRegistration(customer));
   await setSessionCookie(customer.id);
   return NextResponse.json({ customer: publicProfile(customer) }, { status: 201 });
 }

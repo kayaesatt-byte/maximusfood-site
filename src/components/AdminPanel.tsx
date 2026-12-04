@@ -108,7 +108,7 @@ export default function AdminPanel() {
           <tbody className="divide-y divide-cream-200">
             {rows.map((c) => (
               <tr key={c.id}>
-                <td className="px-4 py-3"><p className="font-semibold text-ink-900">{c.company}</p>{c.vat && <p className="text-xs text-ink-500">{c.vat}</p>}{(c.city || c.street) && <p className="text-xs text-ink-500">{[c.street, [c.postcode, c.city].filter(Boolean).join(" ")].filter(Boolean).join(", ")}</p>}{c.businessType && <p className="text-xs text-ink-500">{c.businessType}</p>}</td>
+                <td className="px-4 py-3"><p className="font-semibold text-ink-900">{c.company}</p>{c.vat && <p className="text-xs text-ink-500">{c.vat}</p>}{(c.city || c.street) && <p className="text-xs text-ink-500">{[c.street, [c.postcode, c.city].filter(Boolean).join(" ")].filter(Boolean).join(", ")}</p>}{c.businessType && <p className="text-xs text-ink-500">{c.businessType}</p>}{c.sells && <p className="text-xs text-ink-500">{c.sells}</p>}</td>
                 <td className="px-4 py-3">{c.firstName} {c.lastName}</td>
                 <td className="px-4 py-3"><a href={`https://wa.me/${c.phone.replace(/[^\d]/g, "").replace(/^0/, "32")}`} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline">{c.phone}</a></td>
                 <td className="px-4 py-3"><a href={`mailto:${c.email}`} className="text-brand-600 hover:underline">{c.email}</a></td>

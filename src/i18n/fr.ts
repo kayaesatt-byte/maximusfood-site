@@ -198,6 +198,8 @@ export const fr: Dictionary = {
     terms: "En vous inscrivant, vous acceptez que Maximus utilise vos données pour traiter vos commandes (B2B).",
     extraPhones: "Autres numéros WhatsApp qui commandent",
     extraPhonesHint: "Facultatif. Numéros de vos collaborateurs, un par ligne (5 au maximum). Les commandes de ces numéros sont attribuées à votre établissement.",
+    sells: "Quels produits vendez-vous ? (en bref)",
+    sellsPlaceholder: "p. ex. döner, pizza, frites, sauces",
     heardFrom: "Comment nous avez-vous connus ? (facultatif)",
     heardFromDetail: "Nom du vendeur ou précision (facultatif)",
     heardFromOptions: [{ value: "salesperson", label: "Un vendeur de Maximus" }, { value: "whatsapp", label: "WhatsApp" }, { value: "social", label: "Instagram ou Facebook" }, { value: "google", label: "Google" }, { value: "acquaintance", label: "Par une connaissance ou un collègue" }, { value: "other", label: "Autre" }],
