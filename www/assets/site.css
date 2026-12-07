@@ -603,3 +603,32 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 .hava-kart .hs-yol{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:700}
 .hava-kart .hs-fiyat{font-size:1.5rem;letter-spacing:-.02em}
 @media (min-width:760px){.hava-izgara{grid-template-columns:repeat(3,1fr)}}
+
+/* Genis ekran: rezervasyon, fotografin ustunde yatay arama cubugu (musteri istegi: Transfeero duzeni) */
+@media (min-width:1100px){
+  .hero-ic{grid-template-columns:minmax(0,1fr);gap:28px;padding:40px 48px 32px}
+  .hero-metin{max-width:900px;gap:14px}
+  .hero-metin h1{font-size:clamp(2.6rem,3.9vw,3.5rem)}
+  .hero-alt{max-width:72ch;font-size:1.06rem}
+  .rez{grid-template-columns:minmax(0,1fr) minmax(300px,420px);column-gap:36px;row-gap:16px;align-content:start;align-items:center;padding:22px 28px 26px}
+  .rez > .adim{grid-column:1/-1}
+  .rez h2{font-size:1.2rem}
+  .adim.acik[data-adim="1"]{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:12px;row-gap:12px;align-items:stretch}
+  .adim[data-adim="1"] > *{grid-column:1/-1;min-width:0}
+  .adim[data-adim="1"] > .rota{grid-column:span 8;grid-template-columns:1fr 1fr;gap:12px}
+  .adim[data-adim="1"] > .rota .kutu--ikon{padding-right:36px}
+  .adim[data-adim="1"] > .rota .kutu--ikon:first-of-type{padding-right:36px}
+  .adim[data-adim="1"] > .rota .swap{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px}
+  .adim[data-adim="1"] > .rota .swap:hover{transform:translate(-50%,-50%) rotate(180deg)}
+  .adim[data-adim="1"] > .rota .kutu--ikon:last-of-type{padding-left:30px}
+  .adim[data-adim="1"] > .rota{grid-row:1}
+  .adim[data-adim="1"] > .ikili:not(.ikili--yan):not(#donus-alani){grid-column:9/13;grid-row:1}
+  .adim[data-adim="1"] > .servis-notu{grid-column:1/-1;grid-row:2}
+  .adim[data-adim="1"] > .hata-kutu{grid-column:1/-1;grid-row:3}
+  .adim[data-adim="1"] > .ikili--yan{grid-column:1/5;grid-row:4;grid-template-columns:1fr 1fr;align-self:start}
+  .adim[data-adim="1"] > .fiyat-panel{grid-column:5/10;grid-row:4;align-self:stretch}
+  .adim[data-adim="1"] > .btn-ileri{grid-column:10/13;grid-row:4;align-self:end;min-height:64px}
+  .adim[data-adim="1"] > #donus-alani{grid-column:1/9;grid-row:5}
+  .ikili--yan .donus label{min-height:64px;padding:0 14px}
+  .fiyat-buyuk{font-size:1.9rem}
+}
