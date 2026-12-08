@@ -11,3 +11,4 @@ vercel-out/
 **/orders/kayit.log
 **/orders/rl/
 *.tmp
+netlify-out/
