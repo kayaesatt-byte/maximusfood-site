@@ -19,6 +19,7 @@ const { formCoz, govdeOku, sarmala } = require('./_lib/guvenlik');
 const { odemeGetir, mollie, ODEME_ID } = require('./_lib/mollie');
 const { metadataDanSiparis } = require('./_lib/siparis');
 const { epostaGonder, musteriEpostaHtml, sirketEpostaMetni } = require('./_lib/mail');
+const { whatsappAktif, whatsappGonder } = require('./_lib/wa');
 const { t } = require('./_lib/dil');
 const { h, yanitMetin } = require('./_lib/html');
 const { cfg } = require('./_lib/config');
@@ -152,23 +153,25 @@ module.exports = sarmala('webhook', async function handler(req, res, ctx) {
         yanitMetin(res, 500, 'eposta hatasi');
         return;
       }
-      if (sonuc.atlandi) {
-        yanitMetin(res, 200, 'OK');
-        return;
-      }
-      durum.musteri = true;
+      // Brevo yoksa musteri e-postasi atlanir; sirket bildirimi (WhatsApp) yine de gider
+      if (!sonuc.atlandi) durum.musteri = true;
     }
     if (!durum.sirket) {
       const isEmri = sirketEpostaMetni(s);
-      const sonuc = await epostaGonder(
-        cfg().companyEmail,
-        'Yeni rezervasyon · ' + s.no + ' · ' + s.alis + ' -> ' + s.varis,
-        '<pre style="font-family:monospace;font-size:13px;">' + h(isEmri) + '</pre>',
-        isEmri
-      );
+      let sonuc;
+      if (whatsappAktif()) {
+        sonuc = await whatsappGonder(isEmri); // is emri WhatsApp'a; sirkete e-posta gonderilmez
+      } else {
+        sonuc = await epostaGonder(
+          cfg().companyEmail,
+          'Yeni rezervasyon · ' + s.no + ' · ' + s.alis + ' -> ' + s.varis,
+          '<pre style="font-family:monospace;font-size:13px;">' + h(isEmri) + '</pre>',
+          isEmri
+        );
+      }
       if (!sonuc.ok) {
-        kayit('hata', 'webhook: sirket e-postasi gonderilemedi ' + s.no + ' -> 500 (Mollie yeniden deneyecek)');
-        yanitMetin(res, 500, 'eposta hatasi');
+        kayit('hata', 'webhook: sirket bildirimi gonderilemedi ' + s.no + ' -> 500 (Mollie yeniden deneyecek)');
+        yanitMetin(res, 500, 'bildirim hatasi');
         return;
       }
       if (sonuc.atlandi) {
