@@ -9,6 +9,7 @@ const { cfg } = require('./config');
 const { t, dilSec, isletme, para, paraSent, tarihGoster } = require('./dil');
 const { h } = require('./html');
 const { kayit } = require('./log');
+const { smtpAktif, smtpGonder } = require('./smtp');
 
 /**
  * E-posta gonderir. Doner: { ok, atlandi, yontem, hata }
@@ -17,6 +18,10 @@ const { kayit } = require('./log');
  */
 async function epostaGonder(kime, konu, html, duzMetin) {
   const c = cfg();
+  if (smtpAktif()) {
+    const r = await smtpGonder(kime, konu, html, duzMetin, c.companyEmail);
+    return { ok: r.ok, atlandi: false, yontem: 'smtp', hata: r.hata };
+  }
   if (!c.brevoKey) {
     kayit('uyari', 'BREVO_API_KEY yok: e-posta gonderilemedi');
     return { ok: true, atlandi: true, yontem: 'yok', hata: null };
