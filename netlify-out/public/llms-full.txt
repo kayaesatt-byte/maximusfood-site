@@ -1,0 +1,346 @@
+# EuropaTaxi24 (full text)
+
+> Full text of https://europetaxi24.be in French (Belgium), Dutch (Belgium), English and Turkish. EuropaTaxi24 is a taxi and airport transfer service based in Zaventem, Belgium, operated by CAN COMPANY (VAT BE 1016.219.906). Last updated: 2026-12-08.
+
+## Company facts (language independent)
+- Trading name: EuropaTaxi24. Legal entity: CAN COMPANY. VAT: BE 1016.219.906.
+- Business address: Excelsiorlaan 31, 1930 Zaventem, Belgium.
+- Phone and WhatsApp: +32 493 83 98 98 (https://wa.me/32493839898). Email: Europataxisrl@gmail.com.
+- Price formula: €10 base fare (first 3 km included) + €1.99 per additional kilometre. Deposit 20% online, balance to the driver.
+- Availability: every day, 24 hours a day. Area: Belgium, Germany, France, Luxembourg, Netherlands.
+
+## Français (fr-BE): https://europetaxi24.be/fr/
+
+### Taxi & transfert aéroport · Belgique et Benelux
+Votre taxi dans le Benelux, au prix fixé d'avance. Indiquez votre départ et votre destination : le prix exact s'affiche immédiatement. Acompte de 20 % en ligne, le reste au chauffeur. 7j/7, partout où vous voulez aller.
+
+### Comment ça marche
+- Indiquez votre trajet: Départ, arrivée, date : le prix exact s'affiche immédiatement.
+- Réservez en 2 minutes: Acompte de 20 % en ligne, le reste se règle au chauffeur.
+- Voyagez l'esprit libre: Votre chauffeur est là à l'heure. Le solde se règle dans la voiture.
+
+### Pourquoi EuropaTaxi24
+- Prix fixe, zéro surprise: Le prix affiché à la réservation est celui que vous payez. Pas de compteur qui tourne.
+- Disponible jour et nuit: Vols matinaux, arrivées tardives : nous roulons 7j/7, 24h/24.
+- Aéroports et longue distance: Zaventem, Charleroi, Schiphol, Paris, Cologne : transferts en Belgique, au Benelux et au-delà.
+- Chauffeurs professionnels: Chauffeurs agréés et véhicules récents, assurés et bien entretenus.
+
+### Notre flotte
+- Tesla Model 3: Économie (4 passagers · 2 grandes + 2 petites valises)
+- Tesla Model Y: SUV électrique, grand coffre (4 passagers · 4 grandes + 2 petites valises)
+- Kia PV5: Van électrique (6 passagers · 6 grandes + 4 petites valises)
+
+### Trajets populaires
+Prix calculés avec notre formule : 10 € (jusqu'à 3 km) + 1,99 € par km au-delà.
+
+| Trajet | Distance | Prix total | Acompte en ligne | Solde au chauffeur |
+|---|---|---|---|---|
+| Bruxelles → Brussels Airport (Zaventem) | 13 km | 29,90 € | 5,98 € | 23,92 € |
+| Bruxelles → Aéroport de Charleroi (CRL) | 55 km | 113,48 € | 22,70 € | 90,78 € |
+| Gand → Brussels Airport (Zaventem) | 56 km | 115,47 € | 23,09 € | 92,38 € |
+| Anvers → Brussels Airport (Zaventem) | 37 km | 77,66 € | 15,53 € | 62,13 € |
+| Bruxelles → Anvers | 45 km | 93,58 € | 18,72 € | 74,86 € |
+| Bruxelles → Gand | 56 km | 115,47 € | 23,09 € | 92,38 € |
+| Bruxelles → Amsterdam Schiphol (AMS) | 193 km | 388,10 € | 77,62 € | 310,48 € |
+| Bruxelles → Paris | 315 km | 630,88 € | 126,18 € | 504,70 € |
+| Bruges → Brussels Airport (Zaventem) | 107 km | 216,96 € | 43,39 € | 173,57 € |
+| Liège → Brussels Airport (Zaventem) | 90 km | 183,13 € | 36,63 € | 146,50 € |
+
+### Zones de service : Belgique et pays voisins
+Prix indicatifs arrondis, de centre-ville à centre-ville au départ de Bruxelles. Le prix exact de votre trajet, calculé avec notre formule (10 € jusqu'à 3 km, puis 1,99 € par km), s'affiche à la réservation.
+- Transferts aéroport: Brussels Airport (Zaventem) (13 km, 29,90 €); Aéroport de Charleroi (CRL) (55 km, 113,48 €); Aéroport d'Eindhoven (EIN) (118 km, 238,85 €); Amsterdam Schiphol (AMS) (193 km, 388,10 €); Aéroport de Cologne/Bonn (CGN) (230 km, 461,73 €); Paris Charles de Gaulle (CDG) (283 km, 567,20 €); Paris Orly (ORY) (322 km, 644,81 €)
+- Villes en Belgique: Louvain (27 km, 57,76 €); Malines (27 km, 57,76 €); Anvers (45 km, 93,58 €); Gand (56 km, 115,47 €); Namur (64 km, 131,39 €); Mons (67 km, 137,36 €); Hasselt (83 km, 169,20 €); Courtrai (90 km, 183,13 €); Bruges (100 km, 203,03 €); Liège (100 km, 203,03 €); Ostende (114 km, 230,89 €)
+- Trajets transfrontaliers: Breda (102 km, 207,01 €); Maastricht (115 km, 232,88 €); Eindhoven (122 km, 246,81 €); Rotterdam (148 km, 298,55 €); La Haye (172 km, 346,31 €); Utrecht (180 km, 362,23 €); Amsterdam (210 km, 421,93 €); Lille (112 km, 226,91 €); Dunkerque (165 km, 332,38 €); Calais (203 km, 408,00 €); Paris (315 km, 630,88 €); Aix-la-Chapelle (142 km, 286,61 €); Cologne (215 km, 431,88 €); Düsseldorf (222 km, 445,81 €); Francfort (400 km, 800,03 €); Luxembourg (220 km, 441,83 €)
+
+### Mode de paiement
+- Vous payez un acompte de 20 % en ligne via Bancontact, carte de crédit ou Apple Pay (paiement sécurisé par Mollie). Le solde se règle au chauffeur, en espèces ou par carte.
+- Aux aéroports, l'attente est gratuite pendant 60 minutes après l'atterrissage. Aux autres adresses, les 15 premières minutes sont offertes, ensuite 0,50 € par minute.
+- Annulation à plus de 24 heures du départ : remboursement intégral. À moins de 24 heures du départ, l'acompte n'est pas remboursé.
+
+### Questions fréquentes
+**Comment le prix est-il calculé ?**
+Prise en charge de 10 € (jusqu'à 3 km inclus) plus 1,99 € par kilomètre supplémentaire. Le prix affiché à la réservation est définitif : aucun supplément de nuit ou de week-end.
+
+**Comment se passe le paiement ?**
+Vous payez un acompte de 20 % en ligne via Bancontact, carte de crédit ou Apple Pay (paiement sécurisé par Mollie). Le solde se règle au chauffeur, en espèces ou par carte.
+
+**Puis-je annuler ma réservation ?**
+Oui. À plus de 24 heures du départ, l'acompte est intégralement remboursé. À moins de 24 heures, l'acompte reste dû.
+
+**Mon vol a du retard, que se passe-t-il ?**
+Aux aéroports, l'attente est gratuite pendant 60 minutes après l'atterrissage. Aux autres adresses, les 15 premières minutes sont offertes, ensuite 0,50 € par minute.
+
+**Roulez-vous vers l'étranger ?**
+Oui : Allemagne, France, Luxembourg et Pays-Bas. Paris, Amsterdam, Cologne ou Schiphol, le prix se calcule de la même façon.
+
+**Combien de passagers et de bagages ?**
+Jusqu'à 6 passagers et 6 grandes valises avec notre Kia PV5. Pour 4 passagers ou moins, la Tesla Model 3 ou la Tesla Model Y suffit.
+
+**Combien coûte un taxi de Bruxelles à l'aéroport de Zaventem (BRU) ?**
+Du centre de Bruxelles à Brussels Airport (Zaventem), le transfert aéroport fait environ 13 km, soit 29,90 € au tarif kilométrique (10 € (jusqu'à 3 km) + 1,99 € par km au-delà). Depuis Gand (environ 56 km), comptez 115,47 €. Le prix confirmé à la réservation est définitif ; pour le forfait aéroport, demandez le prix du jour par WhatsApp. Acompte de 20 % en ligne, le reste au chauffeur.
+
+**Combien coûte un taxi de Bruxelles à l'aéroport de Charleroi (CRL) ?**
+De Bruxelles à l'aéroport de Charleroi, la navette en taxi fait environ 55 km, soit 113,48 € au tarif kilométrique (10 € (jusqu'à 3 km) + 1,99 € par km au-delà). Le prix confirmé à la réservation est définitif. À l'aéroport, l'attente est gratuite pendant 60 minutes après l'atterrissage.
+
+**Roulez-vous la nuit et tôt le matin ?**
+Oui, nous roulons 7j/7 et 24h/24, y compris pour les vols matinaux et les arrivées tardives. Il n'y a aucun supplément de nuit ou de week-end : le prix confirmé à la réservation ne change pas.
+
+**Combien coûte un taxi transfrontalier de Bruxelles vers Paris ou Amsterdam ?**
+Nous roulons vers l'Allemagne, la France, le Luxembourg et les Pays-Bas avec la même formule (10 € (jusqu'à 3 km) + 1,99 € par km au-delà). Au départ de Bruxelles : Amsterdam Schiphol, environ 193 km, soit 388,10 € ; Paris, environ 315 km, soit 630,88 €. Le prix exact s'affiche avant de réserver.
+
+### Informations société
+EuropaTaxi24 est un service de CAN COMPANY, TVA BE 1016.219.906.
+E-mail: Europataxisrl@gmail.com · Téléphone: +32 493 83 98 98
+CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium
+
+## Nederlands (nl-BE): https://europetaxi24.be/nl/
+
+### Taxi & luchthavenvervoer · België en Benelux
+Uw taxi in de Benelux, met vaste prijs op voorhand. Geef uw vertrek- en aankomstadres in en u ziet meteen de exacte prijs. Voorschot van 20 % online, de rest betaalt u aan de chauffeur. 7 dagen op 7, overal waar u naartoe wilt.
+
+### Zo werkt het
+- Geef uw rit in: Vertrek, aankomst, datum: de exacte prijs verschijnt meteen.
+- Reserveer in 2 minuten: Voorschot van 20 % online, de rest betaalt u aan de chauffeur.
+- Reis zonder zorgen: Uw chauffeur staat op tijd klaar. De rest betaalt u in de wagen.
+
+### Waarom EuropaTaxi24
+- Vaste prijs, geen verrassingen: De prijs bij de reservering is de prijs die u betaalt. Geen draaiende teller.
+- Dag en nacht beschikbaar: Vroege vluchten, late aankomsten: wij rijden 7 dagen op 7, dag en nacht.
+- Luchthavens en lange afstand: Zaventem, Charleroi, Schiphol, Parijs, Keulen: ritten in België, de Benelux en daarbuiten.
+- Professionele chauffeurs: Vergunde chauffeurs en recente, verzekerde en goed onderhouden wagens.
+
+### Onze vloot
+- Tesla Model 3: Economy (4 passagiers · 2 grote + 2 kleine koffers)
+- Tesla Model Y: Elektrische SUV, grote koffer (4 passagiers · 4 grote + 2 kleine koffers)
+- Kia PV5: Elektrische van (6 passagiers · 6 grote + 4 kleine koffers)
+
+### Populaire ritten
+Prijzen volgens onze formule: 10 € (tot 3 km) + 1,99 € per extra km.
+
+| Rit | Afstand | Totaalprijs | Voorschot online | Saldo aan chauffeur |
+|---|---|---|---|---|
+| Brussel → Brussels Airport (Zaventem) | 13 km | 29,90 € | 5,98 € | 23,92 € |
+| Brussel → Luchthaven Charleroi (CRL) | 55 km | 113,48 € | 22,70 € | 90,78 € |
+| Gent → Brussels Airport (Zaventem) | 56 km | 115,47 € | 23,09 € | 92,38 € |
+| Antwerpen → Brussels Airport (Zaventem) | 37 km | 77,66 € | 15,53 € | 62,13 € |
+| Brussel → Antwerpen | 45 km | 93,58 € | 18,72 € | 74,86 € |
+| Brussel → Gent | 56 km | 115,47 € | 23,09 € | 92,38 € |
+| Brussel → Amsterdam Schiphol (AMS) | 193 km | 388,10 € | 77,62 € | 310,48 € |
+| Brussel → Parijs | 315 km | 630,88 € | 126,18 € | 504,70 € |
+| Brugge → Brussels Airport (Zaventem) | 107 km | 216,96 € | 43,39 € | 173,57 € |
+| Luik → Brussels Airport (Zaventem) | 90 km | 183,13 € | 36,63 € | 146,50 € |
+
+### Werkgebied: België en de buurlanden
+Afgeronde richtprijzen van stadscentrum naar stadscentrum, vanuit Brussel. De exacte prijs van uw rit, berekend met onze formule (10 € tot 3 km, daarna 1,99 € per km), ziet u bij het reserveren.
+- Luchthavenvervoer: Brussels Airport (Zaventem) (13 km, 29,90 €); Luchthaven Charleroi (CRL) (55 km, 113,48 €); Eindhoven Airport (EIN) (118 km, 238,85 €); Amsterdam Schiphol (AMS) (193 km, 388,10 €); Luchthaven Keulen/Bonn (CGN) (230 km, 461,73 €); Parijs Charles de Gaulle (CDG) (283 km, 567,20 €); Parijs Orly (ORY) (322 km, 644,81 €)
+- Steden in België: Leuven (27 km, 57,76 €); Mechelen (27 km, 57,76 €); Antwerpen (45 km, 93,58 €); Gent (56 km, 115,47 €); Namen (64 km, 131,39 €); Bergen (67 km, 137,36 €); Hasselt (83 km, 169,20 €); Kortrijk (90 km, 183,13 €); Brugge (100 km, 203,03 €); Luik (100 km, 203,03 €); Oostende (114 km, 230,89 €)
+- Grensoverschrijdende ritten: Breda (102 km, 207,01 €); Maastricht (115 km, 232,88 €); Eindhoven (122 km, 246,81 €); Rotterdam (148 km, 298,55 €); Den Haag (172 km, 346,31 €); Utrecht (180 km, 362,23 €); Amsterdam (210 km, 421,93 €); Rijsel (112 km, 226,91 €); Duinkerke (165 km, 332,38 €); Calais (203 km, 408,00 €); Parijs (315 km, 630,88 €); Aken (142 km, 286,61 €); Keulen (215 km, 431,88 €); Düsseldorf (222 km, 445,81 €); Frankfurt (400 km, 800,03 €); Luxemburg (220 km, 441,83 €)
+
+### Betaalwijze
+- U betaalt een voorschot van 20 % online via Bancontact, kredietkaart of Apple Pay (beveiligd door Mollie). De rest betaalt u aan de chauffeur, cash of met de kaart.
+- Op de luchthaven wachten we gratis tot 60 minuten na de landing. Op andere adressen zijn de eerste 15 minuten gratis, daarna rekenen we 0,50 € per minuut aan.
+- Annuleert u meer dan 24 uur voor vertrek, dan wordt het voorschot volledig terugbetaald. Minder dan 24 uur voor vertrek wordt het voorschot niet terugbetaald.
+
+### Veelgestelde vragen
+**Hoe wordt de prijs berekend?**
+Instapgeld van 10 € (tot 3 km inbegrepen) plus 1,99 € per extra kilometer. De prijs bij de reservering is definitief: geen nacht- of weekendtoeslag.
+
+**Hoe verloopt de betaling?**
+U betaalt een voorschot van 20 % online via Bancontact, kredietkaart of Apple Pay (beveiligd door Mollie). De rest betaalt u aan de chauffeur, cash of met de kaart.
+
+**Kan ik mijn reservering annuleren?**
+Ja. Annuleert u meer dan 24 uur voor vertrek, dan krijgt u het voorschot volledig terug. Binnen de 24 uur wordt het voorschot niet terugbetaald.
+
+**Mijn vlucht heeft vertraging, wat nu?**
+Op de luchthaven wachten we gratis tot 60 minuten na de landing. Op andere adressen zijn de eerste 15 minuten gratis, daarna rekenen we 0,50 € per minuut aan.
+
+**Rijden jullie naar het buitenland?**
+Ja: Duitsland, Frankrijk, Luxemburg en Nederland. Of het nu Parijs, Amsterdam, Keulen of Schiphol is, de prijs wordt op dezelfde manier berekend.
+
+**Hoeveel passagiers en bagage kunnen mee?**
+Tot 6 passagiers en 6 grote koffers met onze Kia PV5. Voor 4 passagiers of minder volstaat de Tesla Model 3 of de Tesla Model Y.
+
+**Wat kost een luchthaventransfer van Brussel naar Brussels Airport (Zaventem, BRU)?**
+Van Brussel-centrum naar Brussels Airport (Zaventem) is het luchthavenvervoer ongeveer 13 km, of 29,90 € volgens het kilometertarief (10 € (tot 3 km) + 1,99 € per extra km). Vanuit Gent (ongeveer 56 km) betaalt u 115,47 €. De prijs die bij de reservering wordt bevestigd, is definitief; voor de vaste luchthavenprijs vraagt u de dagprijs via WhatsApp. Voorschot van 20 % online, de rest aan de chauffeur.
+
+**Wat kost een taxi van Brussel naar de luchthaven van Charleroi (CRL)?**
+Van Brussel naar de luchthaven van Charleroi is het ongeveer 55 km, of 113,48 € volgens het kilometertarief (10 € (tot 3 km) + 1,99 € per extra km). De prijs die bij de reservering wordt bevestigd, is definitief. Op de luchthaven wachten we gratis tot 60 minuten na de landing.
+
+**Rijdt u ook 's nachts en vroeg in de ochtend?**
+Ja, wij rijden 7 dagen op 7 en 24 uur op 24, ook voor vroege vluchten en late aankomsten. Er is geen nacht- of weekendtoeslag: de prijs die bij de reservering wordt bevestigd, verandert niet.
+
+**Wat kost een grensoverschrijdende taxi van Brussel naar Parijs of Amsterdam?**
+Wij rijden naar Duitsland, Frankrijk, Luxemburg en Nederland met dezelfde formule (10 € (tot 3 km) + 1,99 € per extra km). Vanuit Brussel: Amsterdam Schiphol is ongeveer 193 km, dus 388,10 €; Parijs is ongeveer 315 km, dus 630,88 €. De exacte prijs ziet u voordat u boekt.
+
+### Bedrijfsgegevens
+EuropaTaxi24 is een dienst van CAN COMPANY, BTW BE 1016.219.906.
+E-mail: Europataxisrl@gmail.com · Telefoon: +32 493 83 98 98
+CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium
+
+## English (en): https://europetaxi24.be/en/
+
+### Taxi & airport transfers · Belgium and Benelux
+Your taxi across the Benelux, priced before you ride. Enter your pickup and drop-off address and see the exact price instantly. Pay a 20% deposit online; the rest goes to your driver. Every day, wherever you want to go.
+
+### How it works
+- Enter your trip: Pickup, drop-off, date: your exact price appears instantly.
+- Book in 2 minutes: Pay a 20% deposit online, the rest goes to your driver.
+- Travel with peace of mind: Your driver arrives on time. The rest is paid in the car.
+
+### Why EuropaTaxi24
+- Fixed price, zero surprises: The price you see at booking is the price you pay. No running meter.
+- Available day and night: Early flights, late arrivals: we're on the road 24/7.
+- Airports and long distance: Zaventem, Charleroi, Schiphol, Paris, Cologne: transfers across Belgium, the Benelux and beyond.
+- Professional drivers: Licensed drivers and modern, insured, well-maintained vehicles.
+
+### Our fleet
+- Tesla Model 3: Economy (4 passengers · 2 large + 2 small bags)
+- Tesla Model Y: Electric SUV, large boot (4 passengers · 4 large + 2 small bags)
+- Kia PV5: Electric van (6 passengers · 6 large + 4 small bags)
+
+### Popular routes
+Prices follow our formula: €10 (up to 3 km) + €1.99 per km beyond.
+
+| Route | Distance | Total price | Deposit online | Balance to driver |
+|---|---|---|---|---|
+| Brussels → Brussels Airport (Zaventem) | 13 km | €29.90 | €5.98 | €23.92 |
+| Brussels → Charleroi Airport (CRL) | 55 km | €113.48 | €22.70 | €90.78 |
+| Ghent → Brussels Airport (Zaventem) | 56 km | €115.47 | €23.09 | €92.38 |
+| Antwerp → Brussels Airport (Zaventem) | 37 km | €77.66 | €15.53 | €62.13 |
+| Brussels → Antwerp | 45 km | €93.58 | €18.72 | €74.86 |
+| Brussels → Ghent | 56 km | €115.47 | €23.09 | €92.38 |
+| Brussels → Amsterdam Schiphol (AMS) | 193 km | €388.10 | €77.62 | €310.48 |
+| Brussels → Paris | 315 km | €630.88 | €126.18 | €504.70 |
+| Bruges → Brussels Airport (Zaventem) | 107 km | €216.96 | €43.39 | €173.57 |
+| Liège → Brussels Airport (Zaventem) | 90 km | €183.13 | €36.63 | €146.50 |
+
+### Service areas: Belgium and neighbouring countries
+Rounded indicative prices, city centre to city centre, from Brussels. The exact price of your ride, calculated with our formula (€10 up to 3 km, then €1.99 per km), is shown when you book.
+- Airport transfers: Brussels Airport (Zaventem) (13 km, €29.90); Charleroi Airport (CRL) (55 km, €113.48); Eindhoven Airport (EIN) (118 km, €238.85); Amsterdam Schiphol (AMS) (193 km, €388.10); Cologne/Bonn Airport (CGN) (230 km, €461.73); Paris Charles de Gaulle (CDG) (283 km, €567.20); Paris Orly (ORY) (322 km, €644.81)
+- Cities in Belgium: Leuven (27 km, €57.76); Mechelen (27 km, €57.76); Antwerp (45 km, €93.58); Ghent (56 km, €115.47); Namur (64 km, €131.39); Mons (67 km, €137.36); Hasselt (83 km, €169.20); Kortrijk (90 km, €183.13); Bruges (100 km, €203.03); Liège (100 km, €203.03); Ostend (114 km, €230.89)
+- Cross-border rides: Breda (102 km, €207.01); Maastricht (115 km, €232.88); Eindhoven (122 km, €246.81); Rotterdam (148 km, €298.55); The Hague (172 km, €346.31); Utrecht (180 km, €362.23); Amsterdam (210 km, €421.93); Lille (112 km, €226.91); Dunkirk (165 km, €332.38); Calais (203 km, €408.00); Paris (315 km, €630.88); Aachen (142 km, €286.61); Cologne (215 km, €431.88); Düsseldorf (222 km, €445.81); Frankfurt (400 km, €800.03); Luxembourg (220 km, €441.83)
+
+### Payment method
+- You pay a 20% deposit online via Bancontact, credit card or Apple Pay (secured by Mollie). The rest is paid to the driver, in cash or by card.
+- At airports, waiting is free for 60 minutes after landing. At other addresses, the first 15 minutes are free, then 0.50 € per minute.
+- Cancel more than 24 hours before departure: full refund. Less than 24 hours before departure, the deposit is non-refundable.
+
+### Frequently asked questions
+**How is the price calculated?**
+A base fare of €10 (up to 3 km included) plus €1.99 per additional kilometre. The price shown at booking is final: no night or weekend surcharges.
+
+**How does payment work?**
+You pay a 20% deposit online via Bancontact, credit card or Apple Pay (secured by Mollie). The rest is paid to the driver, in cash or by card.
+
+**Can I cancel my booking?**
+Yes. Cancel more than 24 hours before departure and the deposit is fully refunded. Within 24 hours of departure, the deposit is non-refundable.
+
+**What if my flight is delayed?**
+At airports, waiting is free for 60 minutes after landing. At other addresses, the first 15 minutes are free, then 0.50 € per minute.
+
+**Do you drive abroad?**
+Yes: Germany, France, Luxembourg and the Netherlands. Paris, Amsterdam, Cologne or Schiphol, the price is calculated the same way.
+
+**How many passengers and bags fit?**
+Up to 6 passengers and 6 large suitcases in our Kia PV5. For 4 passengers or fewer, the Tesla Model 3 or the Tesla Model Y is plenty.
+
+**How much is a taxi from Brussels to Brussels Airport (Zaventem, BRU)?**
+From central Brussels to Brussels Airport (Zaventem), the airport transfer is about 13 km, so €29.90 at the per-kilometre rate (€10 (up to 3 km) + €1.99 per km beyond). From Ghent (about 56 km) it is €115.47. The price confirmed at booking is final; for the fixed airport price, ask for today's price on WhatsApp. Pay a 20% deposit online and the rest to the driver.
+
+**How much is a taxi from Brussels to Charleroi Airport (CRL)?**
+From Brussels to Charleroi Airport it is about 55 km, so €113.48 at the per-kilometre rate (€10 (up to 3 km) + €1.99 per km beyond). The price confirmed at booking is final. At the airport, waiting is free for 60 minutes after landing.
+
+**Do you drive at night and early in the morning?**
+Yes, we are available every day, 24 hours a day, including for early flights and late arrivals. There is no night or weekend surcharge: the price confirmed at booking does not change.
+
+**How much is a cross-border taxi from Brussels to Paris or Amsterdam?**
+We drive to Germany, France, Luxembourg and the Netherlands with the same formula (€10 (up to 3 km) + €1.99 per km beyond). From Brussels: Amsterdam Schiphol is about 193 km, so €388.10; Paris is about 315 km, so €630.88. The exact price is shown before you book.
+
+### Company details
+EuropaTaxi24 is a service of CAN COMPANY, VAT BE 1016.219.906.
+Email: Europataxisrl@gmail.com · Phone: +32 493 83 98 98
+CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium
+
+## Türkçe (tr): https://europetaxi24.be/tr/
+
+### Taksi & havalimanı transferi · Belçika ve Benelüks
+Benelüks'te taksiniz, fiyatı baştan belli. Nereden nereye gideceğinizi yazın, kesin fiyatı anında görün. %20 kaporayı online ödeyin, kalanı şoföre verin. Her gün, gitmek istediğiniz her yere.
+
+### Nasıl çalışır
+- Yolculuğunuzu girin: Alış, varış, tarih: kesin fiyat anında ekranda.
+- 2 dakikada ayırtın: %20 kaporayı online ödeyin, kalanı şoföre verin.
+- İçiniz rahat yolculuk edin: Şoförünüz saatinde kapınızda. Kalan tutar araçta ödenir.
+
+### Neden EuropaTaxi24
+- Sabit fiyat, sürpriz yok: Rezervasyonda gördüğünüz fiyat, ödeyeceğiniz fiyattır. İşleyen taksimetre yok.
+- Gece gündüz hizmet: Sabah uçuşları, gece varışları: her gün 7/24 yoldayız.
+- Havalimanı ve uzun mesafe: Zaventem, Charleroi, Schiphol, Paris, Köln: Belçika, Benelüks ve ötesine transfer.
+- Profesyonel şoförler: Lisanslı şoförler; yeni, sigortalı ve bakımlı araçlar.
+
+### Filomuz
+- Tesla Model 3: Ekonomi (4 yolcu · 2 büyük + 2 küçük valiz)
+- Tesla Model Y: Elektrikli SUV, geniş bagaj (4 yolcu · 4 büyük + 2 küçük valiz)
+- Kia PV5: Elektrikli van (6 yolcu · 6 büyük + 4 küçük valiz)
+
+### Popüler rotalar
+Fiyatlar formülümüzle hesaplanır: 10 € (ilk 3 km dahil) + sonraki her km için 1,99 €.
+
+| Güzergah | Mesafe | Toplam fiyat | Online kapora | Şoföre kalan |
+|---|---|---|---|---|
+| Brüksel → Brüksel Havalimanı (Zaventem) | 13 km | 29,90 € | 5,98 € | 23,92 € |
+| Brüksel → Charleroi Havalimanı (CRL) | 55 km | 113,48 € | 22,70 € | 90,78 € |
+| Gent → Brüksel Havalimanı (Zaventem) | 56 km | 115,47 € | 23,09 € | 92,38 € |
+| Anvers → Brüksel Havalimanı (Zaventem) | 37 km | 77,66 € | 15,53 € | 62,13 € |
+| Brüksel → Anvers | 45 km | 93,58 € | 18,72 € | 74,86 € |
+| Brüksel → Gent | 56 km | 115,47 € | 23,09 € | 92,38 € |
+| Brüksel → Amsterdam Schiphol (AMS) | 193 km | 388,10 € | 77,62 € | 310,48 € |
+| Brüksel → Paris | 315 km | 630,88 € | 126,18 € | 504,70 € |
+| Brugge → Brüksel Havalimanı (Zaventem) | 107 km | 216,96 € | 43,39 € | 173,57 € |
+| Liège → Brüksel Havalimanı (Zaventem) | 90 km | 183,13 € | 36,63 € | 146,50 € |
+
+### Hizmet bölgeleri: Belçika ve komşu ülkeler
+Yuvarlatılmış tahmini fiyatlar, Brüksel'den şehir merkezinden şehir merkezine. Yolculuğunuzun kesin fiyatı, formülümüzle (10 € ilk 3 km, sonrasında km başına 1,99 €) hesaplanır ve rezervasyon sırasında görünür.
+- Havalimanı transferi: Brüksel Havalimanı (Zaventem) (13 km, 29,90 €); Charleroi Havalimanı (CRL) (55 km, 113,48 €); Eindhoven Havalimanı (EIN) (118 km, 238,85 €); Amsterdam Schiphol (AMS) (193 km, 388,10 €); Köln/Bonn Havalimanı (CGN) (230 km, 461,73 €); Paris Charles de Gaulle (CDG) (283 km, 567,20 €); Paris Orly (ORY) (322 km, 644,81 €)
+- Belçika şehirleri: Leuven (27 km, 57,76 €); Mechelen (27 km, 57,76 €); Anvers (45 km, 93,58 €); Gent (56 km, 115,47 €); Namur (64 km, 131,39 €); Mons (67 km, 137,36 €); Hasselt (83 km, 169,20 €); Kortrijk (90 km, 183,13 €); Brugge (100 km, 203,03 €); Liège (100 km, 203,03 €); Oostende (114 km, 230,89 €)
+- Sınır ötesi yolculuklar: Breda (102 km, 207,01 €); Maastricht (115 km, 232,88 €); Eindhoven (122 km, 246,81 €); Rotterdam (148 km, 298,55 €); Lahey (172 km, 346,31 €); Utrecht (180 km, 362,23 €); Amsterdam (210 km, 421,93 €); Lille (112 km, 226,91 €); Dunkerque (165 km, 332,38 €); Calais (203 km, 408,00 €); Paris (315 km, 630,88 €); Aachen (142 km, 286,61 €); Köln (215 km, 431,88 €); Düsseldorf (222 km, 445,81 €); Frankfurt (400 km, 800,03 €); Lüksemburg (220 km, 441,83 €)
+
+### Ödeme yöntemi
+- %20 kaporayı Bancontact, kredi kartı veya Apple Pay ile online ödersiniz (Mollie güvencesiyle). Kalanı şoföre nakit veya kartla ödersiniz.
+- Havalimanlarında iniş sonrası 60 dakika bekleme ücretsizdir. Diğer adreslerde ilk 15 dakika ücretsiz, sonrası dakika başına 0,50 €.
+- Rezervasyona 24 saatten fazla süre varken yapılan iptallerde tam iade. Son 24 saat içinde kapora iade edilmez.
+
+### Sık sorulan sorular
+**Fiyat nasıl hesaplanıyor?**
+10 € açılış ücreti (ilk 3 km dahil) artı sonraki her kilometre için 1,99 €. Rezervasyondaki fiyat kesindir: gece veya hafta sonu farkı yok.
+
+**Ödeme nasıl yapılıyor?**
+%20 kaporayı Bancontact, kredi kartı veya Apple Pay ile online ödersiniz (Mollie güvencesiyle). Kalanı şoföre nakit veya kartla ödersiniz.
+
+**Rezervasyonumu iptal edebilir miyim?**
+Evet. Kalkışa 24 saatten fazla süre varsa kapora tam iade edilir. Son 24 saat içinde kapora iade edilmez.
+
+**Uçağım rötar yaparsa ne olur?**
+Havalimanlarında iniş sonrası 60 dakika bekleme ücretsizdir. Diğer adreslerde ilk 15 dakika ücretsiz, sonrası dakika başına 0,50 €.
+
+**Yurt dışına gidiyor musunuz?**
+Evet: Almanya, Fransa, Lüksemburg ve Hollanda. Paris, Amsterdam, Köln veya Schiphol; fiyat aynı şekilde hesaplanır.
+
+**Kaç yolcu ve valiz sığar?**
+Kia PV5'imiz en fazla 6 yolcu ve 6 büyük valiz alır. 4 yolcu ve altı için Tesla Model 3 veya Tesla Model Y yeterlidir.
+
+**Brüksel'den Brüksel Havalimanı'na (Zaventem, BRU) transfer ne kadar tutar?**
+Brüksel merkezinden Brussels Airport'a (Zaventem) havalimanı transferi yaklaşık 13 km'dir; kilometre tarifesiyle (10 € (ilk 3 km dahil) + sonraki her km için 1,99 €) 29,90 € tutar. Gent'ten (yaklaşık 56 km) 115,47 € tutar. Rezervasyonda onaylanan fiyat kesindir; havalimanı sabit fiyatı için günün fiyatını WhatsApp'tan sorabilirsiniz. %20 kaporayı online ödersiniz, kalanı şoföre verirsiniz.
+
+**Brüksel'den Charleroi Havalimanı'na (CRL) transfer ücreti nedir?**
+Brüksel'den Charleroi Havalimanı'na yaklaşık 55 km'dir; kilometre tarifesiyle (10 € (ilk 3 km dahil) + sonraki her km için 1,99 €) 113,48 € tutar. Rezervasyonda onaylanan fiyat kesindir. Havalimanlarında iniş sonrası 60 dakika bekleme ücretsizdir.
+
+**Gece ve sabahın erken saatlerinde hizmet veriyor musunuz?**
+Evet, her gün 7/24 hizmet veriyoruz; sabah erken uçuşlar ve geç saatteki varışlar dahil. Gece veya hafta sonu farkı yoktur: rezervasyonda onaylanan fiyat değişmez.
+
+**Brüksel'den Paris veya Amsterdam'a sınır ötesi taksi ne kadar?**
+Almanya, Fransa, Lüksemburg ve Hollanda'ya aynı formülle (10 € (ilk 3 km dahil) + sonraki her km için 1,99 €) gidiyoruz. Brüksel çıkışlı örnekler: Amsterdam Schiphol yaklaşık 193 km, 388,10 €; Paris yaklaşık 315 km, 630,88 €. Kesin fiyat rezervasyondan önce görüntülenir.
+
+### Şirket bilgileri
+EuropaTaxi24, CAN COMPANY şirketinin hizmetidir; KDV no BE 1016.219.906.
+E-posta: Europataxisrl@gmail.com · Telefon: +32 493 83 98 98
+CAN COMPANY · BE 1016.219.906 · Excelsiorlaan 31, 1930 Zaventem, Belgium

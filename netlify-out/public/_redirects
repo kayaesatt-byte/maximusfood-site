@@ -1,0 +1,9 @@
+/pay/create.php  /.netlify/functions/create  200
+/pay/webhook.php  /.netlify/functions/webhook  200
+/pay/success.php  /.netlify/functions/success  200
+/pay/orders.php  /.netlify/functions/orders  200
+/index.html  /  301!
+/fr/index.html  /fr/  301!
+/nl/index.html  /nl/  301!
+/en/index.html  /en/  301!
+/tr/index.html  /tr/  301!
