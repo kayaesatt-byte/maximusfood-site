@@ -236,7 +236,8 @@
     "pay_opt_full": "Payer la totalité",
     "paym_full_d": "{total} maintenant via Bancontact, carte de crédit ou Apple Pay. Rien à payer au chauffeur.",
     "succ_paid_full_d": "Merci ! Nous avons bien reçu votre paiement. Vous recevrez la confirmation par e-mail dans quelques instants. Rien à régler au chauffeur.",
-    "em_paid_full": "Montant payé"
+    "em_paid_full": "Montant payé",
+    "addr_hint": "Ajoutez le numéro de rue (ex. 43) pour un prix précis et une prise en charge facile."
   },
   "nl": {
     "dil_kod": "nl",
@@ -474,7 +475,8 @@
     "pay_opt_full": "Alles betalen",
     "paym_full_d": "{total} nu via Bancontact, kredietkaart of Apple Pay. U hoeft niets aan de chauffeur te betalen.",
     "succ_paid_full_d": "Bedankt! Uw betaling is ontvangen. U ontvangt zo meteen de bevestiging per e-mail. U hoeft niets aan de chauffeur te betalen.",
-    "em_paid_full": "Betaald bedrag"
+    "em_paid_full": "Betaald bedrag",
+    "addr_hint": "Voeg het huisnummer toe (bv. 43) voor een nauwkeurige prijs en gemakkelijke ophaling."
   },
   "en": {
     "dil_kod": "en",
@@ -712,7 +714,8 @@
     "pay_opt_full": "Pay in full",
     "paym_full_d": "{total} now via Bancontact, credit card or Apple Pay. Nothing to pay the driver.",
     "succ_paid_full_d": "Thank you! We have received your payment. You will receive the confirmation by e-mail in a few moments. Nothing to pay the driver.",
-    "em_paid_full": "Amount paid"
+    "em_paid_full": "Amount paid",
+    "addr_hint": "Add the house number (e.g. 43) for an accurate price and easy pickup."
   },
   "tr": {
     "dil_kod": "tr",
@@ -950,6 +953,7 @@
     "pay_opt_full": "Tamamını öde",
     "paym_full_d": "{total} şimdi Bancontact, kredi kartı veya Apple Pay ile. Şoföre ödeme yok.",
     "succ_paid_full_d": "Teşekkürler! Ödemeniz alındı. Onay e-postası birkaç saniye içinde gelecek. Şoföre ödeme yapmanız gerekmiyor.",
-    "em_paid_full": "Ödenen tutar"
+    "em_paid_full": "Ödenen tutar",
+    "addr_hint": "Doğru fiyat ve kolay buluşma için kapı numarasını ekleyin (örn. 43)."
   }
 }

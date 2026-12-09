@@ -215,6 +215,11 @@ function attachGoogle(){
 
 /* Adres onerileri: Places API (New) AutocompleteSuggestion + kendi acilir listemiz (eski Autocomplete widget'i kapali) */
 var gOturum = null;
+var gAnahtar = { alis: "", varis: "" };   // secilen yerin ilk parcasi (sokak/sehir adi): numara eklenince secim korunsun
+function gSecimKorunur(rol, deger){
+  var an = gAnahtar[rol];
+  return !!(gSecim[rol] && an && deger.toLowerCase().indexOf(an) === 0);
+}
 function oneriKur(girdi, rol){
   var kutu = girdi.closest(".kutu") || girdi.parentNode;
   var liste = document.createElement("ul");
@@ -222,6 +227,11 @@ function oneriKur(girdi, rol){
   liste.setAttribute("role", "listbox");
   liste.hidden = true;
   kutu.appendChild(liste);
+  var ipucu = document.createElement("p");
+  ipucu.className = "gm-ipucu";
+  ipucu.hidden = true;
+  ipucu.textContent = SOZ.addr_hint;
+  girdi.parentNode.appendChild(ipucu);   /* kutunun ICINDE, girdinin altinda: alttaki alana binmesin */
   var zamanlayici = null, sira = 0, aktif = -1;
 
   function gizle(){ liste.hidden = true; aktif = -1; }
@@ -233,12 +243,18 @@ function oneriKur(girdi, rol){
   function sec(tahmin){
     gizle();
     var yer = tahmin.toPlace();
-    yer.fetchFields({ fields: ["displayName", "formattedAddress", "location"] }).then(function(){
+    yer.fetchFields({ fields: ["displayName", "formattedAddress", "location", "types"] }).then(function(){
       var ad = yer.displayName ? String(yer.displayName) : "";
       var adres = yer.formattedAddress || "";
       /* havalimani/otel gibi isimli yerlerde adin kaybolmasin (sofor icin) */
       if (adres) girdi.value = (ad && adres.indexOf(ad) === -1) ? (ad + ", " + adres) : adres;
       gSecim[rol] = yer.location;
+      gAnahtar[rol] = (girdi.value.split(",")[0] || "").trim().toLowerCase();
+      /* sokak/sehir duzeyinde ve numara yoksa: kullaniciya numara eklemesini hatirlat */
+      var tipler = yer.types || [];
+      var isimli = tipler.indexOf("airport") !== -1 || tipler.indexOf("establishment") !== -1 ||
+                   tipler.indexOf("street_address") !== -1 || tipler.indexOf("premise") !== -1 || tipler.indexOf("subpremise") !== -1;
+      ipucu.hidden = isimli || /\d/.test(gAnahtar[rol]);
       gOturum = null;
       hesapla();
     }).catch(function(){ gSecim[rol] = null; hesapla(); });
@@ -272,6 +288,8 @@ function oneriKur(girdi, rol){
   girdi.addEventListener("input", function(){
     clearTimeout(zamanlayici);
     var v = girdi.value.trim();
+    if (!ipucu.hidden && /\d/.test(v.split(",")[0])) ipucu.hidden = true;
+    if (!gSecimKorunur(rol, v)) ipucu.hidden = true;
     if (v.length < 3){ sira++; gizle(); return; }
     zamanlayici = setTimeout(function(){ sor(v); }, 250);
   });
@@ -369,7 +387,7 @@ var yazmaSayici = null;
 ["f-alis","f-varis"].forEach(function(id){
   $(id).addEventListener("input", function(){
     var rol = id === "f-alis" ? "alis" : "varis";
-    gSecim[rol] = null;   /* elle degisiklik Google secimini gecersiz kilar */
+    if (!gSecimKorunur(rol, $(id).value)) gSecim[rol] = null;   /* elle degisiklik Google secimini gecersiz kilar; yalniz numara eklemek (ayni sokak/sehirle baslayan metin) korur */
     sekmeTemizle();
     clearTimeout(yazmaSayici);
     yazmaSayici = setTimeout(hesapla, 350);
@@ -382,6 +400,8 @@ $("btn-swap").addEventListener("click", function(){
   var a = $("f-alis"), b = $("f-varis");
   var t = a.value; a.value = b.value; b.value = t;
   var g = gSecim.alis; gSecim.alis = gSecim.varis; gSecim.varis = g;
+  var ga = gAnahtar.alis; gAnahtar.alis = gAnahtar.varis; gAnahtar.varis = ga;
+  document.querySelectorAll(".gm-ipucu").forEach(function(e){ e.hidden = true; });
   sekmeTemizle();
   hesapla();
 });

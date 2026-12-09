@@ -644,3 +644,6 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 .odeme-sec input:checked + span{border-color:var(--amber,#F7B32B);background:#FFF8E4;box-shadow:0 0 0 3px rgba(247,179,43,.25)}
 .odeme-sec input:focus-visible + span{outline:2px solid #1A1A1F;outline-offset:2px}
 @media (max-width:420px){.odeme-secim{grid-template-columns:1fr}}
+
+.gm-ipucu{display:block;margin:3px 0 0;padding:0;font-size:.74rem;line-height:1.25;font-weight:500;color:#8a6d00}
+.gm-ipucu[hidden]{display:none}
