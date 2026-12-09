@@ -36,7 +36,7 @@ Cikti dosyalari (build sonrasi `www/`): `llms.txt`, `llms-full.txt`, `manifest.w
 - **Organization** = hukuki kimlik (CAN COMPANY, KDV, adres, contactPoint 7/24). **TaxiService+LocalBusiness** =
   "Europa Taxi" yerel isletmesi; `parentOrganization` ile Organization'a baglanir. Logo olarak kare
   `icon-512.png` kullanildi (eski `logo.svg` 640x200 yatay bannerdi).
-- **Teklifler**: `makesOffer` = km tarifesi (10 + 1,99, `UnitPriceSpecification` unitCode KMT), havalimani
+- **Teklifler**: `makesOffer` = km tarifesi (10 + 2, `UnitPriceSpecification` unitCode KMT), havalimani
   "sabit fiyat" istegi (fiyatsiz; sitedeki metinle ayni), 8 hesaplanmis ornek rota, donus yolculugu (fiyatsiz:
   sitede donus icin ayri fiyat kurali YOKTUR, uydurulmadi). `hasOfferCatalog` bunlara `@id` ile baglanan 4 hizmet
   (havalimani transferi, sehirler arasi taksi, sinir otesi transfer, donus). Ornek fiyatlar `fiyat(km)` ile KESIN
@@ -212,7 +212,7 @@ katmani uretir; 5.1'deki yama mevcut `.chip` bicimini yeniden kullanir, boylece 
   <div class="dar">
     <div class="bolum-baslik">
       <h2>Zones desservies : Belgique et pays voisins</h2>
-      <p class="bolum-alt">Prix indicatifs au départ du centre de Bruxelles, calculés avec notre formule (10 € + 1,99 € par km). Le prix exact de votre trajet s'affiche à la réservation.</p>
+      <p class="bolum-alt">Prix indicatifs au départ du centre de Bruxelles, calculés avec notre formule (10 € + 2 € par km). Le prix exact de votre trajet s'affiche à la réservation.</p>
     </div>
     <h3 class="bolge-baslik">Transferts aéroport</h3>
 <div class="chipler"><a class="chip" href="#rezervasyon" data-alis="brussels" data-varis="bru"><span>Brussels Airport (Zaventem)</span><span class="ok">13 km</span><b>dès 35,87 €</b></a>

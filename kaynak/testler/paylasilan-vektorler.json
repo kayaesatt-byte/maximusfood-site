@@ -1,2259 +1,2259 @@
 {
- "_aciklama": "PHP (kaynak/pay) ve Node (kaynak/vercel) katmanlarinin AYNI mantigi verdigini kilitleyen ortak test vektorleri. Node tarafi kaynak/testler/test_vercel_api.py ile dogrulanir; PHP tarafi bu dosyaya gore sertlestirilecek. Bolumler: (1) fiyat: tamsayi-sent kesin fiyat (beklenenler PHP fiyat_hesapla ile uretilip dogrulandi; toplam=round(10+km*1.99,2), kapora=round(toplam*0.20,2) yarim yukari, kalan=toplam-kapora). (2) km_karar: {istemci, google, dahili, tol} -> beklenen km ya da \"RET\". Politika: istemci 1..800 disiysa RET; google (>0) varsa fark = |google-istemci|/google*100 ve fark > tol ise google, aksi istemci (TAM sinirda istemci); google yoksa ama dahili varsa istemci*100 < dahili*(100-tol) ise dahili, aksi istemci (istemci daha yuksekse kabul); ikisi de yoksa RET; sonuc 1..800 disiysa RET. Tamsayi aritmetigi kullanin (|g-i|*100 > tol*g ; i*100 < d*(100-tol)). (3) yer_bul: serbest metin adres -> yer anahtari ya da null (normalize: kucuk harf, i-noktasiz->i, ss, oe, ae, NFD+Mn sil, [^a-z0-9]+ -> bosluk; tam eslesme, yoksa kelime siniri korunarak EN UZUN takma ad kazanir). (4) dahili_mesafe: iki adres de taniniyorsa KESIN tablo (iki yon) yoksa round(haversine*1.17) (JS Math.round: .5 yukari); tanınmayan / ayni yer -> null. (5) dogrulama: form alanlarinin dogrulama/temizleme kurallari. Her vaka `dogrulama_taban` alanlarina `alan=deger` uygular (`baglam` varsa ONCE onun alanlari uygulanir). `deger` liste ise alan TEKRAR gonderilmis demektir; alan adi `x[]` ise dizi alani. `gecerli:false` ise ilk hata `hata_alani` alaninda ve `mesaj` strings anahtariyla verilir (dogrulama sirasi: guzergah, tarih/saat, ad, e-posta, telefon, km). `temiz` verilmisse dogrulanmis+temizlenmis degerin beklenen degeridir (metin: kontrol karakterleri -> bosluk, gorunmez bicim karakterleri silinir, NFC, bosluk tekillestirme, kirpma; uzunluklar KOD NOKTASI sayisidir; yolcu/buyuk/kucuk sinirlanir, hata vermez). Zaman: Brussels; bu vektorlerde bugun = `dogrulama_bugun`. tarih: bugunden 365 gune kadar; donus tarihi >= gidis ve bugunden en fazla 365 gun ileri; donus tarihi bos ise donus saati yok sayilir. E-posta: <=100, ASCII, yerel kisim <=64, TLD >=2 harf, bosluk/kontrol karakteri/IP-literal yok. Telefon: >=8 rakam ve <=25 karakter. Ad 2-80, adresler 1-120 karakter ve '|' ICERMEZ (Google Distance Matrix'te origin/destination ayiricisi: coklu adres enjeksiyonu; temizlemeden SONRA denetlenir; alis once, varis sonra). `iptal` ve `idem` alanlari da dizi/tekrar denetimine girer (hata_alani iptal -> val_cancel, idem -> err_pay); degerleri `dogrulama` bolumunde DEGIL asagidaki bolumlerde denetlenir. (6) iptal: create'te `iptal` formu alaninin ILK degeri TAM '1' olmali (aksi 422 val_cancel; dizi/tekrar 400). (7) idem: istemci idempotency belirteci ^[A-Za-z0-9-]{16,64}$ ise ayni, degilse '' (yok sayilir). (8) idempotency_anahtari: Mollie Idempotency-Key = gecerli idem, yoksa 'et-<siparis no>'; Mollie ayni anahtarla BASKA siparisin odemesini dondururse (metadata siparis no uyusmuyor) ikinci create HATA verir (502 err_pay), ilk odeme devam eder. (9) google_cagri: `cagri:false` ise Google'a HIC istek yapilmaz ('|', C0 kontrol karakteri, DEL ya da bos adres varsa; km karari dahili tabloya duser).",
- "fiyat_sabitleri": {
-  "acilis": 10.0,
-  "km_ucret": 1.99,
-  "kapora_yuzde": 20,
-  "min_km": 1,
-  "max_km": 800,
-  "dahil_km": 3
- },
- "fiyat": [
-  {
-   "km": 1,
-   "toplam": 10.0,
-   "kapora": 2.0,
-   "kalan": 8.0
-  },
-  {
-   "km": 2,
-   "toplam": 10.0,
-   "kapora": 2.0,
-   "kalan": 8.0
-  },
-  {
-   "km": 3,
-   "toplam": 10.0,
-   "kapora": 2.0,
-   "kalan": 8.0
-  },
-  {
-   "km": 4,
-   "toplam": 11.99,
-   "kapora": 2.4,
-   "kalan": 9.59
-  },
-  {
-   "km": 5,
-   "toplam": 13.98,
-   "kapora": 2.8,
-   "kalan": 11.18
-  },
-  {
-   "km": 6,
-   "toplam": 15.97,
-   "kapora": 3.19,
-   "kalan": 12.78
-  },
-  {
-   "km": 7,
-   "toplam": 17.96,
-   "kapora": 3.59,
-   "kalan": 14.37
-  },
-  {
-   "km": 10,
-   "toplam": 23.93,
-   "kapora": 4.79,
-   "kalan": 19.14
-  },
-  {
-   "km": 12,
-   "toplam": 27.91,
-   "kapora": 5.58,
-   "kalan": 22.33
-  },
-  {
-   "km": 13,
-   "toplam": 29.9,
-   "kapora": 5.98,
-   "kalan": 23.92
-  },
-  {
-   "km": 22,
-   "toplam": 47.81,
-   "kapora": 9.56,
-   "kalan": 38.25
-  },
-  {
-   "km": 29,
-   "toplam": 61.74,
-   "kapora": 12.35,
-   "kalan": 49.39
-  },
-  {
-   "km": 45,
-   "toplam": 93.58,
-   "kapora": 18.72,
-   "kalan": 74.86
-  },
-  {
-   "km": 56,
-   "toplam": 115.47,
-   "kapora": 23.09,
-   "kalan": 92.38
-  },
-  {
-   "km": 57,
-   "toplam": 117.46,
-   "kapora": 23.49,
-   "kalan": 93.97
-  },
-  {
-   "km": 89,
-   "toplam": 181.14,
-   "kapora": 36.23,
-   "kalan": 144.91
-  },
-  {
-   "km": 100,
-   "toplam": 203.03,
-   "kapora": 40.61,
-   "kalan": 162.42
-  },
-  {
-   "km": 114,
-   "toplam": 230.89,
-   "kapora": 46.18,
-   "kalan": 184.71
-  },
-  {
-   "km": 115,
-   "toplam": 232.88,
-   "kapora": 46.58,
-   "kalan": 186.3
-  },
-  {
-   "km": 153,
-   "toplam": 308.5,
-   "kapora": 61.7,
-   "kalan": 246.8
-  },
-  {
-   "km": 178,
-   "toplam": 358.25,
-   "kapora": 71.65,
-   "kalan": 286.6
-  },
-  {
-   "km": 203,
-   "toplam": 408.0,
-   "kapora": 81.6,
-   "kalan": 326.4
-  },
-  {
-   "km": 220,
-   "toplam": 441.83,
-   "kapora": 88.37,
-   "kalan": 353.46
-  },
-  {
-   "km": 228,
-   "toplam": 457.75,
-   "kapora": 91.55,
-   "kalan": 366.2
-  },
-  {
-   "km": 257,
-   "toplam": 515.46,
-   "kapora": 103.09,
-   "kalan": 412.37
-  },
-  {
-   "km": 281,
-   "toplam": 563.22,
-   "kapora": 112.64,
-   "kalan": 450.58
-  },
-  {
-   "km": 306,
-   "toplam": 612.97,
-   "kapora": 122.59,
-   "kalan": 490.38
-  },
-  {
-   "km": 315,
-   "toplam": 630.88,
-   "kapora": 126.18,
-   "kalan": 504.7
-  },
-  {
-   "km": 331,
-   "toplam": 662.72,
-   "kapora": 132.54,
-   "kalan": 530.18
-  },
-  {
-   "km": 356,
-   "toplam": 712.47,
-   "kapora": 142.49,
-   "kalan": 569.98
-  },
-  {
-   "km": 406,
-   "toplam": 811.97,
-   "kapora": 162.39,
-   "kalan": 649.58
-  },
-  {
-   "km": 456,
-   "toplam": 911.47,
-   "kapora": 182.29,
-   "kalan": 729.18
-  },
-  {
-   "km": 511,
-   "toplam": 1020.92,
-   "kapora": 204.18,
-   "kalan": 816.74
-  },
-  {
-   "km": 514,
-   "toplam": 1026.89,
-   "kapora": 205.38,
-   "kalan": 821.51
-  },
-  {
-   "km": 562,
-   "toplam": 1122.41,
-   "kapora": 224.48,
-   "kalan": 897.93
-  },
-  {
-   "km": 637,
-   "toplam": 1271.66,
-   "kapora": 254.33,
-   "kalan": 1017.33
-  },
-  {
-   "km": 712,
-   "toplam": 1420.91,
-   "kapora": 284.18,
-   "kalan": 1136.73
-  },
-  {
-   "km": 762,
-   "toplam": 1520.41,
-   "kapora": 304.08,
-   "kalan": 1216.33
-  },
-  {
-   "km": 787,
-   "toplam": 1570.16,
-   "kapora": 314.03,
-   "kalan": 1256.13
-  },
-  {
-   "km": 799,
-   "toplam": 1594.04,
-   "kapora": 318.81,
-   "kalan": 1275.23
-  },
-  {
-   "km": 800,
-   "toplam": 1596.03,
-   "kapora": 319.21,
-   "kalan": 1276.82
-  }
- ],
- "km_karar": [
-  {
-   "istemci": 56,
-   "google": null,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "google yok, dahili var, istemci = dahili"
-  },
-  {
-   "istemci": 56,
-   "google": 56,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 56
-  },
-  {
-   "istemci": 88,
-   "google": 100,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 88,
-   "not": "google: fark TAM %12 -> istemci (asilmamis)"
-  },
-  {
-   "istemci": 87,
-   "google": 100,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 100,
-   "not": "google: fark %13 -> google"
-  },
-  {
-   "istemci": 112,
-   "google": 100,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 112,
-   "not": "google: istemci %12 yuksek (tam sinir) -> istemci"
-  },
-  {
-   "istemci": 113,
-   "google": 100,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 100,
-   "not": "google: istemci %13 yuksek -> google"
-  },
-  {
-   "istemci": 22,
-   "google": 25,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 22,
-   "not": "google: 3/25 = tam %12"
-  },
-  {
-   "istemci": 21,
-   "google": 25,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 25,
-   "not": "google: 4/25 = %16"
-  },
-  {
-   "istemci": 704,
-   "google": 800,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 704,
-   "not": "google: 96/800 = tam %12"
-  },
-  {
-   "istemci": 703,
-   "google": 800,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 800,
-   "not": "google: 97/800 = %12.125"
-  },
-  {
-   "istemci": 703,
-   "google": 799,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 799,
-   "not": "google: 96/799 = %12.015 (%12.01 vakasi) -> google"
-  },
-  {
-   "istemci": 704,
-   "google": 799,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 704,
-   "not": "google: 95/799 = %11.89 -> istemci"
-  },
-  {
-   "istemci": 30,
-   "google": 56,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "istemci cok dusuk, google kazanir"
-  },
-  {
-   "istemci": 300,
-   "google": 56,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "istemci cok yuksek, google kazanir"
-  },
-  {
-   "istemci": 1,
-   "google": 1,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 1
-  },
-  {
-   "istemci": 800,
-   "google": 800,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": 800
-  },
-  {
-   "istemci": 56,
-   "google": 900,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "google sonucu 800'u asiyor -> sonuc RET"
-  },
-  {
-   "istemci": 56,
-   "google": 0,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "google 0 yok sayilir, dahili devreye girer"
-  },
-  {
-   "istemci": 1,
-   "google": 0,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "google 0 yok sayilir; istemci dahilinin cok altinda -> dahili"
-  },
-  {
-   "istemci": 56,
-   "google": 57,
-   "dahili": 13,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "google varsa dahili YOK SAYILIR (istemci google'a yakin)"
-  },
-  {
-   "istemci": 13,
-   "google": 56,
-   "dahili": 13,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "google varsa dahili YOK SAYILIR (istemci uzak -> google)"
-  },
-  {
-   "istemci": 49,
-   "google": null,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "dahili: 49 < 56*0.88=49.28 -> dahili"
-  },
-  {
-   "istemci": 50,
-   "google": null,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 50,
-   "not": "dahili: 50 >= 49.28 -> istemci kabul"
-  },
-  {
-   "istemci": 1,
-   "google": null,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 56,
-   "not": "fiyat tahrifati: km=1 -> dahili"
-  },
-  {
-   "istemci": 22,
-   "google": null,
-   "dahili": 25,
-   "tol": 12,
-   "beklenen": 22,
-   "not": "dahili: 22 = 25*0.88 TAM sinir -> istemci"
-  },
-  {
-   "istemci": 21,
-   "google": null,
-   "dahili": 25,
-   "tol": 12,
-   "beklenen": 25,
-   "not": "dahili: 21 < 22 -> dahili"
-  },
-  {
-   "istemci": 100,
-   "google": null,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": 100,
-   "not": "dahili varken istemci daha yuksek -> istemci kabul"
-  },
-  {
-   "istemci": 800,
-   "google": null,
-   "dahili": 800,
-   "tol": 12,
-   "beklenen": 800
-  },
-  {
-   "istemci": 1,
-   "google": null,
-   "dahili": 1,
-   "tol": 12,
-   "beklenen": 1
-  },
-  {
-   "istemci": 800,
-   "google": null,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "google de dahili de yok -> DOGRULANAMAZ -> RET"
-  },
-  {
-   "istemci": 56,
-   "google": null,
-   "dahili": null,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "google de dahili de yok -> RET"
-  },
-  {
-   "istemci": 0,
-   "google": null,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "istemci 0"
-  },
-  {
-   "istemci": -5,
-   "google": 56,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "istemci negatif"
-  },
-  {
-   "istemci": 801,
-   "google": 800,
-   "dahili": 800,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "istemci 801"
-  },
-  {
-   "istemci": 9999,
-   "google": 56,
-   "dahili": 56,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "istemci 9999"
-  },
-  {
-   "istemci": 0,
-   "google": 1,
-   "dahili": 1,
-   "tol": 12,
-   "beklenen": "RET"
-  },
-  {
-   "istemci": 56,
-   "google": null,
-   "dahili": 900,
-   "tol": 12,
-   "beklenen": "RET",
-   "not": "dahili 800'u asiyor -> RET"
-  },
-  {
-   "istemci": 99,
-   "google": 100,
-   "dahili": null,
-   "tol": 0,
-   "beklenen": 100,
-   "not": "tol=0: 1 km fark bile google"
-  },
-  {
-   "istemci": 100,
-   "google": 100,
-   "dahili": null,
-   "tol": 0,
-   "beklenen": 100
-  },
-  {
-   "istemci": 50,
-   "google": 100,
-   "dahili": null,
-   "tol": 50,
-   "beklenen": 50,
-   "not": "tol=50: fark tam %50 -> istemci"
-  },
-  {
-   "istemci": 49,
-   "google": 100,
-   "dahili": null,
-   "tol": 50,
-   "beklenen": 100
-  },
-  {
-   "istemci": 50,
-   "google": null,
-   "dahili": 100,
-   "tol": 50,
-   "beklenen": 50,
-   "not": "tol=50 dahili: 50 = 100*0.5 tam sinir -> istemci"
-  },
-  {
-   "istemci": 49,
-   "google": null,
-   "dahili": 100,
-   "tol": 50,
-   "beklenen": 100
-  }
- ],
- "yer_bul": [
-  {
-   "girdi": "Rue de la Loi 16, Bruxelles",
-   "beklenen": "brussels"
-  },
-  {
-   "girdi": "Wetstraat 16, 1000 Brussel",
-   "beklenen": "brussels"
-  },
-  {
-   "girdi": "Brussels",
-   "beklenen": "brussels"
-  },
-  {
-   "girdi": "Gare du Midi",
-   "beklenen": "brussels",
-   "not": "takma ad"
-  },
-  {
-   "girdi": "Brussel Zuid",
-   "beklenen": "brussels",
-   "not": "takma ad"
-  },
-  {
-   "girdi": "Grote Markt 1, 9000 Gent",
-   "beklenen": "gent"
-  },
-  {
-   "girdi": "Korenmarkt 12, Gent",
-   "beklenen": "gent"
-  },
-  {
-   "girdi": "9000 Gent",
-   "beklenen": "gent"
-  },
-  {
-   "girdi": "Ghent",
-   "beklenen": "gent"
-  },
-  {
-   "girdi": "Gand",
-   "beklenen": "gent"
-  },
-  {
-   "girdi": "Place Saint-Lambert, Liège",
-   "beklenen": "liege",
-   "not": "aksan silinir (NFD)"
-  },
-  {
-   "girdi": "Brügge",
-   "beklenen": "brugge",
-   "not": "ü -> u"
-  },
-  {
-   "girdi": "Brussels Airport (Zaventem)",
-   "beklenen": "bru",
-   "not": "en uzun eslesme: 'brussels airport' > 'brussels'"
-  },
-  {
-   "girdi": "Brussels Airport",
-   "beklenen": "bru"
-  },
-  {
-   "girdi": "Zaventem Airport",
-   "beklenen": "bru"
-  },
-  {
-   "girdi": "Aéroport de Bruxelles",
-   "beklenen": "bru"
-  },
-  {
-   "girdi": "Luchthaven Zaventem",
-   "beklenen": "bru"
-  },
-  {
-   "girdi": "Brüksel Havalimanı (Zaventem)",
-   "beklenen": "bru",
-   "not": "Turkce ı -> i"
-  },
-  {
-   "girdi": "BRU",
-   "beklenen": "bru"
-  },
-  {
-   "girdi": "Zaventem",
-   "beklenen": "bru",
-   "not": "tek basina 'zaventem' havalimani takma adi"
-  },
-  {
-   "girdi": "Zaventem centrum",
-   "beklenen": "zaventem-stad",
-   "not": "en uzun eslesme: 'zaventem centrum' > 'zaventem'"
-  },
-  {
-   "girdi": "Charleroi Airport",
-   "beklenen": "crl"
-  },
-  {
-   "girdi": "Aéroport de Charleroi (CRL)",
-   "beklenen": "crl"
-  },
-  {
-   "girdi": "Luchthaven Charleroi",
-   "beklenen": "crl"
-  },
-  {
-   "girdi": "Gosselies",
-   "beklenen": "crl"
-  },
-  {
-   "girdi": "Antwerpen Centraal",
-   "beklenen": "antwerpen"
-  },
-  {
-   "girdi": "Anvers",
-   "beklenen": "antwerpen"
-  },
-  {
-   "girdi": "Meir 1, 2000 Antwerpen",
-   "beklenen": "antwerpen"
-  },
-  {
-   "girdi": "Amsterdam Schiphol (AMS)",
-   "beklenen": "ams"
-  },
-  {
-   "girdi": "Schiphol",
-   "beklenen": "ams"
-  },
-  {
-   "girdi": "Parijs",
-   "beklenen": "paris"
-  },
-  {
-   "girdi": "Paris Charles de Gaulle (CDG)",
-   "beklenen": "cdg"
-  },
-  {
-   "girdi": "Luxemburg",
-   "beklenen": "luxembourg"
-  },
-  {
-   "girdi": "Luxembourg Airport",
-   "beklenen": "lux",
-   "not": "en uzun eslesme"
-  },
-  {
-   "girdi": "Köln/Bonn Havalimanı (CGN)",
-   "beklenen": "cgn"
-  },
-  {
-   "girdi": "Flughafen Köln",
-   "beklenen": "cgn"
-  },
-  {
-   "girdi": "Aken",
-   "beklenen": "aachen"
-  },
-  {
-   "girdi": "Louvain",
-   "beklenen": "leuven"
-  },
-  {
-   "girdi": "Malines",
-   "beklenen": "mechelen"
-  },
-  {
-   "girdi": "Doornik",
-   "beklenen": "tournai"
-  },
-  {
-   "girdi": "Aéroport de Liège",
-   "beklenen": "lgg"
-  },
-  {
-   "girdi": "Rue de Bruxelles 5, Namur",
-   "beklenen": "brussels",
-   "not": "BILINEN HUY: en uzun eslesme 'bruxelles' (9) 'namur'dan (5) uzun; istemci JS motoru da ayni sonucu verir"
-  },
-  {
-   "girdi": "Löwen",
-   "beklenen": null,
-   "not": "tabloda olmayan takma ad"
-  },
-  {
-   "girdi": "Londen",
-   "beklenen": null
-  },
-  {
-   "girdi": "Tokyo",
-   "beklenen": null
-  },
-  {
-   "girdi": "Xyz 123",
-   "beklenen": null
-  },
-  {
-   "girdi": "1000",
-   "beklenen": null,
-   "not": "yalniz posta kodu"
-  },
-  {
-   "girdi": "",
-   "beklenen": null
-  },
-  {
-   "girdi": "   ",
-   "beklenen": null
-  },
-  {
-   "girdi": "!!!",
-   "beklenen": null,
-   "not": "normalize sonrasi bos"
-  }
- ],
- "dahili_mesafe": [
-  {
-   "a": "Gent",
-   "b": "Brussels Airport",
-   "km": 56,
-   "not": "KESIN"
-  },
-  {
-   "a": "Brussels Airport",
-   "b": "Gent",
-   "km": 56,
-   "not": "KESIN, ters yon"
-  },
-  {
-   "a": "Bruxelles",
-   "b": "Zaventem",
-   "km": 13,
-   "not": "KESIN (Zaventem = havalimani takma adi)"
-  },
-  {
-   "a": "Brussel",
-   "b": "Antwerpen",
-   "km": 45,
-   "not": "KESIN"
-  },
-  {
-   "a": "Brussels",
-   "b": "Antwerp",
-   "km": 45,
-   "not": "KESIN, farkli dilde adlar"
-  },
-  {
-   "a": "Bruxelles",
-   "b": "Liège",
-   "km": 100,
-   "not": "KESIN"
-  },
-  {
-   "a": "Bruges",
-   "b": "Brussels Airport",
-   "km": 107,
-   "not": "KESIN"
-  },
-  {
-   "a": "Gand",
-   "b": "Aéroport de Charleroi (CRL)",
-   "km": 115,
-   "not": "KESIN"
-  },
-  {
-   "a": "Brussels",
-   "b": "Paris",
-   "km": 315,
-   "not": "KESIN"
-  },
-  {
-   "a": "Brussels",
-   "b": "Schiphol",
-   "km": 193,
-   "not": "KESIN"
-  },
-  {
-   "a": "Antwerpen",
-   "b": "Amsterdam",
-   "km": 160,
-   "not": "KESIN"
-  },
-  {
-   "a": "Leuven",
-   "b": "Namur",
-   "km": 55,
-   "not": "haversine x 1.17 yedegi (55.484 -> 55)"
-  },
-  {
-   "a": "Gent",
-   "b": "Luxembourg",
-   "km": 275,
-   "not": "haversine yedegi (274.624 -> 275)"
-  },
-  {
-   "a": "Oostende",
-   "b": "Maastricht",
-   "km": 231,
-   "not": "haversine yedegi"
-  },
-  {
-   "a": "Hasselt",
-   "b": "Charleroi",
-   "km": 100,
-   "not": "haversine yedegi (99.927 -> 100)"
-  },
-  {
-   "a": "Aachen",
-   "b": "Frankfurt",
-   "km": 232,
-   "not": "haversine yedegi"
-  },
-  {
-   "a": "Amsterdam",
-   "b": "Rotterdam",
-   "km": 67,
-   "not": "haversine yedegi"
-  },
-  {
-   "a": "Eupen",
-   "b": "Aachen",
-   "km": 20,
-   "not": "haversine yedegi (19.605 -> 20)"
-  },
-  {
-   "a": "Brussels",
-   "b": "Brussels",
-   "km": null,
-   "not": "ayni yer -> null"
-  },
-  {
-   "a": "Brussels Airport",
-   "b": "Zaventem",
-   "km": null,
-   "not": "iki adres de ayni yere (bru) eslesir -> null"
-  },
-  {
-   "a": "Gent",
-   "b": "Xyz",
-   "km": null,
-   "not": "varis taninmiyor -> null"
-  },
-  {
-   "a": "Tokyo",
-   "b": "Gent",
-   "km": null,
-   "not": "alis taninmiyor -> null"
-  },
-  {
-   "a": "",
-   "b": "Gent",
-   "km": null,
-   "not": "bos adres -> null"
-  }
- ],
- "iptal": [
-  {
-   "deger": "1",
-   "gecerli": true,
-   "not": "tek gecerli deger: tam olarak '1'"
-  },
-  {
-   "deger": null,
-   "gecerli": false,
-   "not": "alan hic gonderilmedi"
-  },
-  {
-   "deger": "",
-   "gecerli": false,
-   "not": "bos"
-  },
-  {
-   "deger": "0",
-   "gecerli": false
-  },
-  {
-   "deger": "on",
-   "gecerli": false,
-   "not": "checkbox varsayilan degeri 'on' KABUL EDILMEZ (istemci '1' gondermeli)"
-  },
-  {
-   "deger": "true",
-   "gecerli": false
-  },
-  {
-   "deger": "11",
-   "gecerli": false
-  },
-  {
-   "deger": "01",
-   "gecerli": false
-  },
-  {
-   "deger": " 1",
-   "gecerli": false,
-   "not": "bosluk kirpilmaz"
-  },
-  {
-   "deger": "1 ",
-   "gecerli": false,
-   "not": "bosluk kirpilmaz"
-  },
-  {
-   "deger": "1\n",
-   "gecerli": false,
-   "not": "sonda satir sonu kabul edilmez"
-  },
-  {
-   "deger": "١",
-   "gecerli": false,
-   "not": "Arapca-Hint rakami"
-  }
- ],
- "idem": [
-  {
-   "deger": null,
-   "beklenen": "",
-   "not": "alan yok"
-  },
-  {
-   "deger": "",
-   "beklenen": "",
-   "not": "bos"
-  },
-  {
-   "deger": "kisa",
-   "beklenen": "",
-   "not": "16 karakterden kisa"
-  },
-  {
-   "deger": "aaaaaaaaaaaaaaa",
-   "beklenen": "",
-   "not": "15 karakter"
-  },
-  {
-   "deger": "aaaaaaaaaaaaaaaa",
-   "beklenen": "aaaaaaaaaaaaaaaa",
-   "not": "16 karakter (alt sinir)"
-  },
-  {
-   "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-   "beklenen": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-   "not": "64 karakter (ust sinir)"
-  },
-  {
-   "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-   "beklenen": "",
-   "not": "65 karakter"
-  },
-  {
-   "deger": "abc-DEF-0123456789xyz",
-   "beklenen": "abc-DEF-0123456789xyz",
-   "not": "harf, rakam, tire"
-  },
-  {
-   "deger": "abcd1234-ef56-7890-abcd-1234567890ab",
-   "beklenen": "abcd1234-ef56-7890-abcd-1234567890ab",
-   "not": "UUID bicimi"
-  },
-  {
-   "deger": "abc_DEF_0123456789xyz",
-   "beklenen": "",
-   "not": "alt cizgi yasak"
-  },
-  {
-   "deger": "abc\n0123456789abcdef",
-   "beklenen": "",
-   "not": "satir sonu yasak"
-  },
-  {
-   "deger": "abcdefghijklmnop\n",
-   "beklenen": "",
-   "not": "sonda satir sonu yasak"
-  },
-  {
-   "deger": "a b c d e f g h i j k l",
-   "beklenen": "",
-   "not": "bosluk yasak"
-  },
-  {
-   "deger": "abcdefghijklmnéo",
-   "beklenen": "",
-   "not": "ASCII disi karakter yasak"
-  },
-  {
-   "deger": "abcdefghijklmnop\r\nX-Kotu: 1",
-   "beklenen": "",
-   "not": "baslik enjeksiyonu denemesi"
-  }
- ],
- "idempotency_anahtari": [
-  {
-   "idem": null,
-   "siparis_no": "ET-260101-ABCDEF",
-   "anahtar": "et-ET-260101-ABCDEF",
-   "not": "idem yok -> 'et-<siparis no>'"
-  },
-  {
-   "idem": "",
-   "siparis_no": "ET-260101-ABCDEF",
-   "anahtar": "et-ET-260101-ABCDEF"
-  },
-  {
-   "idem": "kisa",
-   "siparis_no": "ET-260101-ABCDEF",
-   "anahtar": "et-ET-260101-ABCDEF",
-   "not": "gecersiz idem yok sayilir"
-  },
-  {
-   "idem": "aaaaaaaaaaaaaaaa",
-   "siparis_no": "ET-260101-ABCDEF",
-   "anahtar": "aaaaaaaaaaaaaaaa",
-   "not": "gecerli idem AYNEN Mollie Idempotency-Key olur"
-  },
-  {
-   "idem": "abcd1234-ef56-7890-abcd-1234567890ab",
-   "siparis_no": "ET-260101-ABCDEF",
-   "anahtar": "abcd1234-ef56-7890-abcd-1234567890ab"
-  },
-  {
-   "idem": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-   "siparis_no": "ET-260101-ABCDEF",
-   "anahtar": "et-ET-260101-ABCDEF",
-   "not": "cok uzun idem yok sayilir"
-  },
-  {
-   "idem": "abc\n0123456789abcdef",
-   "siparis_no": "ET-260101-ABCDEF",
-   "anahtar": "et-ET-260101-ABCDEF",
-   "not": "satir sonlu idem yok sayilir"
-  }
- ],
- "google_cagri": [
-  {
-   "alis": "Gent",
-   "varis": "Brussels Airport (Zaventem)",
-   "cagri": true
-  },
-  {
-   "alis": "Rue de la Loi 16, Bruxelles",
-   "varis": "Grote Markt 1, 9000 Gent",
-   "cagri": true
-  },
-  {
-   "alis": "Brüksel Havalimanı",
-   "varis": "Köln/Bonn",
-   "cagri": true,
-   "not": "ASCII disi karakterler serbest"
-  },
-  {
-   "alis": "A & B, 5%",
-   "varis": "C+D=E?",
-   "cagri": true,
-   "not": "URL ozel karakterleri rawurlencode ile gonderilir"
-  },
-  {
-   "alis": "Gent",
-   "varis": "Brussels",
-   "cagri": true,
-   "not": "C1 kontrol karakteri (U+0085) engellenmez: yalniz C0 + DEL + '|'"
-  },
-  {
-   "alis": "Gent|Evil",
-   "varis": "Brussels",
-   "cagri": false,
-   "not": "alista '|'"
-  },
-  {
-   "alis": "Gent",
-   "varis": "Brussels|Antwerpen",
-   "cagri": false,
-   "not": "varista '|'"
-  },
-  {
-   "alis": "|",
-   "varis": "|",
-   "cagri": false
-  },
-  {
-   "alis": "",
-   "varis": "Brussels",
-   "cagri": false,
-   "not": "bos alis"
-  },
-  {
-   "alis": "Gent",
-   "varis": "",
-   "cagri": false,
-   "not": "bos varis"
-  },
-  {
-   "alis": "Gent\n",
-   "varis": "Brussels",
-   "cagri": false,
-   "not": "satir sonu"
-  },
-  {
-   "alis": "Gent",
-   "varis": "Brus\rsels",
-   "cagri": false,
-   "not": "satir basi"
-  },
-  {
-   "alis": "Gent\u0000",
-   "varis": "Brussels",
-   "cagri": false,
-   "not": "NUL"
-  },
-  {
-   "alis": "Gent",
-   "varis": "Brus\tsels",
-   "cagri": false,
-   "not": "TAB (C0)"
-  },
-  {
-   "alis": "Gent",
-   "varis": "Brussels",
-   "cagri": false,
-   "not": "DEL"
-  },
-  {
-   "alis": "Gent",
-   "varis": "Brussels\u001f",
-   "cagri": false,
-   "not": "U+001F"
-  }
- ],
- "dogrulama_bugun": {
-  "simdi_utc": "2026-09-27T22:30:00Z",
-  "bugun_brussels": "2026-09-28",
-  "not": "22:30 UTC = 00:30 Brussels (CEST +2): UTC tarihi 27'si olsa da Brussels gunu 28'idir"
- },
- "dogrulama_taban": {
-  "dil": "nl",
-  "alis": "Gent",
-  "varis": "Brussels Airport",
-  "km": "56",
-  "tarih": "2026-10-08",
-  "saat": "14:30",
-  "donus_tarih": "",
-  "donus_saat": "",
-  "yolcu": "3",
-  "buyuk": "1",
-  "kucuk": "0",
-  "arac": "wagon",
-  "ad": "Jan Peeters",
-  "eposta": "jan@voorbeeld.be",
-  "telefon": "+32 470 11 22 33"
- },
- "dogrulama": [
-  {
-   "alan": "tarih",
-   "deger": "2026-09-27",
-   "gecerli": false,
-   "sebep": "gecmis",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2026-09-28",
-   "gecerli": true,
-   "sebep": "bugun kabul"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2026-09-29",
-   "gecerli": true,
-   "sebep": "yarin"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2027-09-28",
-   "gecerli": true,
-   "sebep": "tam 365 gun ileri kabul"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2027-09-29",
-   "gecerli": false,
-   "sebep": "366 gun ileri",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2027-11-01",
-   "gecerli": false,
-   "sebep": "400 gun sonrasi",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2026-02-30",
-   "gecerli": false,
-   "sebep": "takvimde olmayan gun",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2026-13-01",
-   "gecerli": false,
-   "sebep": "gecersiz ay",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2026-09-31",
-   "gecerli": false,
-   "sebep": "eylulde 31 yok",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "2026-9-30",
-   "gecerli": false,
-   "sebep": "sifir dolgusuz bicim",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "30-09-2026",
-   "gecerli": false,
-   "sebep": "yanlis bicim",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": "",
-   "gecerli": false,
-   "sebep": "bos",
-   "hata_alani": "tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "tarih",
-   "deger": " 2026-10-08 ",
-   "gecerli": true,
-   "sebep": "bosluklar kirpilir",
-   "temiz": "2026-10-08"
-  },
-  {
-   "alan": "saat",
-   "deger": "00:00",
-   "gecerli": true,
-   "sebep": "gece yarisi"
-  },
-  {
-   "alan": "saat",
-   "deger": "23:59",
-   "gecerli": true,
-   "sebep": "gunun son dakikasi"
-  },
-  {
-   "alan": "saat",
-   "deger": "24:00",
-   "gecerli": false,
-   "sebep": "gecersiz saat",
-   "hata_alani": "saat",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "saat",
-   "deger": "12:60",
-   "gecerli": false,
-   "sebep": "gecersiz dakika",
-   "hata_alani": "saat",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "saat",
-   "deger": "7:30",
-   "gecerli": false,
-   "sebep": "sifir dolgusuz",
-   "hata_alani": "saat",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "saat",
-   "deger": "14:30:00",
-   "gecerli": false,
-   "sebep": "saniyeli bicim",
-   "hata_alani": "saat",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "saat",
-   "deger": "",
-   "gecerli": false,
-   "sebep": "bos",
-   "hata_alani": "saat",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "donus_tarih",
-   "deger": "2026-10-09",
-   "gecerli": true,
-   "sebep": "gidisten sonra",
-   "baglam": {
-    "donus_saat": "18:00"
-   }
-  },
-  {
-   "alan": "donus_tarih",
-   "deger": "2026-10-07",
-   "gecerli": false,
-   "sebep": "donus < gidis",
-   "hata_alani": "donus_tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "donus_tarih",
-   "deger": "2026-10-08",
-   "gecerli": true,
-   "sebep": "ayni gun donus (saat yok)"
-  },
-  {
-   "alan": "donus_saat",
-   "deger": "13:00",
-   "gecerli": false,
-   "sebep": "ayni gun donus saati gidisten once",
-   "baglam": {
-    "donus_tarih": "2026-10-08"
-   },
-   "hata_alani": "donus_saat",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "donus_saat",
-   "deger": "14:30",
-   "gecerli": true,
-   "sebep": "ayni gun ayni saat",
-   "baglam": {
-    "donus_tarih": "2026-10-08"
-   }
-  },
-  {
-   "alan": "donus_saat",
-   "deger": "18:00",
-   "gecerli": true,
-   "sebep": "ayni gun daha gec",
-   "baglam": {
-    "donus_tarih": "2026-10-08"
-   }
-  },
-  {
-   "alan": "donus_saat",
-   "deger": "25:00",
-   "gecerli": false,
-   "sebep": "donus saati gecersiz",
-   "baglam": {
-    "donus_tarih": "2026-10-09"
-   },
-   "hata_alani": "donus_saat",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "donus_saat",
-   "deger": "99:99",
-   "gecerli": true,
-   "sebep": "donus tarihi YOKSA donus saati yok sayilir"
-  },
-  {
-   "alan": "donus_tarih",
-   "deger": "2026-02-30",
-   "gecerli": false,
-   "sebep": "donus tarihi takvimde yok",
-   "hata_alani": "donus_tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "donus_tarih",
-   "deger": "2027-09-29",
-   "gecerli": false,
-   "sebep": "donus 365 gunden ileri",
-   "hata_alani": "donus_tarih",
-   "mesaj": "val_date"
-  },
-  {
-   "alan": "donus_tarih",
-   "deger": "2027-09-28",
-   "gecerli": true,
-   "sebep": "donus tam 365 gun ileri",
-   "baglam": {
-    "tarih": "2027-09-28"
-   }
-  },
-  {
-   "alan": "eposta",
-   "deger": "jan@voorbeeld.be",
-   "gecerli": true,
-   "sebep": "normal"
-  },
-  {
-   "alan": "eposta",
-   "deger": "a+tag@sub.example.co.uk",
-   "gecerli": true,
-   "sebep": "artı etiketi ve alt alan adi"
-  },
-  {
-   "alan": "eposta",
-   "deger": "jan@voorbeeld",
-   "gecerli": false,
-   "sebep": "TLD yok",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "a@b",
-   "gecerli": false,
-   "sebep": "TLD yok",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "a@b.c",
-   "gecerli": false,
-   "sebep": "TLD tek harf (Node: en az 2)",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "jan voorbeeld@x.be",
-   "gecerli": false,
-   "sebep": "bosluk",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "jan@x.be\r\nBcc: kotu@example.com",
-   "gecerli": false,
-   "sebep": "CRLF baslik enjeksiyonu",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "jan@x.be\nBcc: kotu@example.com",
-   "gecerli": false,
-   "sebep": "LF baslik enjeksiyonu",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "jan@x.be\r\n",
-   "gecerli": true,
-   "sebep": "SONDAKI satir sonu kirpilir",
-   "temiz": "jan@x.be"
-  },
-  {
-   "alan": "eposta",
-   "deger": "jan@x.be,kotu@y.be",
-   "gecerli": false,
-   "sebep": "birden fazla adres",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "<jan@x.be>",
-   "gecerli": false,
-   "sebep": "aci parantez",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "a..b@x.be",
-   "gecerli": false,
-   "sebep": "ardisik nokta",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": ".a@x.be",
-   "gecerli": false,
-   "sebep": "noktayla baslar",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "a@-x.be",
-   "gecerli": false,
-   "sebep": "etiket tireyle baslar",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "é@x.be",
-   "gecerli": false,
-   "sebep": "ASCII disi yerel kisim",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "a@[1.2.3.4]",
-   "gecerli": false,
-   "sebep": "IP literal",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.be",
-   "gecerli": true,
-   "sebep": "toplam 94 karakter (<=100)"
-  },
-  {
-   "alan": "eposta",
-   "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.be",
-   "gecerli": true,
-   "sebep": "yerel kisim 64 (<=64), toplam TAM 100 (<=100)"
-  },
-  {
-   "alan": "eposta",
-   "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.be",
-   "gecerli": false,
-   "sebep": "yerel kisim 65 > 64",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.be",
-   "gecerli": false,
-   "sebep": "toplam 101 > 100",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "eposta",
-   "deger": "",
-   "gecerli": false,
-   "sebep": "bos",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "telefon",
-   "deger": "+32 470 11 22 33",
-   "gecerli": true,
-   "sebep": "normal"
-  },
-  {
-   "alan": "telefon",
-   "deger": "12345678",
-   "gecerli": true,
-   "sebep": "tam 8 rakam"
-  },
-  {
-   "alan": "telefon",
-   "deger": "1234567",
-   "gecerli": false,
-   "sebep": "7 rakam",
-   "hata_alani": "telefon",
-   "mesaj": "val_phone"
-  },
-  {
-   "alan": "telefon",
-   "deger": "+32 (0)470-11.22.33",
-   "gecerli": true,
-   "sebep": "ayiracli"
-  },
-  {
-   "alan": "telefon",
-   "deger": "1111111111111111111111111",
-   "gecerli": true,
-   "sebep": "25 karakter"
-  },
-  {
-   "alan": "telefon",
-   "deger": "11111111111111111111111111",
-   "gecerli": false,
-   "sebep": "26 karakter",
-   "hata_alani": "telefon",
-   "mesaj": "val_phone"
-  },
-  {
-   "alan": "telefon",
-   "deger": "abc 12345678 xyz",
-   "gecerli": true,
-   "sebep": "harfler serbest, >=8 rakam yeterli"
-  },
-  {
-   "alan": "telefon",
-   "deger": "abcdefghij",
-   "gecerli": false,
-   "sebep": "rakam yok",
-   "hata_alani": "telefon",
-   "mesaj": "val_phone"
-  },
-  {
-   "alan": "telefon",
-   "deger": "0470\u0000112233",
-   "gecerli": true,
-   "sebep": "kontrol karakteri bosluga cevrilir",
-   "temiz": "0470 112233"
-  },
-  {
-   "alan": "telefon",
-   "deger": "",
-   "gecerli": false,
-   "sebep": "bos",
-   "hata_alani": "telefon",
-   "mesaj": "val_phone"
-  },
-  {
-   "alan": "ad",
-   "deger": "Jan",
-   "gecerli": true,
-   "sebep": "3 karakter"
-  },
-  {
-   "alan": "ad",
-   "deger": "Jo",
-   "gecerli": true,
-   "sebep": "tam 2 karakter"
-  },
-  {
-   "alan": "ad",
-   "deger": "J",
-   "gecerli": false,
-   "sebep": "1 karakter",
-   "hata_alani": "ad",
-   "mesaj": "val_name"
-  },
-  {
-   "alan": "ad",
-   "deger": "   ",
-   "gecerli": false,
-   "sebep": "yalniz bosluk",
-   "hata_alani": "ad",
-   "mesaj": "val_name"
-  },
-  {
-   "alan": "ad",
-   "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "gecerli": true,
-   "sebep": "tam 80 karakter"
-  },
-  {
-   "alan": "ad",
-   "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "gecerli": false,
-   "sebep": "81 karakter",
-   "hata_alani": "ad",
-   "mesaj": "val_name"
-  },
-  {
-   "alan": "ad",
-   "deger": "Jan\u0000\t  Peeters",
-   "gecerli": true,
-   "sebep": "kontrol karakterleri + bosluklar tekillesir",
-   "temiz": "Jan Peeters"
-  },
-  {
-   "alan": "ad",
-   "deger": "Jan​Peeters﻿",
-   "gecerli": true,
-   "sebep": "sifir genislikli/BOM karakterler silinir",
-   "temiz": "JanPeeters"
-  },
-  {
-   "alan": "ad",
-   "deger": "Jan‮Peeters",
-   "gecerli": true,
-   "sebep": "bidi yonlendirme karakteri silinir",
-   "temiz": "JanPeeters"
-  },
-  {
-   "alan": "ad",
-   "deger": "Jan \"J\" O'Brien & <b>Zn</b>",
-   "gecerli": true,
-   "sebep": "tirnak/HTML karakterleri KORUNUR (cikista kacislanir)",
-   "temiz": "Jan \"J\" O'Brien & <b>Zn</b>"
-  },
-  {
-   "alan": "ad",
-   "deger": "José 😀",
-   "gecerli": true,
-   "sebep": "emoji kod noktasi tek karakter sayilir"
-  },
-  {
-   "alan": "ad",
-   "deger": "éé",
-   "gecerli": true,
-   "sebep": "NFC: 2 karakter",
-   "temiz": "éé"
-  },
-  {
-   "alan": "alis",
-   "deger": "",
-   "gecerli": false,
-   "sebep": "bos alis",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "varis",
-   "deger": "   ",
-   "gecerli": false,
-   "sebep": "bos varis",
-   "hata_alani": "varis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "gecerli": true,
-   "sebep": "tam 120 karakter"
-  },
-  {
-   "alan": "alis",
-   "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "gecerli": false,
-   "sebep": "121 karakter",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "varis",
-   "deger": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-   "gecerli": false,
-   "sebep": "200 karakterlik adres reddedilir",
-   "hata_alani": "varis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "Rue\r\nde la Loi",
-   "gecerli": true,
-   "sebep": "kontrol karakterleri bosluga cevrilir",
-   "temiz": "Rue de la Loi"
-  },
-  {
-   "alan": "alis",
-   "deger": "Gent|Brussels",
-   "gecerli": false,
-   "sebep": "alista '|' (Google coklu origin enjeksiyonu)",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "varis",
-   "deger": "Brussels Airport|Antwerpen",
-   "gecerli": false,
-   "sebep": "varista '|' (coklu destination enjeksiyonu)",
-   "hata_alani": "varis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "|",
-   "gecerli": false,
-   "sebep": "yalniz '|'",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "varis",
-   "deger": "Gent |",
-   "gecerli": false,
-   "sebep": "sonda '|'",
-   "hata_alani": "varis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "Gent\r\n|Evil",
-   "gecerli": false,
-   "sebep": "kontrol karakteri bosluga cevrildikten sonra '|' kalir",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "Gent | Evil",
-   "gecerli": false,
-   "sebep": "bosluklu '|'",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "varis",
-   "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-   "gecerli": false,
-   "sebep": "uzunluk sinirinin altinda ama '|' iceriyor",
-   "hata_alani": "varis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "varis",
-   "deger": "Brussels Airport",
-   "gecerli": true,
-   "sebep": "'|' icermeyen normal varis"
-  },
-  {
-   "alan": "alis",
-   "deger": "Gent|X",
-   "gecerli": false,
-   "sebep": "alis ve varis ikisi de '|' ise ilk hata alis",
-   "baglam": {
-    "varis": "Y|Z"
-   },
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "varis",
-   "deger": "Y|Z",
-   "gecerli": false,
-   "sebep": "alis gecerli, varis '|' -> hata varis",
-   "hata_alani": "varis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "",
-   "gecerli": false,
-   "sebep": "alis bos ve varis '|' ise ilk hata alis (bos kontrolu once)",
-   "baglam": {
-    "varis": "Y|Z"
-   },
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-   "gecerli": false,
-   "sebep": "alis >120 ve varis '|': ilk hata alis",
-   "baglam": {
-    "varis": "Y|Z"
-   },
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis",
-   "deger": "Gent (|)",
-   "gecerli": false,
-   "sebep": "parantez icinde '|'",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "iptal",
-   "deger": "1",
-   "gecerli": true,
-   "sebep": "tek iptal=1 alani dogrulamayi etkilemez"
-  },
-  {
-   "alan": "iptal",
-   "deger": [
-    "1",
-    "1"
-   ],
-   "gecerli": false,
-   "sebep": "tekrar eden iptal alani",
-   "hata_alani": "iptal",
-   "mesaj": "val_cancel"
-  },
-  {
-   "alan": "iptal[]",
-   "deger": "1",
-   "gecerli": false,
-   "sebep": "dizi iptal alani (iptal[]=1)",
-   "hata_alani": "iptal",
-   "mesaj": "val_cancel"
-  },
-  {
-   "alan": "iptal[x]",
-   "deger": "1",
-   "gecerli": false,
-   "sebep": "anahtarli dizi iptal alani",
-   "hata_alani": "iptal",
-   "mesaj": "val_cancel"
-  },
-  {
-   "alan": "idem",
-   "deger": "abcd1234-ef56-7890-abcd-1234567890ab",
-   "gecerli": true,
-   "sebep": "tek idem alani dogrulamayi etkilemez"
-  },
-  {
-   "alan": "idem",
-   "deger": [
-    "abcd1234-ef56-7890",
-    "abcd1234-ef56-7891"
-   ],
-   "gecerli": false,
-   "sebep": "tekrar eden idem alani",
-   "hata_alani": "idem",
-   "mesaj": "err_pay"
-  },
-  {
-   "alan": "idem[]",
-   "deger": "abcd1234-ef56-7890",
-   "gecerli": false,
-   "sebep": "dizi idem alani",
-   "hata_alani": "idem",
-   "mesaj": "err_pay"
-  },
-  {
-   "alan": "alis",
-   "deger": [
-    "a",
-    "b"
-   ],
-   "gecerli": false,
-   "sebep": "tekrar eden alan (alis=a&alis=b)",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "alis[]",
-   "deger": "x",
-   "gecerli": false,
-   "sebep": "dizi alan (alis[]=x)",
-   "hata_alani": "alis",
-   "mesaj": "val_route"
-  },
-  {
-   "alan": "eposta[]",
-   "deger": "a@b.be",
-   "gecerli": false,
-   "sebep": "dizi alan (eposta[]=..)",
-   "hata_alani": "eposta",
-   "mesaj": "val_email"
-  },
-  {
-   "alan": "km",
-   "deger": [
-    "56",
-    "1"
-   ],
-   "gecerli": false,
-   "sebep": "tekrar eden km",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "ad",
-   "deger": [
-    "Jan",
-    "Piet"
-   ],
-   "gecerli": false,
-   "sebep": "tekrar eden ad",
-   "hata_alani": "ad",
-   "mesaj": "val_name"
-  },
-  {
-   "alan": "km",
-   "deger": "56",
-   "gecerli": true,
-   "sebep": "normal"
-  },
-  {
-   "alan": "km",
-   "deger": "1",
-   "gecerli": true,
-   "sebep": "alt sinir"
-  },
-  {
-   "alan": "km",
-   "deger": "800",
-   "gecerli": true,
-   "sebep": "ust sinir"
-  },
-  {
-   "alan": "km",
-   "deger": "0",
-   "gecerli": false,
-   "sebep": "sifir",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "-5",
-   "gecerli": false,
-   "sebep": "negatif",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "801",
-   "gecerli": false,
-   "sebep": "801",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "9999",
-   "gecerli": false,
-   "sebep": "9999",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "abc",
-   "gecerli": false,
-   "sebep": "sayi degil",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "",
-   "gecerli": false,
-   "sebep": "bos",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "56.5",
-   "gecerli": false,
-   "sebep": "ondalik",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "1e2",
-   "gecerli": false,
-   "sebep": "bilimsel gosterim",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "056",
-   "gecerli": false,
-   "sebep": "bas sifir",
-   "hata_alani": "km",
-   "mesaj": "err_km"
-  },
-  {
-   "alan": "km",
-   "deger": "+56",
-   "gecerli": true,
-   "sebep": "arti isaretli tamsayi",
-   "temiz": 56
-  },
-  {
-   "alan": "km",
-   "deger": " 56 ",
-   "gecerli": true,
-   "sebep": "bosluklar kirpilir",
-   "temiz": 56
-  },
-  {
-   "alan": "yolcu",
-   "deger": "0",
-   "gecerli": true,
-   "sebep": "0 -> 1'e sinirlanir",
-   "temiz": 1
-  },
-  {
-   "alan": "yolcu",
-   "deger": "99",
-   "gecerli": true,
-   "sebep": "99 -> 6",
-   "temiz": 6
-  },
-  {
-   "alan": "yolcu",
-   "deger": "abc",
-   "gecerli": true,
-   "sebep": "sayi degil -> varsayilan 1",
-   "temiz": 1
-  },
-  {
-   "alan": "yolcu",
-   "deger": "7",
-   "gecerli": true,
-   "sebep": "7 -> 6 (ust sinir)",
-   "temiz": 6
-  },
-  {
-   "alan": "buyuk",
-   "deger": "-3",
-   "gecerli": true,
-   "sebep": "negatif -> 0",
-   "temiz": 0
-  },
-  {
-   "alan": "buyuk",
-   "deger": "9",
-   "gecerli": true,
-   "sebep": "9 -> 6",
-   "temiz": 6
-  },
-  {
-   "alan": "kucuk",
-   "deger": "9",
-   "gecerli": true,
-   "sebep": "9 -> 4",
-   "temiz": 4
-  },
-  {
-   "alan": "kucuk",
-   "deger": "",
-   "gecerli": true,
-   "sebep": "bos -> 0",
-   "temiz": 0
-  },
-  {
-   "alan": "arac",
-   "deger": "bus",
-   "gecerli": true,
-   "sebep": "bilinmeyen arac -> eco",
-   "temiz": "eco"
-  },
-  {
-   "alan": "arac",
-   "deger": "vip",
-   "gecerli": true,
-   "sebep": "vip",
-   "temiz": "vip"
-  },
-  {
-   "alan": "dil",
-   "deger": "xx",
-   "gecerli": true,
-   "sebep": "bilinmeyen dil -> fr",
-   "temiz": "fr"
-  },
-  {
-   "alan": "dil",
-   "deger": "tr",
-   "gecerli": true,
-   "sebep": "tr",
-   "temiz": "tr"
-  },
-  {
-   "alan": "dil",
-   "deger": "NL",
-   "gecerli": true,
-   "sebep": "buyuk harf tanınmaz -> fr",
-   "temiz": "fr"
-  }
- ]
+  "_aciklama": "PHP (kaynak/pay) ve Node (kaynak/vercel) katmanlarinin AYNI mantigi verdigini kilitleyen ortak test vektorleri. Node tarafi kaynak/testler/test_vercel_api.py ile dogrulanir; PHP tarafi bu dosyaya gore sertlestirilecek. Bolumler: (1) fiyat: tamsayi-sent kesin fiyat (beklenenler PHP fiyat_hesapla ile uretilip dogrulandi; toplam=round(10+max(0,km-3)*2.00,2), kapora=round(toplam*0.20,2) yarim yukari, kalan=toplam-kapora). (2) km_karar: {istemci, google, dahili, tol} -> beklenen km ya da \"RET\". Politika: istemci 1..800 disiysa RET; google (>0) varsa fark = |google-istemci|/google*100 ve fark > tol ise google, aksi istemci (TAM sinirda istemci); google yoksa ama dahili varsa istemci*100 < dahili*(100-tol) ise dahili, aksi istemci (istemci daha yuksekse kabul); ikisi de yoksa RET; sonuc 1..800 disiysa RET. Tamsayi aritmetigi kullanin (|g-i|*100 > tol*g ; i*100 < d*(100-tol)). (3) yer_bul: serbest metin adres -> yer anahtari ya da null (normalize: kucuk harf, i-noktasiz->i, ss, oe, ae, NFD+Mn sil, [^a-z0-9]+ -> bosluk; tam eslesme, yoksa kelime siniri korunarak EN UZUN takma ad kazanir). (4) dahili_mesafe: iki adres de taniniyorsa KESIN tablo (iki yon) yoksa round(haversine*1.17) (JS Math.round: .5 yukari); tanınmayan / ayni yer -> null. (5) dogrulama: form alanlarinin dogrulama/temizleme kurallari. Her vaka `dogrulama_taban` alanlarina `alan=deger` uygular (`baglam` varsa ONCE onun alanlari uygulanir). `deger` liste ise alan TEKRAR gonderilmis demektir; alan adi `x[]` ise dizi alani. `gecerli:false` ise ilk hata `hata_alani` alaninda ve `mesaj` strings anahtariyla verilir (dogrulama sirasi: guzergah, tarih/saat, ad, e-posta, telefon, km). `temiz` verilmisse dogrulanmis+temizlenmis degerin beklenen degeridir (metin: kontrol karakterleri -> bosluk, gorunmez bicim karakterleri silinir, NFC, bosluk tekillestirme, kirpma; uzunluklar KOD NOKTASI sayisidir; yolcu/buyuk/kucuk sinirlanir, hata vermez). Zaman: Brussels; bu vektorlerde bugun = `dogrulama_bugun`. tarih: bugunden 365 gune kadar; donus tarihi >= gidis ve bugunden en fazla 365 gun ileri; donus tarihi bos ise donus saati yok sayilir. E-posta: <=100, ASCII, yerel kisim <=64, TLD >=2 harf, bosluk/kontrol karakteri/IP-literal yok. Telefon: >=8 rakam ve <=25 karakter. Ad 2-80, adresler 1-120 karakter ve '|' ICERMEZ (Google Distance Matrix'te origin/destination ayiricisi: coklu adres enjeksiyonu; temizlemeden SONRA denetlenir; alis once, varis sonra). `iptal` ve `idem` alanlari da dizi/tekrar denetimine girer (hata_alani iptal -> val_cancel, idem -> err_pay); degerleri `dogrulama` bolumunde DEGIL asagidaki bolumlerde denetlenir. (6) iptal: create'te `iptal` formu alaninin ILK degeri TAM '1' olmali (aksi 422 val_cancel; dizi/tekrar 400). (7) idem: istemci idempotency belirteci ^[A-Za-z0-9-]{16,64}$ ise ayni, degilse '' (yok sayilir). (8) idempotency_anahtari: Mollie Idempotency-Key = gecerli idem, yoksa 'et-<siparis no>'; Mollie ayni anahtarla BASKA siparisin odemesini dondururse (metadata siparis no uyusmuyor) ikinci create HATA verir (502 err_pay), ilk odeme devam eder. (9) google_cagri: `cagri:false` ise Google'a HIC istek yapilmaz ('|', C0 kontrol karakteri, DEL ya da bos adres varsa; km karari dahili tabloya duser).",
+  "fiyat_sabitleri": {
+    "acilis": 10.0,
+    "km_ucret": 2.0,
+    "kapora_yuzde": 20,
+    "min_km": 1,
+    "max_km": 800,
+    "dahil_km": 3
+  },
+  "fiyat": [
+    {
+      "km": 1,
+      "toplam": 10.0,
+      "kapora": 2.0,
+      "kalan": 8.0
+    },
+    {
+      "km": 2,
+      "toplam": 10.0,
+      "kapora": 2.0,
+      "kalan": 8.0
+    },
+    {
+      "km": 3,
+      "toplam": 10.0,
+      "kapora": 2.0,
+      "kalan": 8.0
+    },
+    {
+      "km": 4,
+      "toplam": 12.0,
+      "kapora": 2.4,
+      "kalan": 9.6
+    },
+    {
+      "km": 5,
+      "toplam": 14.0,
+      "kapora": 2.8,
+      "kalan": 11.2
+    },
+    {
+      "km": 6,
+      "toplam": 16.0,
+      "kapora": 3.2,
+      "kalan": 12.8
+    },
+    {
+      "km": 7,
+      "toplam": 18.0,
+      "kapora": 3.6,
+      "kalan": 14.4
+    },
+    {
+      "km": 10,
+      "toplam": 24.0,
+      "kapora": 4.8,
+      "kalan": 19.2
+    },
+    {
+      "km": 12,
+      "toplam": 28.0,
+      "kapora": 5.6,
+      "kalan": 22.4
+    },
+    {
+      "km": 13,
+      "toplam": 30.0,
+      "kapora": 6.0,
+      "kalan": 24.0
+    },
+    {
+      "km": 22,
+      "toplam": 48.0,
+      "kapora": 9.6,
+      "kalan": 38.4
+    },
+    {
+      "km": 29,
+      "toplam": 62.0,
+      "kapora": 12.4,
+      "kalan": 49.6
+    },
+    {
+      "km": 45,
+      "toplam": 94.0,
+      "kapora": 18.8,
+      "kalan": 75.2
+    },
+    {
+      "km": 56,
+      "toplam": 116.0,
+      "kapora": 23.2,
+      "kalan": 92.8
+    },
+    {
+      "km": 57,
+      "toplam": 118.0,
+      "kapora": 23.6,
+      "kalan": 94.4
+    },
+    {
+      "km": 89,
+      "toplam": 182.0,
+      "kapora": 36.4,
+      "kalan": 145.6
+    },
+    {
+      "km": 100,
+      "toplam": 204.0,
+      "kapora": 40.8,
+      "kalan": 163.2
+    },
+    {
+      "km": 114,
+      "toplam": 232.0,
+      "kapora": 46.4,
+      "kalan": 185.6
+    },
+    {
+      "km": 115,
+      "toplam": 234.0,
+      "kapora": 46.8,
+      "kalan": 187.2
+    },
+    {
+      "km": 153,
+      "toplam": 310.0,
+      "kapora": 62.0,
+      "kalan": 248.0
+    },
+    {
+      "km": 178,
+      "toplam": 360.0,
+      "kapora": 72.0,
+      "kalan": 288.0
+    },
+    {
+      "km": 203,
+      "toplam": 410.0,
+      "kapora": 82.0,
+      "kalan": 328.0
+    },
+    {
+      "km": 220,
+      "toplam": 444.0,
+      "kapora": 88.8,
+      "kalan": 355.2
+    },
+    {
+      "km": 228,
+      "toplam": 460.0,
+      "kapora": 92.0,
+      "kalan": 368.0
+    },
+    {
+      "km": 257,
+      "toplam": 518.0,
+      "kapora": 103.6,
+      "kalan": 414.4
+    },
+    {
+      "km": 281,
+      "toplam": 566.0,
+      "kapora": 113.2,
+      "kalan": 452.8
+    },
+    {
+      "km": 306,
+      "toplam": 616.0,
+      "kapora": 123.2,
+      "kalan": 492.8
+    },
+    {
+      "km": 315,
+      "toplam": 634.0,
+      "kapora": 126.8,
+      "kalan": 507.2
+    },
+    {
+      "km": 331,
+      "toplam": 666.0,
+      "kapora": 133.2,
+      "kalan": 532.8
+    },
+    {
+      "km": 356,
+      "toplam": 716.0,
+      "kapora": 143.2,
+      "kalan": 572.8
+    },
+    {
+      "km": 406,
+      "toplam": 816.0,
+      "kapora": 163.2,
+      "kalan": 652.8
+    },
+    {
+      "km": 456,
+      "toplam": 916.0,
+      "kapora": 183.2,
+      "kalan": 732.8
+    },
+    {
+      "km": 511,
+      "toplam": 1026.0,
+      "kapora": 205.2,
+      "kalan": 820.8
+    },
+    {
+      "km": 514,
+      "toplam": 1032.0,
+      "kapora": 206.4,
+      "kalan": 825.6
+    },
+    {
+      "km": 562,
+      "toplam": 1128.0,
+      "kapora": 225.6,
+      "kalan": 902.4
+    },
+    {
+      "km": 637,
+      "toplam": 1278.0,
+      "kapora": 255.6,
+      "kalan": 1022.4
+    },
+    {
+      "km": 712,
+      "toplam": 1428.0,
+      "kapora": 285.6,
+      "kalan": 1142.4
+    },
+    {
+      "km": 762,
+      "toplam": 1528.0,
+      "kapora": 305.6,
+      "kalan": 1222.4
+    },
+    {
+      "km": 787,
+      "toplam": 1578.0,
+      "kapora": 315.6,
+      "kalan": 1262.4
+    },
+    {
+      "km": 799,
+      "toplam": 1602.0,
+      "kapora": 320.4,
+      "kalan": 1281.6
+    },
+    {
+      "km": 800,
+      "toplam": 1604.0,
+      "kapora": 320.8,
+      "kalan": 1283.2
+    }
+  ],
+  "km_karar": [
+    {
+      "istemci": 56,
+      "google": null,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "google yok, dahili var, istemci = dahili"
+    },
+    {
+      "istemci": 56,
+      "google": 56,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 56
+    },
+    {
+      "istemci": 88,
+      "google": 100,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 88,
+      "not": "google: fark TAM %12 -> istemci (asilmamis)"
+    },
+    {
+      "istemci": 87,
+      "google": 100,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 100,
+      "not": "google: fark %13 -> google"
+    },
+    {
+      "istemci": 112,
+      "google": 100,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 112,
+      "not": "google: istemci %12 yuksek (tam sinir) -> istemci"
+    },
+    {
+      "istemci": 113,
+      "google": 100,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 100,
+      "not": "google: istemci %13 yuksek -> google"
+    },
+    {
+      "istemci": 22,
+      "google": 25,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 22,
+      "not": "google: 3/25 = tam %12"
+    },
+    {
+      "istemci": 21,
+      "google": 25,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 25,
+      "not": "google: 4/25 = %16"
+    },
+    {
+      "istemci": 704,
+      "google": 800,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 704,
+      "not": "google: 96/800 = tam %12"
+    },
+    {
+      "istemci": 703,
+      "google": 800,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 800,
+      "not": "google: 97/800 = %12.125"
+    },
+    {
+      "istemci": 703,
+      "google": 799,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 799,
+      "not": "google: 96/799 = %12.015 (%12.01 vakasi) -> google"
+    },
+    {
+      "istemci": 704,
+      "google": 799,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 704,
+      "not": "google: 95/799 = %11.89 -> istemci"
+    },
+    {
+      "istemci": 30,
+      "google": 56,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "istemci cok dusuk, google kazanir"
+    },
+    {
+      "istemci": 300,
+      "google": 56,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "istemci cok yuksek, google kazanir"
+    },
+    {
+      "istemci": 1,
+      "google": 1,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 1
+    },
+    {
+      "istemci": 800,
+      "google": 800,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": 800
+    },
+    {
+      "istemci": 56,
+      "google": 900,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "google sonucu 800'u asiyor -> sonuc RET"
+    },
+    {
+      "istemci": 56,
+      "google": 0,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "google 0 yok sayilir, dahili devreye girer"
+    },
+    {
+      "istemci": 1,
+      "google": 0,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "google 0 yok sayilir; istemci dahilinin cok altinda -> dahili"
+    },
+    {
+      "istemci": 56,
+      "google": 57,
+      "dahili": 13,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "google varsa dahili YOK SAYILIR (istemci google'a yakin)"
+    },
+    {
+      "istemci": 13,
+      "google": 56,
+      "dahili": 13,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "google varsa dahili YOK SAYILIR (istemci uzak -> google)"
+    },
+    {
+      "istemci": 49,
+      "google": null,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "dahili: 49 < 56*0.88=49.28 -> dahili"
+    },
+    {
+      "istemci": 50,
+      "google": null,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 50,
+      "not": "dahili: 50 >= 49.28 -> istemci kabul"
+    },
+    {
+      "istemci": 1,
+      "google": null,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 56,
+      "not": "fiyat tahrifati: km=1 -> dahili"
+    },
+    {
+      "istemci": 22,
+      "google": null,
+      "dahili": 25,
+      "tol": 12,
+      "beklenen": 22,
+      "not": "dahili: 22 = 25*0.88 TAM sinir -> istemci"
+    },
+    {
+      "istemci": 21,
+      "google": null,
+      "dahili": 25,
+      "tol": 12,
+      "beklenen": 25,
+      "not": "dahili: 21 < 22 -> dahili"
+    },
+    {
+      "istemci": 100,
+      "google": null,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": 100,
+      "not": "dahili varken istemci daha yuksek -> istemci kabul"
+    },
+    {
+      "istemci": 800,
+      "google": null,
+      "dahili": 800,
+      "tol": 12,
+      "beklenen": 800
+    },
+    {
+      "istemci": 1,
+      "google": null,
+      "dahili": 1,
+      "tol": 12,
+      "beklenen": 1
+    },
+    {
+      "istemci": 800,
+      "google": null,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "google de dahili de yok -> DOGRULANAMAZ -> RET"
+    },
+    {
+      "istemci": 56,
+      "google": null,
+      "dahili": null,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "google de dahili de yok -> RET"
+    },
+    {
+      "istemci": 0,
+      "google": null,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "istemci 0"
+    },
+    {
+      "istemci": -5,
+      "google": 56,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "istemci negatif"
+    },
+    {
+      "istemci": 801,
+      "google": 800,
+      "dahili": 800,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "istemci 801"
+    },
+    {
+      "istemci": 9999,
+      "google": 56,
+      "dahili": 56,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "istemci 9999"
+    },
+    {
+      "istemci": 0,
+      "google": 1,
+      "dahili": 1,
+      "tol": 12,
+      "beklenen": "RET"
+    },
+    {
+      "istemci": 56,
+      "google": null,
+      "dahili": 900,
+      "tol": 12,
+      "beklenen": "RET",
+      "not": "dahili 800'u asiyor -> RET"
+    },
+    {
+      "istemci": 99,
+      "google": 100,
+      "dahili": null,
+      "tol": 0,
+      "beklenen": 100,
+      "not": "tol=0: 1 km fark bile google"
+    },
+    {
+      "istemci": 100,
+      "google": 100,
+      "dahili": null,
+      "tol": 0,
+      "beklenen": 100
+    },
+    {
+      "istemci": 50,
+      "google": 100,
+      "dahili": null,
+      "tol": 50,
+      "beklenen": 50,
+      "not": "tol=50: fark tam %50 -> istemci"
+    },
+    {
+      "istemci": 49,
+      "google": 100,
+      "dahili": null,
+      "tol": 50,
+      "beklenen": 100
+    },
+    {
+      "istemci": 50,
+      "google": null,
+      "dahili": 100,
+      "tol": 50,
+      "beklenen": 50,
+      "not": "tol=50 dahili: 50 = 100*0.5 tam sinir -> istemci"
+    },
+    {
+      "istemci": 49,
+      "google": null,
+      "dahili": 100,
+      "tol": 50,
+      "beklenen": 100
+    }
+  ],
+  "yer_bul": [
+    {
+      "girdi": "Rue de la Loi 16, Bruxelles",
+      "beklenen": "brussels"
+    },
+    {
+      "girdi": "Wetstraat 16, 1000 Brussel",
+      "beklenen": "brussels"
+    },
+    {
+      "girdi": "Brussels",
+      "beklenen": "brussels"
+    },
+    {
+      "girdi": "Gare du Midi",
+      "beklenen": "brussels",
+      "not": "takma ad"
+    },
+    {
+      "girdi": "Brussel Zuid",
+      "beklenen": "brussels",
+      "not": "takma ad"
+    },
+    {
+      "girdi": "Grote Markt 1, 9000 Gent",
+      "beklenen": "gent"
+    },
+    {
+      "girdi": "Korenmarkt 12, Gent",
+      "beklenen": "gent"
+    },
+    {
+      "girdi": "9000 Gent",
+      "beklenen": "gent"
+    },
+    {
+      "girdi": "Ghent",
+      "beklenen": "gent"
+    },
+    {
+      "girdi": "Gand",
+      "beklenen": "gent"
+    },
+    {
+      "girdi": "Place Saint-Lambert, Liège",
+      "beklenen": "liege",
+      "not": "aksan silinir (NFD)"
+    },
+    {
+      "girdi": "Brügge",
+      "beklenen": "brugge",
+      "not": "ü -> u"
+    },
+    {
+      "girdi": "Brussels Airport (Zaventem)",
+      "beklenen": "bru",
+      "not": "en uzun eslesme: 'brussels airport' > 'brussels'"
+    },
+    {
+      "girdi": "Brussels Airport",
+      "beklenen": "bru"
+    },
+    {
+      "girdi": "Zaventem Airport",
+      "beklenen": "bru"
+    },
+    {
+      "girdi": "Aéroport de Bruxelles",
+      "beklenen": "bru"
+    },
+    {
+      "girdi": "Luchthaven Zaventem",
+      "beklenen": "bru"
+    },
+    {
+      "girdi": "Brüksel Havalimanı (Zaventem)",
+      "beklenen": "bru",
+      "not": "Turkce ı -> i"
+    },
+    {
+      "girdi": "BRU",
+      "beklenen": "bru"
+    },
+    {
+      "girdi": "Zaventem",
+      "beklenen": "bru",
+      "not": "tek basina 'zaventem' havalimani takma adi"
+    },
+    {
+      "girdi": "Zaventem centrum",
+      "beklenen": "zaventem-stad",
+      "not": "en uzun eslesme: 'zaventem centrum' > 'zaventem'"
+    },
+    {
+      "girdi": "Charleroi Airport",
+      "beklenen": "crl"
+    },
+    {
+      "girdi": "Aéroport de Charleroi (CRL)",
+      "beklenen": "crl"
+    },
+    {
+      "girdi": "Luchthaven Charleroi",
+      "beklenen": "crl"
+    },
+    {
+      "girdi": "Gosselies",
+      "beklenen": "crl"
+    },
+    {
+      "girdi": "Antwerpen Centraal",
+      "beklenen": "antwerpen"
+    },
+    {
+      "girdi": "Anvers",
+      "beklenen": "antwerpen"
+    },
+    {
+      "girdi": "Meir 1, 2000 Antwerpen",
+      "beklenen": "antwerpen"
+    },
+    {
+      "girdi": "Amsterdam Schiphol (AMS)",
+      "beklenen": "ams"
+    },
+    {
+      "girdi": "Schiphol",
+      "beklenen": "ams"
+    },
+    {
+      "girdi": "Parijs",
+      "beklenen": "paris"
+    },
+    {
+      "girdi": "Paris Charles de Gaulle (CDG)",
+      "beklenen": "cdg"
+    },
+    {
+      "girdi": "Luxemburg",
+      "beklenen": "luxembourg"
+    },
+    {
+      "girdi": "Luxembourg Airport",
+      "beklenen": "lux",
+      "not": "en uzun eslesme"
+    },
+    {
+      "girdi": "Köln/Bonn Havalimanı (CGN)",
+      "beklenen": "cgn"
+    },
+    {
+      "girdi": "Flughafen Köln",
+      "beklenen": "cgn"
+    },
+    {
+      "girdi": "Aken",
+      "beklenen": "aachen"
+    },
+    {
+      "girdi": "Louvain",
+      "beklenen": "leuven"
+    },
+    {
+      "girdi": "Malines",
+      "beklenen": "mechelen"
+    },
+    {
+      "girdi": "Doornik",
+      "beklenen": "tournai"
+    },
+    {
+      "girdi": "Aéroport de Liège",
+      "beklenen": "lgg"
+    },
+    {
+      "girdi": "Rue de Bruxelles 5, Namur",
+      "beklenen": "brussels",
+      "not": "BILINEN HUY: en uzun eslesme 'bruxelles' (9) 'namur'dan (5) uzun; istemci JS motoru da ayni sonucu verir"
+    },
+    {
+      "girdi": "Löwen",
+      "beklenen": null,
+      "not": "tabloda olmayan takma ad"
+    },
+    {
+      "girdi": "Londen",
+      "beklenen": null
+    },
+    {
+      "girdi": "Tokyo",
+      "beklenen": null
+    },
+    {
+      "girdi": "Xyz 123",
+      "beklenen": null
+    },
+    {
+      "girdi": "1000",
+      "beklenen": null,
+      "not": "yalniz posta kodu"
+    },
+    {
+      "girdi": "",
+      "beklenen": null
+    },
+    {
+      "girdi": "   ",
+      "beklenen": null
+    },
+    {
+      "girdi": "!!!",
+      "beklenen": null,
+      "not": "normalize sonrasi bos"
+    }
+  ],
+  "dahili_mesafe": [
+    {
+      "a": "Gent",
+      "b": "Brussels Airport",
+      "km": 56,
+      "not": "KESIN"
+    },
+    {
+      "a": "Brussels Airport",
+      "b": "Gent",
+      "km": 56,
+      "not": "KESIN, ters yon"
+    },
+    {
+      "a": "Bruxelles",
+      "b": "Zaventem",
+      "km": 13,
+      "not": "KESIN (Zaventem = havalimani takma adi)"
+    },
+    {
+      "a": "Brussel",
+      "b": "Antwerpen",
+      "km": 45,
+      "not": "KESIN"
+    },
+    {
+      "a": "Brussels",
+      "b": "Antwerp",
+      "km": 45,
+      "not": "KESIN, farkli dilde adlar"
+    },
+    {
+      "a": "Bruxelles",
+      "b": "Liège",
+      "km": 100,
+      "not": "KESIN"
+    },
+    {
+      "a": "Bruges",
+      "b": "Brussels Airport",
+      "km": 107,
+      "not": "KESIN"
+    },
+    {
+      "a": "Gand",
+      "b": "Aéroport de Charleroi (CRL)",
+      "km": 115,
+      "not": "KESIN"
+    },
+    {
+      "a": "Brussels",
+      "b": "Paris",
+      "km": 315,
+      "not": "KESIN"
+    },
+    {
+      "a": "Brussels",
+      "b": "Schiphol",
+      "km": 193,
+      "not": "KESIN"
+    },
+    {
+      "a": "Antwerpen",
+      "b": "Amsterdam",
+      "km": 160,
+      "not": "KESIN"
+    },
+    {
+      "a": "Leuven",
+      "b": "Namur",
+      "km": 55,
+      "not": "haversine x 1.17 yedegi (55.484 -> 55)"
+    },
+    {
+      "a": "Gent",
+      "b": "Luxembourg",
+      "km": 275,
+      "not": "haversine yedegi (274.624 -> 275)"
+    },
+    {
+      "a": "Oostende",
+      "b": "Maastricht",
+      "km": 231,
+      "not": "haversine yedegi"
+    },
+    {
+      "a": "Hasselt",
+      "b": "Charleroi",
+      "km": 100,
+      "not": "haversine yedegi (99.927 -> 100)"
+    },
+    {
+      "a": "Aachen",
+      "b": "Frankfurt",
+      "km": 232,
+      "not": "haversine yedegi"
+    },
+    {
+      "a": "Amsterdam",
+      "b": "Rotterdam",
+      "km": 67,
+      "not": "haversine yedegi"
+    },
+    {
+      "a": "Eupen",
+      "b": "Aachen",
+      "km": 20,
+      "not": "haversine yedegi (19.605 -> 20)"
+    },
+    {
+      "a": "Brussels",
+      "b": "Brussels",
+      "km": null,
+      "not": "ayni yer -> null"
+    },
+    {
+      "a": "Brussels Airport",
+      "b": "Zaventem",
+      "km": null,
+      "not": "iki adres de ayni yere (bru) eslesir -> null"
+    },
+    {
+      "a": "Gent",
+      "b": "Xyz",
+      "km": null,
+      "not": "varis taninmiyor -> null"
+    },
+    {
+      "a": "Tokyo",
+      "b": "Gent",
+      "km": null,
+      "not": "alis taninmiyor -> null"
+    },
+    {
+      "a": "",
+      "b": "Gent",
+      "km": null,
+      "not": "bos adres -> null"
+    }
+  ],
+  "iptal": [
+    {
+      "deger": "1",
+      "gecerli": true,
+      "not": "tek gecerli deger: tam olarak '1'"
+    },
+    {
+      "deger": null,
+      "gecerli": false,
+      "not": "alan hic gonderilmedi"
+    },
+    {
+      "deger": "",
+      "gecerli": false,
+      "not": "bos"
+    },
+    {
+      "deger": "0",
+      "gecerli": false
+    },
+    {
+      "deger": "on",
+      "gecerli": false,
+      "not": "checkbox varsayilan degeri 'on' KABUL EDILMEZ (istemci '1' gondermeli)"
+    },
+    {
+      "deger": "true",
+      "gecerli": false
+    },
+    {
+      "deger": "11",
+      "gecerli": false
+    },
+    {
+      "deger": "01",
+      "gecerli": false
+    },
+    {
+      "deger": " 1",
+      "gecerli": false,
+      "not": "bosluk kirpilmaz"
+    },
+    {
+      "deger": "1 ",
+      "gecerli": false,
+      "not": "bosluk kirpilmaz"
+    },
+    {
+      "deger": "1\n",
+      "gecerli": false,
+      "not": "sonda satir sonu kabul edilmez"
+    },
+    {
+      "deger": "١",
+      "gecerli": false,
+      "not": "Arapca-Hint rakami"
+    }
+  ],
+  "idem": [
+    {
+      "deger": null,
+      "beklenen": "",
+      "not": "alan yok"
+    },
+    {
+      "deger": "",
+      "beklenen": "",
+      "not": "bos"
+    },
+    {
+      "deger": "kisa",
+      "beklenen": "",
+      "not": "16 karakterden kisa"
+    },
+    {
+      "deger": "aaaaaaaaaaaaaaa",
+      "beklenen": "",
+      "not": "15 karakter"
+    },
+    {
+      "deger": "aaaaaaaaaaaaaaaa",
+      "beklenen": "aaaaaaaaaaaaaaaa",
+      "not": "16 karakter (alt sinir)"
+    },
+    {
+      "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "beklenen": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "not": "64 karakter (ust sinir)"
+    },
+    {
+      "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "beklenen": "",
+      "not": "65 karakter"
+    },
+    {
+      "deger": "abc-DEF-0123456789xyz",
+      "beklenen": "abc-DEF-0123456789xyz",
+      "not": "harf, rakam, tire"
+    },
+    {
+      "deger": "abcd1234-ef56-7890-abcd-1234567890ab",
+      "beklenen": "abcd1234-ef56-7890-abcd-1234567890ab",
+      "not": "UUID bicimi"
+    },
+    {
+      "deger": "abc_DEF_0123456789xyz",
+      "beklenen": "",
+      "not": "alt cizgi yasak"
+    },
+    {
+      "deger": "abc\n0123456789abcdef",
+      "beklenen": "",
+      "not": "satir sonu yasak"
+    },
+    {
+      "deger": "abcdefghijklmnop\n",
+      "beklenen": "",
+      "not": "sonda satir sonu yasak"
+    },
+    {
+      "deger": "a b c d e f g h i j k l",
+      "beklenen": "",
+      "not": "bosluk yasak"
+    },
+    {
+      "deger": "abcdefghijklmnéo",
+      "beklenen": "",
+      "not": "ASCII disi karakter yasak"
+    },
+    {
+      "deger": "abcdefghijklmnop\r\nX-Kotu: 1",
+      "beklenen": "",
+      "not": "baslik enjeksiyonu denemesi"
+    }
+  ],
+  "idempotency_anahtari": [
+    {
+      "idem": null,
+      "siparis_no": "ET-260101-ABCDEF",
+      "anahtar": "et-ET-260101-ABCDEF",
+      "not": "idem yok -> 'et-<siparis no>'"
+    },
+    {
+      "idem": "",
+      "siparis_no": "ET-260101-ABCDEF",
+      "anahtar": "et-ET-260101-ABCDEF"
+    },
+    {
+      "idem": "kisa",
+      "siparis_no": "ET-260101-ABCDEF",
+      "anahtar": "et-ET-260101-ABCDEF",
+      "not": "gecersiz idem yok sayilir"
+    },
+    {
+      "idem": "aaaaaaaaaaaaaaaa",
+      "siparis_no": "ET-260101-ABCDEF",
+      "anahtar": "aaaaaaaaaaaaaaaa",
+      "not": "gecerli idem AYNEN Mollie Idempotency-Key olur"
+    },
+    {
+      "idem": "abcd1234-ef56-7890-abcd-1234567890ab",
+      "siparis_no": "ET-260101-ABCDEF",
+      "anahtar": "abcd1234-ef56-7890-abcd-1234567890ab"
+    },
+    {
+      "idem": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "siparis_no": "ET-260101-ABCDEF",
+      "anahtar": "et-ET-260101-ABCDEF",
+      "not": "cok uzun idem yok sayilir"
+    },
+    {
+      "idem": "abc\n0123456789abcdef",
+      "siparis_no": "ET-260101-ABCDEF",
+      "anahtar": "et-ET-260101-ABCDEF",
+      "not": "satir sonlu idem yok sayilir"
+    }
+  ],
+  "google_cagri": [
+    {
+      "alis": "Gent",
+      "varis": "Brussels Airport (Zaventem)",
+      "cagri": true
+    },
+    {
+      "alis": "Rue de la Loi 16, Bruxelles",
+      "varis": "Grote Markt 1, 9000 Gent",
+      "cagri": true
+    },
+    {
+      "alis": "Brüksel Havalimanı",
+      "varis": "Köln/Bonn",
+      "cagri": true,
+      "not": "ASCII disi karakterler serbest"
+    },
+    {
+      "alis": "A & B, 5%",
+      "varis": "C+D=E?",
+      "cagri": true,
+      "not": "URL ozel karakterleri rawurlencode ile gonderilir"
+    },
+    {
+      "alis": "Gent",
+      "varis": "Brussels",
+      "cagri": true,
+      "not": "C1 kontrol karakteri (U+0085) engellenmez: yalniz C0 + DEL + '|'"
+    },
+    {
+      "alis": "Gent|Evil",
+      "varis": "Brussels",
+      "cagri": false,
+      "not": "alista '|'"
+    },
+    {
+      "alis": "Gent",
+      "varis": "Brussels|Antwerpen",
+      "cagri": false,
+      "not": "varista '|'"
+    },
+    {
+      "alis": "|",
+      "varis": "|",
+      "cagri": false
+    },
+    {
+      "alis": "",
+      "varis": "Brussels",
+      "cagri": false,
+      "not": "bos alis"
+    },
+    {
+      "alis": "Gent",
+      "varis": "",
+      "cagri": false,
+      "not": "bos varis"
+    },
+    {
+      "alis": "Gent\n",
+      "varis": "Brussels",
+      "cagri": false,
+      "not": "satir sonu"
+    },
+    {
+      "alis": "Gent",
+      "varis": "Brus\rsels",
+      "cagri": false,
+      "not": "satir basi"
+    },
+    {
+      "alis": "Gent\u0000",
+      "varis": "Brussels",
+      "cagri": false,
+      "not": "NUL"
+    },
+    {
+      "alis": "Gent",
+      "varis": "Brus\tsels",
+      "cagri": false,
+      "not": "TAB (C0)"
+    },
+    {
+      "alis": "Gent",
+      "varis": "Brussels",
+      "cagri": false,
+      "not": "DEL"
+    },
+    {
+      "alis": "Gent",
+      "varis": "Brussels\u001f",
+      "cagri": false,
+      "not": "U+001F"
+    }
+  ],
+  "dogrulama_bugun": {
+    "simdi_utc": "2026-09-27T22:30:00Z",
+    "bugun_brussels": "2026-09-28",
+    "not": "22:30 UTC = 00:30 Brussels (CEST +2): UTC tarihi 27'si olsa da Brussels gunu 28'idir"
+  },
+  "dogrulama_taban": {
+    "dil": "nl",
+    "alis": "Gent",
+    "varis": "Brussels Airport",
+    "km": "56",
+    "tarih": "2026-10-08",
+    "saat": "14:30",
+    "donus_tarih": "",
+    "donus_saat": "",
+    "yolcu": "3",
+    "buyuk": "1",
+    "kucuk": "0",
+    "arac": "wagon",
+    "ad": "Jan Peeters",
+    "eposta": "jan@voorbeeld.be",
+    "telefon": "+32 470 11 22 33"
+  },
+  "dogrulama": [
+    {
+      "alan": "tarih",
+      "deger": "2026-09-27",
+      "gecerli": false,
+      "sebep": "gecmis",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2026-09-28",
+      "gecerli": true,
+      "sebep": "bugun kabul"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2026-09-29",
+      "gecerli": true,
+      "sebep": "yarin"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2027-09-28",
+      "gecerli": true,
+      "sebep": "tam 365 gun ileri kabul"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2027-09-29",
+      "gecerli": false,
+      "sebep": "366 gun ileri",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2027-11-01",
+      "gecerli": false,
+      "sebep": "400 gun sonrasi",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2026-02-30",
+      "gecerli": false,
+      "sebep": "takvimde olmayan gun",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2026-13-01",
+      "gecerli": false,
+      "sebep": "gecersiz ay",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2026-09-31",
+      "gecerli": false,
+      "sebep": "eylulde 31 yok",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "2026-9-30",
+      "gecerli": false,
+      "sebep": "sifir dolgusuz bicim",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "30-09-2026",
+      "gecerli": false,
+      "sebep": "yanlis bicim",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": "",
+      "gecerli": false,
+      "sebep": "bos",
+      "hata_alani": "tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "tarih",
+      "deger": " 2026-10-08 ",
+      "gecerli": true,
+      "sebep": "bosluklar kirpilir",
+      "temiz": "2026-10-08"
+    },
+    {
+      "alan": "saat",
+      "deger": "00:00",
+      "gecerli": true,
+      "sebep": "gece yarisi"
+    },
+    {
+      "alan": "saat",
+      "deger": "23:59",
+      "gecerli": true,
+      "sebep": "gunun son dakikasi"
+    },
+    {
+      "alan": "saat",
+      "deger": "24:00",
+      "gecerli": false,
+      "sebep": "gecersiz saat",
+      "hata_alani": "saat",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "saat",
+      "deger": "12:60",
+      "gecerli": false,
+      "sebep": "gecersiz dakika",
+      "hata_alani": "saat",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "saat",
+      "deger": "7:30",
+      "gecerli": false,
+      "sebep": "sifir dolgusuz",
+      "hata_alani": "saat",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "saat",
+      "deger": "14:30:00",
+      "gecerli": false,
+      "sebep": "saniyeli bicim",
+      "hata_alani": "saat",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "saat",
+      "deger": "",
+      "gecerli": false,
+      "sebep": "bos",
+      "hata_alani": "saat",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "donus_tarih",
+      "deger": "2026-10-09",
+      "gecerli": true,
+      "sebep": "gidisten sonra",
+      "baglam": {
+        "donus_saat": "18:00"
+      }
+    },
+    {
+      "alan": "donus_tarih",
+      "deger": "2026-10-07",
+      "gecerli": false,
+      "sebep": "donus < gidis",
+      "hata_alani": "donus_tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "donus_tarih",
+      "deger": "2026-10-08",
+      "gecerli": true,
+      "sebep": "ayni gun donus (saat yok)"
+    },
+    {
+      "alan": "donus_saat",
+      "deger": "13:00",
+      "gecerli": false,
+      "sebep": "ayni gun donus saati gidisten once",
+      "baglam": {
+        "donus_tarih": "2026-10-08"
+      },
+      "hata_alani": "donus_saat",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "donus_saat",
+      "deger": "14:30",
+      "gecerli": true,
+      "sebep": "ayni gun ayni saat",
+      "baglam": {
+        "donus_tarih": "2026-10-08"
+      }
+    },
+    {
+      "alan": "donus_saat",
+      "deger": "18:00",
+      "gecerli": true,
+      "sebep": "ayni gun daha gec",
+      "baglam": {
+        "donus_tarih": "2026-10-08"
+      }
+    },
+    {
+      "alan": "donus_saat",
+      "deger": "25:00",
+      "gecerli": false,
+      "sebep": "donus saati gecersiz",
+      "baglam": {
+        "donus_tarih": "2026-10-09"
+      },
+      "hata_alani": "donus_saat",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "donus_saat",
+      "deger": "99:99",
+      "gecerli": true,
+      "sebep": "donus tarihi YOKSA donus saati yok sayilir"
+    },
+    {
+      "alan": "donus_tarih",
+      "deger": "2026-02-30",
+      "gecerli": false,
+      "sebep": "donus tarihi takvimde yok",
+      "hata_alani": "donus_tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "donus_tarih",
+      "deger": "2027-09-29",
+      "gecerli": false,
+      "sebep": "donus 365 gunden ileri",
+      "hata_alani": "donus_tarih",
+      "mesaj": "val_date"
+    },
+    {
+      "alan": "donus_tarih",
+      "deger": "2027-09-28",
+      "gecerli": true,
+      "sebep": "donus tam 365 gun ileri",
+      "baglam": {
+        "tarih": "2027-09-28"
+      }
+    },
+    {
+      "alan": "eposta",
+      "deger": "jan@voorbeeld.be",
+      "gecerli": true,
+      "sebep": "normal"
+    },
+    {
+      "alan": "eposta",
+      "deger": "a+tag@sub.example.co.uk",
+      "gecerli": true,
+      "sebep": "artı etiketi ve alt alan adi"
+    },
+    {
+      "alan": "eposta",
+      "deger": "jan@voorbeeld",
+      "gecerli": false,
+      "sebep": "TLD yok",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "a@b",
+      "gecerli": false,
+      "sebep": "TLD yok",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "a@b.c",
+      "gecerli": false,
+      "sebep": "TLD tek harf (Node: en az 2)",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "jan voorbeeld@x.be",
+      "gecerli": false,
+      "sebep": "bosluk",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "jan@x.be\r\nBcc: kotu@example.com",
+      "gecerli": false,
+      "sebep": "CRLF baslik enjeksiyonu",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "jan@x.be\nBcc: kotu@example.com",
+      "gecerli": false,
+      "sebep": "LF baslik enjeksiyonu",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "jan@x.be\r\n",
+      "gecerli": true,
+      "sebep": "SONDAKI satir sonu kirpilir",
+      "temiz": "jan@x.be"
+    },
+    {
+      "alan": "eposta",
+      "deger": "jan@x.be,kotu@y.be",
+      "gecerli": false,
+      "sebep": "birden fazla adres",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "<jan@x.be>",
+      "gecerli": false,
+      "sebep": "aci parantez",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "a..b@x.be",
+      "gecerli": false,
+      "sebep": "ardisik nokta",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": ".a@x.be",
+      "gecerli": false,
+      "sebep": "noktayla baslar",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "a@-x.be",
+      "gecerli": false,
+      "sebep": "etiket tireyle baslar",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "é@x.be",
+      "gecerli": false,
+      "sebep": "ASCII disi yerel kisim",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "a@[1.2.3.4]",
+      "gecerli": false,
+      "sebep": "IP literal",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.be",
+      "gecerli": true,
+      "sebep": "toplam 94 karakter (<=100)"
+    },
+    {
+      "alan": "eposta",
+      "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.be",
+      "gecerli": true,
+      "sebep": "yerel kisim 64 (<=64), toplam TAM 100 (<=100)"
+    },
+    {
+      "alan": "eposta",
+      "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.be",
+      "gecerli": false,
+      "sebep": "yerel kisim 65 > 64",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.be",
+      "gecerli": false,
+      "sebep": "toplam 101 > 100",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "eposta",
+      "deger": "",
+      "gecerli": false,
+      "sebep": "bos",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "telefon",
+      "deger": "+32 470 11 22 33",
+      "gecerli": true,
+      "sebep": "normal"
+    },
+    {
+      "alan": "telefon",
+      "deger": "12345678",
+      "gecerli": true,
+      "sebep": "tam 8 rakam"
+    },
+    {
+      "alan": "telefon",
+      "deger": "1234567",
+      "gecerli": false,
+      "sebep": "7 rakam",
+      "hata_alani": "telefon",
+      "mesaj": "val_phone"
+    },
+    {
+      "alan": "telefon",
+      "deger": "+32 (0)470-11.22.33",
+      "gecerli": true,
+      "sebep": "ayiracli"
+    },
+    {
+      "alan": "telefon",
+      "deger": "1111111111111111111111111",
+      "gecerli": true,
+      "sebep": "25 karakter"
+    },
+    {
+      "alan": "telefon",
+      "deger": "11111111111111111111111111",
+      "gecerli": false,
+      "sebep": "26 karakter",
+      "hata_alani": "telefon",
+      "mesaj": "val_phone"
+    },
+    {
+      "alan": "telefon",
+      "deger": "abc 12345678 xyz",
+      "gecerli": true,
+      "sebep": "harfler serbest, >=8 rakam yeterli"
+    },
+    {
+      "alan": "telefon",
+      "deger": "abcdefghij",
+      "gecerli": false,
+      "sebep": "rakam yok",
+      "hata_alani": "telefon",
+      "mesaj": "val_phone"
+    },
+    {
+      "alan": "telefon",
+      "deger": "0470\u0000112233",
+      "gecerli": true,
+      "sebep": "kontrol karakteri bosluga cevrilir",
+      "temiz": "0470 112233"
+    },
+    {
+      "alan": "telefon",
+      "deger": "",
+      "gecerli": false,
+      "sebep": "bos",
+      "hata_alani": "telefon",
+      "mesaj": "val_phone"
+    },
+    {
+      "alan": "ad",
+      "deger": "Jan",
+      "gecerli": true,
+      "sebep": "3 karakter"
+    },
+    {
+      "alan": "ad",
+      "deger": "Jo",
+      "gecerli": true,
+      "sebep": "tam 2 karakter"
+    },
+    {
+      "alan": "ad",
+      "deger": "J",
+      "gecerli": false,
+      "sebep": "1 karakter",
+      "hata_alani": "ad",
+      "mesaj": "val_name"
+    },
+    {
+      "alan": "ad",
+      "deger": "   ",
+      "gecerli": false,
+      "sebep": "yalniz bosluk",
+      "hata_alani": "ad",
+      "mesaj": "val_name"
+    },
+    {
+      "alan": "ad",
+      "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "gecerli": true,
+      "sebep": "tam 80 karakter"
+    },
+    {
+      "alan": "ad",
+      "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "gecerli": false,
+      "sebep": "81 karakter",
+      "hata_alani": "ad",
+      "mesaj": "val_name"
+    },
+    {
+      "alan": "ad",
+      "deger": "Jan\u0000\t  Peeters",
+      "gecerli": true,
+      "sebep": "kontrol karakterleri + bosluklar tekillesir",
+      "temiz": "Jan Peeters"
+    },
+    {
+      "alan": "ad",
+      "deger": "Jan​Peeters﻿",
+      "gecerli": true,
+      "sebep": "sifir genislikli/BOM karakterler silinir",
+      "temiz": "JanPeeters"
+    },
+    {
+      "alan": "ad",
+      "deger": "Jan‮Peeters",
+      "gecerli": true,
+      "sebep": "bidi yonlendirme karakteri silinir",
+      "temiz": "JanPeeters"
+    },
+    {
+      "alan": "ad",
+      "deger": "Jan \"J\" O'Brien & <b>Zn</b>",
+      "gecerli": true,
+      "sebep": "tirnak/HTML karakterleri KORUNUR (cikista kacislanir)",
+      "temiz": "Jan \"J\" O'Brien & <b>Zn</b>"
+    },
+    {
+      "alan": "ad",
+      "deger": "José 😀",
+      "gecerli": true,
+      "sebep": "emoji kod noktasi tek karakter sayilir"
+    },
+    {
+      "alan": "ad",
+      "deger": "éé",
+      "gecerli": true,
+      "sebep": "NFC: 2 karakter",
+      "temiz": "éé"
+    },
+    {
+      "alan": "alis",
+      "deger": "",
+      "gecerli": false,
+      "sebep": "bos alis",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "varis",
+      "deger": "   ",
+      "gecerli": false,
+      "sebep": "bos varis",
+      "hata_alani": "varis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "gecerli": true,
+      "sebep": "tam 120 karakter"
+    },
+    {
+      "alan": "alis",
+      "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "gecerli": false,
+      "sebep": "121 karakter",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "varis",
+      "deger": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "gecerli": false,
+      "sebep": "200 karakterlik adres reddedilir",
+      "hata_alani": "varis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "Rue\r\nde la Loi",
+      "gecerli": true,
+      "sebep": "kontrol karakterleri bosluga cevrilir",
+      "temiz": "Rue de la Loi"
+    },
+    {
+      "alan": "alis",
+      "deger": "Gent|Brussels",
+      "gecerli": false,
+      "sebep": "alista '|' (Google coklu origin enjeksiyonu)",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "varis",
+      "deger": "Brussels Airport|Antwerpen",
+      "gecerli": false,
+      "sebep": "varista '|' (coklu destination enjeksiyonu)",
+      "hata_alani": "varis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "|",
+      "gecerli": false,
+      "sebep": "yalniz '|'",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "varis",
+      "deger": "Gent |",
+      "gecerli": false,
+      "sebep": "sonda '|'",
+      "hata_alani": "varis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "Gent\r\n|Evil",
+      "gecerli": false,
+      "sebep": "kontrol karakteri bosluga cevrildikten sonra '|' kalir",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "Gent | Evil",
+      "gecerli": false,
+      "sebep": "bosluklu '|'",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "varis",
+      "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA|BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "gecerli": false,
+      "sebep": "uzunluk sinirinin altinda ama '|' iceriyor",
+      "hata_alani": "varis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "varis",
+      "deger": "Brussels Airport",
+      "gecerli": true,
+      "sebep": "'|' icermeyen normal varis"
+    },
+    {
+      "alan": "alis",
+      "deger": "Gent|X",
+      "gecerli": false,
+      "sebep": "alis ve varis ikisi de '|' ise ilk hata alis",
+      "baglam": {
+        "varis": "Y|Z"
+      },
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "varis",
+      "deger": "Y|Z",
+      "gecerli": false,
+      "sebep": "alis gecerli, varis '|' -> hata varis",
+      "hata_alani": "varis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "",
+      "gecerli": false,
+      "sebep": "alis bos ve varis '|' ise ilk hata alis (bos kontrolu once)",
+      "baglam": {
+        "varis": "Y|Z"
+      },
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "gecerli": false,
+      "sebep": "alis >120 ve varis '|': ilk hata alis",
+      "baglam": {
+        "varis": "Y|Z"
+      },
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis",
+      "deger": "Gent (|)",
+      "gecerli": false,
+      "sebep": "parantez icinde '|'",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "iptal",
+      "deger": "1",
+      "gecerli": true,
+      "sebep": "tek iptal=1 alani dogrulamayi etkilemez"
+    },
+    {
+      "alan": "iptal",
+      "deger": [
+        "1",
+        "1"
+      ],
+      "gecerli": false,
+      "sebep": "tekrar eden iptal alani",
+      "hata_alani": "iptal",
+      "mesaj": "val_cancel"
+    },
+    {
+      "alan": "iptal[]",
+      "deger": "1",
+      "gecerli": false,
+      "sebep": "dizi iptal alani (iptal[]=1)",
+      "hata_alani": "iptal",
+      "mesaj": "val_cancel"
+    },
+    {
+      "alan": "iptal[x]",
+      "deger": "1",
+      "gecerli": false,
+      "sebep": "anahtarli dizi iptal alani",
+      "hata_alani": "iptal",
+      "mesaj": "val_cancel"
+    },
+    {
+      "alan": "idem",
+      "deger": "abcd1234-ef56-7890-abcd-1234567890ab",
+      "gecerli": true,
+      "sebep": "tek idem alani dogrulamayi etkilemez"
+    },
+    {
+      "alan": "idem",
+      "deger": [
+        "abcd1234-ef56-7890",
+        "abcd1234-ef56-7891"
+      ],
+      "gecerli": false,
+      "sebep": "tekrar eden idem alani",
+      "hata_alani": "idem",
+      "mesaj": "err_pay"
+    },
+    {
+      "alan": "idem[]",
+      "deger": "abcd1234-ef56-7890",
+      "gecerli": false,
+      "sebep": "dizi idem alani",
+      "hata_alani": "idem",
+      "mesaj": "err_pay"
+    },
+    {
+      "alan": "alis",
+      "deger": [
+        "a",
+        "b"
+      ],
+      "gecerli": false,
+      "sebep": "tekrar eden alan (alis=a&alis=b)",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "alis[]",
+      "deger": "x",
+      "gecerli": false,
+      "sebep": "dizi alan (alis[]=x)",
+      "hata_alani": "alis",
+      "mesaj": "val_route"
+    },
+    {
+      "alan": "eposta[]",
+      "deger": "a@b.be",
+      "gecerli": false,
+      "sebep": "dizi alan (eposta[]=..)",
+      "hata_alani": "eposta",
+      "mesaj": "val_email"
+    },
+    {
+      "alan": "km",
+      "deger": [
+        "56",
+        "1"
+      ],
+      "gecerli": false,
+      "sebep": "tekrar eden km",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "ad",
+      "deger": [
+        "Jan",
+        "Piet"
+      ],
+      "gecerli": false,
+      "sebep": "tekrar eden ad",
+      "hata_alani": "ad",
+      "mesaj": "val_name"
+    },
+    {
+      "alan": "km",
+      "deger": "56",
+      "gecerli": true,
+      "sebep": "normal"
+    },
+    {
+      "alan": "km",
+      "deger": "1",
+      "gecerli": true,
+      "sebep": "alt sinir"
+    },
+    {
+      "alan": "km",
+      "deger": "800",
+      "gecerli": true,
+      "sebep": "ust sinir"
+    },
+    {
+      "alan": "km",
+      "deger": "0",
+      "gecerli": false,
+      "sebep": "sifir",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "-5",
+      "gecerli": false,
+      "sebep": "negatif",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "801",
+      "gecerli": false,
+      "sebep": "801",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "9999",
+      "gecerli": false,
+      "sebep": "9999",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "abc",
+      "gecerli": false,
+      "sebep": "sayi degil",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "",
+      "gecerli": false,
+      "sebep": "bos",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "56.5",
+      "gecerli": false,
+      "sebep": "ondalik",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "1e2",
+      "gecerli": false,
+      "sebep": "bilimsel gosterim",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "056",
+      "gecerli": false,
+      "sebep": "bas sifir",
+      "hata_alani": "km",
+      "mesaj": "err_km"
+    },
+    {
+      "alan": "km",
+      "deger": "+56",
+      "gecerli": true,
+      "sebep": "arti isaretli tamsayi",
+      "temiz": 56
+    },
+    {
+      "alan": "km",
+      "deger": " 56 ",
+      "gecerli": true,
+      "sebep": "bosluklar kirpilir",
+      "temiz": 56
+    },
+    {
+      "alan": "yolcu",
+      "deger": "0",
+      "gecerli": true,
+      "sebep": "0 -> 1'e sinirlanir",
+      "temiz": 1
+    },
+    {
+      "alan": "yolcu",
+      "deger": "99",
+      "gecerli": true,
+      "sebep": "99 -> 6",
+      "temiz": 6
+    },
+    {
+      "alan": "yolcu",
+      "deger": "abc",
+      "gecerli": true,
+      "sebep": "sayi degil -> varsayilan 1",
+      "temiz": 1
+    },
+    {
+      "alan": "yolcu",
+      "deger": "7",
+      "gecerli": true,
+      "sebep": "7 -> 6 (ust sinir)",
+      "temiz": 6
+    },
+    {
+      "alan": "buyuk",
+      "deger": "-3",
+      "gecerli": true,
+      "sebep": "negatif -> 0",
+      "temiz": 0
+    },
+    {
+      "alan": "buyuk",
+      "deger": "9",
+      "gecerli": true,
+      "sebep": "9 -> 6",
+      "temiz": 6
+    },
+    {
+      "alan": "kucuk",
+      "deger": "9",
+      "gecerli": true,
+      "sebep": "9 -> 4",
+      "temiz": 4
+    },
+    {
+      "alan": "kucuk",
+      "deger": "",
+      "gecerli": true,
+      "sebep": "bos -> 0",
+      "temiz": 0
+    },
+    {
+      "alan": "arac",
+      "deger": "bus",
+      "gecerli": true,
+      "sebep": "bilinmeyen arac -> eco",
+      "temiz": "eco"
+    },
+    {
+      "alan": "arac",
+      "deger": "vip",
+      "gecerli": true,
+      "sebep": "vip",
+      "temiz": "vip"
+    },
+    {
+      "alan": "dil",
+      "deger": "xx",
+      "gecerli": true,
+      "sebep": "bilinmeyen dil -> fr",
+      "temiz": "fr"
+    },
+    {
+      "alan": "dil",
+      "deger": "tr",
+      "gecerli": true,
+      "sebep": "tr",
+      "temiz": "tr"
+    },
+    {
+      "alan": "dil",
+      "deger": "NL",
+      "gecerli": true,
+      "sebep": "buyuk harf tanınmaz -> fr",
+      "temiz": "fr"
+    }
+  ]
 }

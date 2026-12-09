@@ -150,8 +150,8 @@ def fiyat(km):
 
 
 def bagimsiz_fiyat(km):
-    """sartname formulu, sabitlere bakmadan: 10 EUR + 1,99 EUR/km."""
-    return round(10 + max(0, km - 3) * 1.99 + 1e-9, 2)
+    """sartname formulu, sabitlere bakmadan: 10 EUR + 2 EUR/km."""
+    return round(10 + max(0, km - 3) * 2.0 + 1e-9, 2)
 
 
 ctx = dict(strings=birlesik, veri=veri, isletme=isletme, alan=ALAN, diller=DILLER,
@@ -176,8 +176,8 @@ for ad, beklenen in IMZALAR.items():
     if hasattr(seo, ad):
         gercek = list(inspect.signature(getattr(seo, ad)).parameters)[:len(beklenen)]
         kontrol(gercek == beklenen, f"seo.{ad} imzasi {gercek}, beklenen {beklenen}")
-kontrol((SABIT["acilis_ucreti"], SABIT["km_ucreti"], SABIT["kapora_yuzde"]) == (10.0, 1.99, 20),
-        "sartname sabitleri (10 EUR + 1,99 EUR/km, %20) mesafe-verisi.json ile uyusmuyor")
+kontrol((SABIT["acilis_ucreti"], SABIT["km_ucreti"], SABIT["kapora_yuzde"]) == (10.0, 2.0, 20),
+        "sartname sabitleri (10 EUR + 2 EUR/km, %20) mesafe-verisi.json ile uyusmuyor")
 
 # tum fonksiyonlar 4 dil icin cagrilir; ciktilar toplanir
 cikti = {"graph": {}, "faq": {}, "head": {}, "zone": {}}
@@ -509,7 +509,7 @@ for d in DILLER:
         kontrol(f"{ALAN}/#offer-{zorunlu[0]}-{zorunlu[1]}" in teklifler, f"[{d}] sartname ornek teklifi eksik: {zorunlu}")
     tarife = teklifler[ALAN + "/#offer-tarife"]
     fiyatlar = {(x["name"]): x["price"] for x in tarife["priceSpecification"]}
-    kontrol(sorted(fiyatlar.values()) == [1.99, 10], f"[{d}] tarife: 10 + 1,99: {fiyatlar}")
+    kontrol(sorted(fiyatlar.values()) == [2, 10], f"[{d}] tarife: 10 + 2: {fiyatlar}")
     kontrol(any(x.get("unitCode") == "KMT" for x in tarife["priceSpecification"]), f"[{d}] km birimi KMT")
     # katalog: 4 hizmet, hepsi var olan @id'lere baglanir; 4 hizmet adi dile gore
     kat = isl["hasOfferCatalog"]["itemListElement"]
@@ -559,7 +559,7 @@ kontrol(seo.para_goster("fr", 10.0) == "10 €" and seo.para_goster("fr", 1.99) 
 for d in DILLER:
     m = "{base}|{perkm}|{pct}|{company}|{vat}|{company_email}|{year}|{price_bru}|{price_crl}|{km_bru}|{km_crl}|{price}|{deposit}"
     dolu = seo.statik_doldur(d, m, ctx).split("|")
-    beklenen = [bf["para_goster"](d, 10.0), bf["para_goster"](d, 1.99), "20", isletme["unvan"], isletme["kdv"],
+    beklenen = [bf["para_goster"](d, 10.0), bf["para_goster"](d, 2.0), "20", isletme["unvan"], isletme["kdv"],
                 isletme["eposta"], BUGUN[:4], bf["para_tam"](d, bagimsiz_fiyat(km_bul("brussels", "bru"))),
                 bf["para_tam"](d, bagimsiz_fiyat(km_bul("brussels", "crl"))), str(km_bul("brussels", "bru")),
                 str(km_bul("brussels", "crl")), "{price}", "{deposit}"]
@@ -647,7 +647,7 @@ for zorunlu in ("Website", "Services", "Pricing", "Waiting time and cancellation
 for d in DILLER:
     kontrol(ALAN + strings[d]["dil_yol"] in LLMS, f"llms.txt {d} URL'si eksik")
     kontrol(ALAN + strings[d]["dil_yol"] in LLMS_FULL, f"llms-full.txt {d} URL'si eksik")
-for parca in ("€10", "€1.99", "per kilometre", isletme["telefon"], isletme["eposta"], isletme["adres"],
+for parca in ("€10", "€2", "per kilometre", isletme["telefon"], isletme["eposta"], isletme["adres"],
               isletme["kdv"], isletme["unvan"], isletme["whatsapp"], "24/7", f"Last updated: {BUGUN}",
               "60 minutes", "15 minutes", "€0.50", "24 hours", "Bancontact", "Apple Pay", "20%",
               "Tesla Model 3", "Kia PV5", ALAN + "/llms-full.txt", ALAN + "/sitemap.xml"):

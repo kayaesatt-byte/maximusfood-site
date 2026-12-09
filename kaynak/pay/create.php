@@ -14,7 +14,7 @@ declare(strict_types=1);
 // ---- Fiyat sabitleri — template.html icindeki SABIT ile BIREBIR AYNI olmali.
 //      build.py derleme sirasinda esitligi kontrol eder (sartname §4).
 const ACILIS_UCRETI  = 10.00;  // indi-bindi (EUR)
-const KM_UCRETI      = 1.99;   // km basina (EUR)
+const KM_UCRETI      = 2.0;   // km basina (EUR)
 const DAHIL_KM        = 3;      // acilis ucretine dahil ilk km
 const KAPORA_YUZDE   = 20;     // on odeme yuzdesi
 const MIN_KM         = 1;

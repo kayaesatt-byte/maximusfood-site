@@ -16,7 +16,7 @@
    build.py derlemede esitligi kontrol eder. ---- */
 var SABIT = {
   ACILIS: 10.00,        // indi-bindi (EUR)
-  KM_UCRET: 1.99,       // km basina (EUR)
+  KM_UCRET: 2.0,       // km basina (EUR)
   DAHIL_KM: 3,          // acilis ucretine dahil ilk km (ucretsiz)
   KAPORA_YUZDE: 20,     // on odeme yuzdesi
   YOL_KATSAYI: 1.17,    // haversine -> karayolu katsayisi
