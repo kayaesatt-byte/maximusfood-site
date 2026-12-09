@@ -217,8 +217,11 @@ function oneriKur(girdi, rol){
   function sec(tahmin){
     gizle();
     var yer = tahmin.toPlace();
-    yer.fetchFields({ fields: ["formattedAddress", "location"] }).then(function(){
-      if (yer.formattedAddress) girdi.value = yer.formattedAddress;
+    yer.fetchFields({ fields: ["displayName", "formattedAddress", "location"] }).then(function(){
+      var ad = yer.displayName ? String(yer.displayName) : "";
+      var adres = yer.formattedAddress || "";
+      /* havalimani/otel gibi isimli yerlerde adin kaybolmasin (sofor icin) */
+      if (adres) girdi.value = (ad && adres.indexOf(ad) === -1) ? (ad + ", " + adres) : adres;
       gSecim[rol] = yer.location;
       gOturum = null;
       hesapla();
