@@ -331,11 +331,12 @@ kontrol("accept-language" not in (kok_html + KOK_JS).lower(), "sunucu tarafi dil
 # ============================================================ I. sartnamenin istedigi google deseni
 print("— I. Google hata yonetimi deseni")
 kontrol("gm_authFailure" in APP_JS, "app.js gm_authFailure kancasi eksik")
-kontrol("AutocompleteService" in APP_JS and "getPlacePredictions" in APP_JS,
-        "app.js anahtar on-testi (AutocompleteService) eksik")
+kontrol("AutocompleteSuggestion" in APP_JS and "fetchAutocompleteSuggestions" in APP_JS and "AutocompleteService" not in APP_JS,
+        "app.js anahtar on-testi (Places API (New) AutocompleteSuggestion) eksik")
+kontrol("computeRoutes" in APP_JS and "DirectionsService" not in APP_JS, "app.js Routes API (computeRoutes) eksik / eski DirectionsService kaldi")
 kontrol(".pac-container,.gm-err-container,.gm-style-moc" in APP_JS, "app.js fallbackMode DOM temizligi eksik")
 kontrol("6000" in APP_JS and "TIMEOUT" in APP_JS and "fallbackMode" in APP_JS, "app.js 6 sn zaman asimi eksik")
-kontrol("componentRestrictions" in APP_JS and '"be","de","fr","lu","nl"' in APP_JS.replace(" ", ""),
+kontrol("includedRegionCodes" in APP_JS and '"be","de","fr","lu","nl"' in APP_JS.replace(" ", ""),
         "app.js ulke kisitlamasi (be,de,fr,lu,nl) eksik")
 kontrol("window.initGoogleMaps" in APP_JS and "loading=async" in APP_JS, "app.js Google betik yukleme mantigi eksik")
 for dil, h in sayfalar.items():

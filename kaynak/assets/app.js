@@ -175,7 +175,6 @@ function dahiliHesapla(){
    3. GOOGLE KATMANI: anahtari haritayi kurmadan ONCE test et
    ============================================================ */
 var gSecim = { alis: null, varis: null };   // Autocomplete'ten gelen konumlar
-var gServis = null;                          // DirectionsService
 
 function fallbackMode(sebep){
   durum.googleAktif = false;
@@ -194,70 +193,138 @@ function attachGoogle(){
   durum.googleAktif = true;
   $("f-alis").removeAttribute("list");
   $("f-varis").removeAttribute("list");
-  gServis = new google.maps.DirectionsService();
-  ["alis","varis"].forEach(function(rol){
-    var girdi = rol === "alis" ? $("f-alis") : $("f-varis");
-    var oto = new google.maps.places.Autocomplete(girdi, {
-      fields: ["formatted_address","geometry"],
-      componentRestrictions: { country: ["be","de","fr","lu","nl"] }
-    });
-    oto.addListener("place_changed", function(){
-      var yer = oto.getPlace();
-      if (yer && yer.geometry && yer.geometry.location){
-        if (yer.formatted_address) girdi.value = yer.formatted_address;
-        gSecim[rol] = yer.geometry.location;
-        googleHesapla();
-      } else {
-        gSecim[rol] = null;
-        hesapla();   /* secim yoksa dahili katman dener */
-      }
-    });
-  });
+  oneriKur($("f-alis"), "alis");
+  oneriKur($("f-varis"), "varis");
 }
 
-function googleHesapla(){
-  if (!gSecim.alis || !gSecim.varis){ hesapla(); return; }
-  gServis.route({
-    origin: gSecim.alis,
-    destination: gSecim.varis,
-    travelMode: google.maps.TravelMode.DRIVING
-  }, function(sonuc, st){
-    if (st === "OK" && sonuc.routes && sonuc.routes[0] && sonuc.routes[0].legs[0]){
-      var bacak = sonuc.routes[0].legs[0];
-      durum.km = Math.round(bacak.distance.value / 1000);
-      durum.sureDk = Math.round(bacak.duration.value / 60);
+/* Adres onerileri: Places API (New) AutocompleteSuggestion + kendi acilir listemiz (eski Autocomplete widget'i kapali) */
+var gOturum = null;
+function oneriKur(girdi, rol){
+  var kutu = girdi.closest(".kutu") || girdi.parentNode;
+  var liste = document.createElement("ul");
+  liste.className = "gm-oneri";
+  liste.setAttribute("role", "listbox");
+  liste.hidden = true;
+  kutu.appendChild(liste);
+  var zamanlayici = null, sira = 0, aktif = -1;
+
+  function gizle(){ liste.hidden = true; aktif = -1; }
+  function vurgula(i){
+    var ogeler = liste.children;
+    for (var k = 0; k < ogeler.length; k++) ogeler[k].setAttribute("aria-selected", k === i ? "true" : "false");
+    aktif = i;
+  }
+  function sec(tahmin){
+    gizle();
+    var yer = tahmin.toPlace();
+    yer.fetchFields({ fields: ["formattedAddress", "location"] }).then(function(){
+      if (yer.formattedAddress) girdi.value = yer.formattedAddress;
+      gSecim[rol] = yer.location;
+      gOturum = null;
+      hesapla();
+    }).catch(function(){ gSecim[rol] = null; hesapla(); });
+  }
+  function ciz(oneriler){
+    liste.textContent = "";
+    oneriler.slice(0, 5).forEach(function(o){
+      var t = o.placePrediction;
+      if (!t) return;
+      var li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", "false");
+      li.textContent = t.text.toString();
+      li.addEventListener("pointerdown", function(ev){ ev.preventDefault(); sec(t); });
+      liste.appendChild(li);
+    });
+    liste.hidden = !liste.children.length;
+    aktif = -1;
+  }
+  function sor(metin){
+    var bu = ++sira;
+    if (!gOturum) gOturum = new google.maps.places.AutocompleteSessionToken();
+    google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+      input: metin,
+      includedRegionCodes: ["be", "de", "fr", "lu", "nl"],
+      language: DIL,
+      sessionToken: gOturum
+    }).then(function(r){ if (bu === sira) ciz(r.suggestions || []); })
+      .catch(function(){ if (bu === sira) gizle(); });
+  }
+  girdi.addEventListener("input", function(){
+    clearTimeout(zamanlayici);
+    var v = girdi.value.trim();
+    if (v.length < 3){ sira++; gizle(); return; }
+    zamanlayici = setTimeout(function(){ sor(v); }, 250);
+  });
+  girdi.addEventListener("keydown", function(ev){
+    var n = liste.children.length;
+    if (liste.hidden || !n) return;
+    if (ev.key === "ArrowDown"){ ev.preventDefault(); vurgula((aktif + 1) % n); }
+    else if (ev.key === "ArrowUp"){ ev.preventDefault(); vurgula((aktif - 1 + n) % n); }
+    else if (ev.key === "Escape"){ gizle(); }
+    else if (ev.key === "Enter" && aktif >= 0){ ev.preventDefault(); liste.children[aktif].dispatchEvent(new Event("pointerdown", { cancelable: true })); }
+  });
+  girdi.addEventListener("blur", function(){ setTimeout(gizle, 150); });
+}
+
+/* Bir ucun konumu: Google'dan secilmisse o; degilse dahili listedeki taninan yer (mesela havalimani karti) */
+function konumBul(rol){
+  if (gSecim[rol]) return gSecim[rol];
+  var k = yerBul($(rol === "alis" ? "f-alis" : "f-varis").value);
+  var y = k && VERI.yerler[k];
+  return y ? { lat: y.l[0], lng: y.l[1] } : null;
+}
+
+function googleHesapla(basla, bitis){
+  google.maps.importLibrary("routes").then(function(lib){
+    return lib.Route.computeRoutes({
+      origin: basla,
+      destination: bitis,
+      travelMode: "DRIVING",
+      fields: ["distanceMeters", "durationMillis"]
+    });
+  }).then(function(sonuc){
+    var r = sonuc && sonuc.routes && sonuc.routes[0];
+    if (r && r.distanceMeters > 0){
+      durum.km = Math.round(r.distanceMeters / 1000);
+      durum.sureDk = Math.round((r.durationMillis || 0) / 60000) || Math.round(durum.km / SABIT.ORT_HIZ * 60);
       durum.kaynak = "google";
       paneliGuncelle();
     } else {
-      dahiliHesapla();   /* rota bulunamadi -> dahili tahmin */
+      dahiliHesapla();
     }
-  });
+  }).catch(function(){ dahiliHesapla(); });   /* rota bulunamadi / API kapali -> dahili tahmin */
 }
 
 /* Genel hesap: Google secimleri tamsa Google, degilse dahili */
 function hesapla(){
-  if (durum.googleAktif && gSecim.alis && gSecim.varis){ googleHesapla(); return; }
+  if (durum.googleAktif && (gSecim.alis || gSecim.varis)){
+    var a = konumBul("alis"), b = konumBul("varis");
+    if (a && b){ googleHesapla(a, b); return; }
+  }
   dahiliHesapla();
 }
 
 function initGoogleMaps(){
-  if (!(window.google && google.maps && google.maps.places)){ fallbackMode("NO_API"); return; }
+  if (!(window.google && google.maps && google.maps.importLibrary)){ fallbackMode("NO_API"); return; }
   var yanitlandi = false;
   var sayici = setTimeout(function(){
     if (!yanitlandi){ yanitlandi = true; fallbackMode("TIMEOUT"); }
   }, 6000);
-  try {
-    new google.maps.places.AutocompleteService().getPlacePredictions(
-      { input: "Bruxelles", componentRestrictions: { country: ["be"] } },
-      function(res, st){
-        if (yanitlandi) return;
-        yanitlandi = true; clearTimeout(sayici);
-        var S = google.maps.places.PlacesServiceStatus;
-        (st === S.OK || st === S.ZERO_RESULTS) ? attachGoogle() : fallbackMode(st);
-      });
-  } catch(e){
-    if (!yanitlandi){ yanitlandi = true; clearTimeout(sayici); fallbackMode("EXCEPTION"); }
-  }
+  /* Anahtar/API denetimi: Places API (New) onerisi calisiyorsa Google modu acilir */
+  google.maps.importLibrary("places").then(function(){
+    return google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+      input: "Bruxelles", includedRegionCodes: ["be"]
+    });
+  }).then(function(){
+    if (yanitlandi) return;
+    yanitlandi = true; clearTimeout(sayici);
+    attachGoogle();
+  }).catch(function(e){
+    if (yanitlandi) return;
+    yanitlandi = true; clearTimeout(sayici);
+    fallbackMode((e && (e.code || e.name)) || "EXCEPTION");
+  });
 }
 window.initGoogleMaps = initGoogleMaps;
 window.gm_authFailure = function(){ fallbackMode("AUTH_FAILURE"); };
@@ -269,7 +336,7 @@ window.gm_authFailure = function(){ fallbackMode("AUTH_FAILURE"); };
   if (!anahtar){ fallbackMode("NO_KEY"); return; }
   var b = document.createElement("script");
   b.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(anahtar) +
-          "&libraries=places&language=" + DIL + "&callback=initGoogleMaps&loading=async";
+          "&language=" + DIL + "&callback=initGoogleMaps&loading=async";
   b.async = true;
   b.onerror = function(){ fallbackMode("SCRIPT_ERROR"); };
   document.head.appendChild(b);

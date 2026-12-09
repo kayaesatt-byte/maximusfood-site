@@ -464,8 +464,10 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 
 /* Google Maps/Places guvenlik agi: hata katmanlari sayfayi bozmasin; oneri listesi okunur kalsin */
 .gm-err-container,.gm-style-moc{display:none!important}
-.pac-container{border-radius:14px;border:1px solid var(--line);box-shadow:var(--golge);font-family:var(--font)}
-.pac-item{padding:8px 12px;font-size:.95rem;line-height:1.35}
+.gm-oneri{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--golge);font-family:var(--font);max-height:260px;overflow:auto}
+.gm-oneri[hidden]{display:none}
+.gm-oneri li{padding:10px 12px;font-size:.95rem;line-height:1.35;border-radius:10px;cursor:pointer}
+.gm-oneri li:hover,.gm-oneri li[aria-selected="true"]{background:var(--soft,#f4f4f6)}
 
 /* dokunmatik cihazlarda en az 44px hedef */
 @media (pointer:coarse){
