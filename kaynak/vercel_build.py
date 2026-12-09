@@ -54,7 +54,7 @@ PHP_ANAHTARLARI_YEDEK = [
 
 # Node katmaninin PHP_ANAHTARLARI'na EK olarak ZORUNLU kullandigi anahtarlar (strings.json'da bulunmali).
 # val_cancel: iptal onayi sunucuda zorunlu (create.js, iptal=1 yoksa 422). build.py listesine eklenirse cift yazilmaz.
-EK_ZORUNLU_ANAHTARLAR = ["val_cancel"]
+EK_ZORUNLU_ANAHTARLAR = ["val_cancel", "succ_paid_full_d", "em_paid_full"]
 
 # strings.json'da VARSA dil.json'a eklenen opsiyonel anahtarlar (Node bunlari yedekli kullanir;
 # yoksa err_pay / err_km'ye duser). Bkz. README "gereken yeni strings anahtarlari".

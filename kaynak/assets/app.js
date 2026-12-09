@@ -120,6 +120,20 @@ function vurgu(){
   panel.classList.add("guncel");
   setTimeout(function(){ panel.classList.remove("guncel"); }, 900);
 }
+var sonOdeme = null;         // {kapora, kalan, toplam} - odeme notu icin
+function odemeTipi(){
+  var r = document.querySelector('input[name="odeme"]:checked');
+  return r && r.value === "tam" ? "tam" : "kapora";
+}
+function odemeNotuYaz(){
+  var n = $("odeme-online-detay");
+  if (!n) return;
+  if (!sonOdeme){ n.textContent = doldur(SOZ.paym_online_d, {deposit:"—", rest:"—"}); return; }
+  n.textContent = odemeTipi() === "tam"
+    ? doldur(SOZ.paym_full_d, {total: paraFormat(sonOdeme.toplam)})
+    : doldur(SOZ.paym_online_d, {deposit: paraFormat(sonOdeme.kapora), rest: paraFormat(sonOdeme.kalan)});
+}
+document.querySelectorAll('input[name="odeme"]').forEach(function(r){ r.addEventListener("change", odemeNotuYaz); });
 function paneliGuncelle(){
   var panel = $("fiyat-panel");
   var mes = $("p-mesafe"), sur = $("p-sure"), dur = $("p-durum"),
@@ -133,7 +147,8 @@ function paneliGuncelle(){
     mes.textContent = "—"; sur.textContent = "—";
     panel.classList.remove("dolu");
     sonToplam = null;
-    if (onlineDetay) onlineDetay.textContent = doldur(SOZ.paym_online_d, {deposit:"—", rest:"—"});
+    sonOdeme = null;
+    odemeNotuYaz();
     return;
   }
   var toplam = Math.round((SABIT.ACILIS + Math.max(0, durum.km - SABIT.DAHIL_KM) * SABIT.KM_UCRET) * 100) / 100;
@@ -144,7 +159,8 @@ function paneliGuncelle(){
   degerYaz("kalan", paraFormat(kalan));
   mes.textContent = durum.km + " km";
   sur.textContent = durum.sureDk !== null ? ("≈ " + durum.sureDk + " min") : "—";
-  if (onlineDetay) onlineDetay.textContent = doldur(SOZ.paym_online_d, {deposit: paraFormat(kapora), rest: paraFormat(kalan)});
+  sonOdeme = {kapora: kapora, kalan: kalan, toplam: toplam};
+  odemeNotuYaz();
   dur.classList.remove("hata");
   dur.textContent = durum.kaynak === "google" ? SOZ.status_google : SOZ.status_fallback;
   panel.classList.add("dolu");
@@ -640,6 +656,7 @@ $("btn-online").addEventListener("click", function(){
   var alanlar = {
     iptal: "1",   /* iptal kosullari onayi (kutu ortakDogrula'da denetlendi); sunucu da ZORUNLU tutar */
     idem: IDEM,
+    odeme: odemeTipi(),   /* "kapora" (varsayilan) | "tam": tutari sunucu belirler */
     dil: DIL,
     alis: $("f-alis").value.trim(),
     varis: $("f-varis").value.trim(),

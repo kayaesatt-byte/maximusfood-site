@@ -231,7 +231,12 @@
     "rev_score": "5/5 · 6 avis",
     "rev_source": "Avis Google",
     "air_title": "Transferts aéroport à prix fixe",
-    "air_sub": "Prix annoncé d’avance, sans surprise. Touchez un trajet pour réserver."
+    "air_sub": "Prix annoncé d’avance, sans surprise. Touchez un trajet pour réserver.",
+    "pay_opt_deposit": "Payer l'acompte",
+    "pay_opt_full": "Payer la totalité",
+    "paym_full_d": "{total} maintenant via Bancontact, carte de crédit ou Apple Pay. Rien à payer au chauffeur.",
+    "succ_paid_full_d": "Merci ! Nous avons bien reçu votre paiement. Vous recevrez la confirmation par e-mail dans quelques instants. Rien à régler au chauffeur.",
+    "em_paid_full": "Montant payé"
   },
   "nl": {
     "dil_kod": "nl",
@@ -464,7 +469,12 @@
     "rev_score": "5/5 · 6 beoordelingen",
     "rev_source": "Google-beoordeling",
     "air_title": "Luchthavenvervoer tegen vaste prijs",
-    "air_sub": "Vooraf vastgestelde prijs, zonder verrassingen. Tik op een rit om te boeken."
+    "air_sub": "Vooraf vastgestelde prijs, zonder verrassingen. Tik op een rit om te boeken.",
+    "pay_opt_deposit": "Voorschot betalen",
+    "pay_opt_full": "Alles betalen",
+    "paym_full_d": "{total} nu via Bancontact, kredietkaart of Apple Pay. U hoeft niets aan de chauffeur te betalen.",
+    "succ_paid_full_d": "Bedankt! Uw betaling is ontvangen. U ontvangt zo meteen de bevestiging per e-mail. U hoeft niets aan de chauffeur te betalen.",
+    "em_paid_full": "Betaald bedrag"
   },
   "en": {
     "dil_kod": "en",
@@ -697,7 +707,12 @@
     "rev_score": "5/5 · 6 reviews",
     "rev_source": "Google review",
     "air_title": "Fixed-price airport transfers",
-    "air_sub": "Price quoted in advance, no surprises. Tap a trip to book."
+    "air_sub": "Price quoted in advance, no surprises. Tap a trip to book.",
+    "pay_opt_deposit": "Pay deposit",
+    "pay_opt_full": "Pay in full",
+    "paym_full_d": "{total} now via Bancontact, credit card or Apple Pay. Nothing to pay the driver.",
+    "succ_paid_full_d": "Thank you! We have received your payment. You will receive the confirmation by e-mail in a few moments. Nothing to pay the driver.",
+    "em_paid_full": "Amount paid"
   },
   "tr": {
     "dil_kod": "tr",
@@ -930,6 +945,11 @@
     "rev_score": "5/5 · 6 yorum",
     "rev_source": "Google yorumu",
     "air_title": "Sabit fiyatlı havalimanı transferleri",
-    "air_sub": "Fiyat önceden bellidir, sürpriz yok. Rezervasyon için bir yolculuğa dokunun."
+    "air_sub": "Fiyat önceden bellidir, sürpriz yok. Rezervasyon için bir yolculuğa dokunun.",
+    "pay_opt_deposit": "Kapora öde",
+    "pay_opt_full": "Tamamını öde",
+    "paym_full_d": "{total} şimdi Bancontact, kredi kartı veya Apple Pay ile. Şoföre ödeme yok.",
+    "succ_paid_full_d": "Teşekkürler! Ödemeniz alındı. Onay e-postası birkaç saniye içinde gelecek. Şoföre ödeme yapmanız gerekmiyor.",
+    "em_paid_full": "Ödenen tutar"
   }
 }

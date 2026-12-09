@@ -1911,7 +1911,7 @@ def senaryo_php_node_esitligi():
         fark = [k for k in php_k if node_k.get(k) != php_k[k]]
         kontrol(not fark, f"[{d}] dil.json ile dil.php degerleri esit olmali (farkli: {fark[:5]})")
         ekstra = set(node_k) - set(php_k)
-        kontrol(ekstra <= {"val_cancel", "err_rate", "err_forbidden", "err_bad_request", "err_km_wa"}, f"[{d}] dil.json'da beklenmeyen ek anahtarlar: {sorted(ekstra)}")
+        kontrol(ekstra <= {"val_cancel", "err_rate", "err_forbidden", "err_bad_request", "err_km_wa", "succ_paid_full_d", "em_paid_full"}, f"[{d}] dil.json'da beklenmeyen ek anahtarlar: {sorted(ekstra)}")
     p = subprocess.run([php, "-r", f"echo json_encode(require '{isl_php}', JSON_UNESCAPED_UNICODE);"], capture_output=True, text=True)
     kontrol(json.loads(p.stdout) == node_dil["isletme"], "isletme bilgileri dil.json ile isletme.php'de ayni")
     # www/pay/dil.php disinda: build.py'nin PHP_ANAHTARLARI ile dil.json'un PHP anahtarlari ayni

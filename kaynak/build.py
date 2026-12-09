@@ -395,7 +395,7 @@ for dil in DILLER:
         "val_past", "val_return", "val_return_order",
         "wa_title", "wa_mode_airport", "wa_route", "wa_date", "wa_return", "wa_pax",
         "wa_bags", "wa_vehicle", "wa_price", "wa_deposit", "wa_rest",
-        "wa_name", "wa_phone", "wa_email", "airport_wa_msg", "paym_online_d", "dt_join",
+        "wa_name", "wa_phone", "wa_email", "airport_wa_msg", "paym_online_d", "paym_full_d", "dt_join",
     ]
     soz = {k: s[k] for k in soz_anahtarlari}
     soz["veh_eco"] = f'{s["veh_eco_name"]} ({s["veh_eco_model"]})'

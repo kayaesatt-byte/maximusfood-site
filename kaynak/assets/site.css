@@ -634,3 +634,13 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
   .ikili--yan .donus label{min-height:64px;padding:0 14px}
   .fiyat-buyuk{font-size:1.9rem}
 }
+
+/* odeme secimi: kapora / tamami */
+.odeme-secim{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.odeme-sec{position:relative;display:block;cursor:pointer}
+.odeme-sec input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.odeme-sec span{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:var(--r-m);background:#fff;font-size:.95rem}
+.odeme-sec span i{font-style:normal;font-weight:800;font-size:1.05rem}
+.odeme-sec input:checked + span{border-color:var(--amber,#F7B32B);background:#FFF8E4;box-shadow:0 0 0 3px rgba(247,179,43,.25)}
+.odeme-sec input:focus-visible + span{outline:2px solid #1A1A1F;outline-offset:2px}
+@media (max-width:420px){.odeme-secim{grid-template-columns:1fr}}

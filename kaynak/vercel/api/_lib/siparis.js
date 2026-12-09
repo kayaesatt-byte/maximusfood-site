@@ -11,7 +11,7 @@
 // ============================================================
 
 const crypto = require('node:crypto');
-const { fiyatHesapla, kmGecerli } = require('./fiyat');
+const { fiyatHesapla, kmGecerli, sentMetni } = require('./fiyat');
 const { dilSec } = require('./dil');
 
 // ---------------------------------------------------------------- zaman (Europe/Brussels)
@@ -283,6 +283,7 @@ function metadataOlustur(s) {
     h: s.telefon,
     src: s.src === 'g' ? 'g' : 'd',
   };
+  if (s.tam) m.f = 1;   // tamami online odendi
   // adres alanlari en fazla 120 karakter (dogrulama zaten <=120 sagliyor; savunma)
   kirpAlan(m, 'a', 120);
   kirpAlan(m, 'b', 120);
@@ -318,7 +319,10 @@ function metadataDanSiparis(odeme) {
   if (!siparisNoGecerli(m.n)) return null;
   const km = m.k;
   if (!kmGecerli(km)) return null;
-  const f = fiyatHesapla(km);
+  const f0 = fiyatHesapla(km);
+  const tam = m.f === 1;
+  // tam odemede online tutar = toplam, araca kalan = 0
+  const f = tam ? Object.assign({}, f0, { kaporaSent: f0.toplamSent, kalanSent: 0, kapora: f0.toplam, kalan: 0, kaporaStr: f0.toplamStr, kalanStr: sentMetni(0) }) : f0;
   const [tarih, saat] = metinAlan(m.d).split('T');
   const [donusTarih, donusSaat] = metinAlan(m.r).split('T');
   const odenen = odeme.amount && typeof odeme.amount === 'object' ? odeme.amount : {};
@@ -350,6 +354,7 @@ function metadataDanSiparis(odeme) {
     kaporaSent: f.kaporaSent,
     kalanSent: f.kalanSent,
     beklenenKapora: f.kaporaStr,
+    tam,
     // Mollie tarafi
     mollie_id: metinAlan(odeme.id),
     mollie_durum: metinAlan(odeme.status),

@@ -318,6 +318,10 @@
 
         <p class="hata-kutu" id="hata-kutu" role="alert" data-adim-hata="3"></p>
 
+        <div class="odeme-secim" role="radiogroup">
+          <label class="odeme-sec"><input type="radio" name="odeme" value="kapora" checked><span><b>{{pay_opt_deposit}}</b><i data-v="kapora">—</i></span></label>
+          <label class="odeme-sec"><input type="radio" name="odeme" value="tam"><span><b>{{pay_opt_full}}</b><i data-v="toplam">—</i></span></label>
+        </div>
         <p class="odeme-not" id="odeme-online-detay">{{PAYM_ONLINE_D_BOS}}</p>
         <div class="odeme-final">
           <button type="button" class="btn btn--amber btn--tam" id="btn-online">{{paychoice_online}}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>

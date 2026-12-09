@@ -135,6 +135,7 @@ module.exports = sarmala('create', async function handler(req, res, ctx) {
 
   // ---- fiyati SUNUCUDA hesapla (tamsayi sent)
   const f = fiyatHesapla(km);
+  const tam = form.ilk('odeme') === 'tam';   // musteri tamamini online odemeyi secti (tutar yine SUNUCUDA hesaplanir)
   const no = siparisNoUret();
   ctx.no = no;
 
@@ -148,13 +149,13 @@ module.exports = sarmala('create', async function handler(req, res, ctx) {
     no, dil, alis: g.alis, varis: g.varis, tarih: g.tarih, saat: g.saat,
     donusTarih: g.donusTarih, donusSaat: g.donusSaat,
     yolcu: g.yolcu, buyuk: g.buyuk, kucuk: g.kucuk, arac: g.arac,
-    km, toplam: f.toplam, ad: g.ad, eposta: g.eposta, telefon: g.telefon,
+    km, toplam: f.toplam, tam, ad: g.ad, eposta: g.eposta, telefon: g.telefon,
     src: kmGoogle !== null ? 'g' : 'd',
   });
   const site = c.siteUrl;
   // Istemci uretimi idem belirteci (16-64 [A-Za-z0-9-]) Idempotency-Key olur; yoksa 'et-<siparis no>'.
   const { kod, veri: odeme } = await mollie('POST', 'payments', {
-    amount: { currency: 'EUR', value: f.kaporaStr },
+    amount: { currency: 'EUR', value: tam ? f.toplamStr : f.kaporaStr },
     description: 'europetaxi24 ' + no,
     redirectUrl: site + '/pay/success.php?order=' + no + '&dil=' + dil,
     webhookUrl: site + '/pay/webhook.php',

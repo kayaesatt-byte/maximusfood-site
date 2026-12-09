@@ -83,7 +83,7 @@ function musteriEpostaHtml(s) {
   satirlar += satir(t(dil, 'em_vehicle'), aracAdi(dil, s.arac)) +
     satir(t(dil, 'em_pax'), String(s.yolcu)) +
     satir(t(dil, 'em_bags'), s.buyuk + ' + ' + s.kucuk) +
-    satir(t(dil, 'em_paid'), para(dil, s.kapora)) +
+    satir(t(dil, s.tam ? 'em_paid_full' : 'em_paid'), para(dil, s.kapora)) +
     satir(t(dil, 'em_due'), para(dil, s.kalan));
 
   return '<!doctype html><html><body style="margin:0;padding:0;background:#F2F2F4;">\n' +
@@ -142,7 +142,7 @@ function sirketEpostaMetni(s) {
     '--------------------------------\n' +
     'Mesafe       : ' + s.km + ' km (' + dogrulama + ')\n' +
     'Toplam       : ' + tutarDuz(s.toplam) + ' EUR\n' +
-    'Odenen kapora: ' + tutarDuz(s.kapora) + ' EUR\n' +
+    (s.tam ? 'Odenen (TAMAMI): ' : 'Odenen kapora: ') + tutarDuz(s.kapora) + ' EUR\n' +
     'ARACTA TAHSIL: ' + tutarDuz(s.kalan) + ' EUR\n' +
     'Dil          : ' + String(s.dil).toUpperCase() + '\n';
 }

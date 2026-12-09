@@ -108,7 +108,7 @@ module.exports = sarmala('success', async function handler(req, res, ctx) {
   if (s.mollie_durum === 'paid') {
     // ---- odendi: onay (kalan tutar km'den sunucuda hesaplanir)
     yanitHtml(res, 200, miniSayfa(dil, t(dil, 'succ_paid_t'),
-      '<p>' + h(t(dil, 'succ_paid_d', { rest: para(dil, s.kalan) })) + '</p>'
+      '<p>' + h(s.tam ? t(dil, 'succ_paid_full_d') : t(dil, 'succ_paid_d', { rest: para(dil, s.kalan) })) + '</p>'
       + ref
       + '<div class="btnler"><a class="btn" href="' + h(anaSayfa) + '">' + h(t(dil, 'succ_home')) + '</a></div>'));
   } else if (s.durum === 'beklemede') {
