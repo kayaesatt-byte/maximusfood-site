@@ -30,7 +30,7 @@ from urllib.parse import quote
 # =====================================================================
 
 # Isletme koordinati. YAKLASIK deger: Zaventem ilce merkezi. Musteri Google Haritalar'da
-# kendi adresine (Excelsiorlaan 31, 1930 Zaventem) sag tik -> koordinati kopyalayip
+# kendi adresine (Excelsiorlaan 71, 1930 Zaventem) sag tik -> koordinati kopyalayip
 # yalnizca bu satiri degistirmelidir; JSON-LD (geo) ve geo.position/ICBM meta'lari birlikte guncellenir.
 KOORDINAT = (50.8845, 4.4715)
 GEO_REGION = "BE-VBR"            # ISO 3166-2: Vlaams-Brabant
@@ -239,7 +239,7 @@ def _doldur(dil, ctx, anahtar):
 
 
 def adres_parcala(adres):
-    """'Excelsiorlaan 31, 1930 Zaventem, Belgium' -> (sokak, posta, sehir, ulke_kodu)."""
+    """'Excelsiorlaan 71, 1930 Zaventem, Belgium' -> (sokak, posta, sehir, ulke_kodu)."""
     m = re.match(r"^\s*([^,]+?)\s*,\s*(\d{4,5})\s+([^,]+?)\s*(?:,\s*(.+?))?\s*$", adres)
     if not m:
         raise ValueError(f"isletme.json adres bicimi cozulemedi: {adres!r}")

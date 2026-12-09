@@ -186,7 +186,7 @@ for dil, h in sayfalar.items():
             kontrol(j.get("@id") == ALAN + "/#isletme", f"[{dil}] isletme @id tek ve sabit olmali")
             kontrol("TaxiService" in j["@type"] and "LocalBusiness" in j["@type"],
                     f"[{dil}] @type TaxiService+LocalBusiness olmali")
-            kontrol(j["address"]["streetAddress"] == "Excelsiorlaan 31", f"[{dil}] JSON-LD adres yanlis")
+            kontrol(j["address"]["streetAddress"] == "Excelsiorlaan 71", f"[{dil}] JSON-LD adres yanlis")
             kontrol(j["vatID"] == isletme["kdv"], f"[{dil}] JSON-LD KDV yanlis")
             kontrol("geo" in j and "openingHoursSpecification" in j and "areaServed" in j
                     and "makesOffer" in j and "potentialAction" in j,

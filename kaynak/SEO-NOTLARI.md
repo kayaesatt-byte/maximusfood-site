@@ -87,7 +87,7 @@ NL metinleri Belcika Flamancasi: voorschot, kredietkaart, instapgeld, luchthaven
 ("aanbetaling", "creditcard", "pinpas" test ile yasak). FR = Belcika Fransizcasi (Gand, Anvers, Malines...).
 
 ### 2.4 Geo koordinati: YAKLASIKTIR
-`seo.KOORDINAT = (50.8845, 4.4715)` Zaventem ilce merkezidir, Excelsiorlaan 31'in gercek koordinati DEGILDIR.
+`seo.KOORDINAT = (50.8845, 4.4715)` Zaventem ilce merkezidir, Excelsiorlaan 71'in gercek koordinati DEGILDIR.
 Tek yerde tanimlidir; `geo.position`, `ICBM` ve JSON-LD `geo` birlikte guncellenir. Musteri Google Haritalar'da adrese
 sag tiklayip koordinati kopyalayinca yalnizca `kaynak/seo.py` icindeki bu satir degistirilir. Dürüst not: `geo.*`
 ve `ICBM` meta'lari Google tarafindan kullanilmayan eski standartlardir (zarari yok, istendigi icin eklendi);
@@ -324,7 +324,7 @@ Yamanin ozeti:
 -        "priceRange": "€€",
 -        "address": {
 -            "@type": "PostalAddress",
--            "streetAddress": "Excelsiorlaan 31",
+-            "streetAddress": "Excelsiorlaan 71",
 -            "postalCode": "1930",
 -            "addressLocality": "Zaventem",
 -            "addressCountry": "BE",
@@ -580,7 +580,7 @@ Yamanin ozeti:
    bolgeli isletme secenegi ve adres gizleme secenegi degerlendirilmeli. Kategori: "Taksi servisi", ek kategori:
    "Havalimani transfer servisi". Alan adi: `https://europetaxi24.be/fr/` (veya secilen dil sayfasi).
 2. **NAP tutarliligi** (Name, Address, Phone): her yerde AYNI yazim. Ad: "Europa Taxi" (ticari), hukuki unvan
-   "CAN COMPANY" fatura/yasal metinlerde; adres: `Excelsiorlaan 31, 1930 Zaventem, Belgium`; telefon:
+   "CAN COMPANY" fatura/yasal metinlerde; adres: `Excelsiorlaan 71, 1930 Zaventem, Belgium`; telefon:
    `+32 493 83 98 98`. GBP, Bing Places, Apple Business Connect, rehberler ve sosyal profiller bu uc bilgiyi birebir
    kullanmali (site JSON-LD'si isletme.json'dan okur).
 3. **Bing Places** (Bing ve Copilot/ChatGPT arama sonuclari icin) ve **Apple Business Connect** kaydi.

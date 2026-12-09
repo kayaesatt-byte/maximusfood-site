@@ -305,7 +305,7 @@ kontrol(isletme["marka"] == "EuropaTaxi24", "isletme.marka yanlis")
 kontrol(isletme["slogan"] == "Your Ride, Our Priority", "isletme.slogan yanlis")
 kontrol(isletme["unvan"] == "CAN COMPANY", "isletme.unvan yanlis")
 kontrol(isletme["kdv"] == "BE 1016.219.906", "isletme.kdv yanlis")
-kontrol("Excelsiorlaan 31" in isletme["adres"] and "1930 Zaventem" in isletme["adres"],
+kontrol("Excelsiorlaan 71" in isletme["adres"] and "1930 Zaventem" in isletme["adres"],
         "isletme.adres sartnamedeki adres olmali")
 kontrol(isletme["eposta"] == "Europataxisrl@gmail.com", "isletme.eposta yanlis")
 kontrol(isletme["gonderen_eposta"] == "noreply@europetaxi24.be", "isletme.gonderen_eposta yanlis")
