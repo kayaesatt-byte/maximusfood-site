@@ -5,5 +5,5 @@
    Bu dosya derleme gerektirmez; kaydettiginiz anda 4 dil de okur.
    ============================================================ */
 window.EUROPA_CONFIG = {
-  googleMapsKey: ""   // ornek: "AIzaSy..."
+  googleMapsKey: "AIzaSyB4OdXkv2NGfPG1YJPgPaYTjB6U06f5DlQ"   // ornek: "AIzaSy..."
 };
