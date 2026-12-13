@@ -1,0 +1,10 @@
+# Gitleaks: default rules plus an allowlist for the obviously fake keys used by the tests.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "fake test values"
+paths = [
+  '''tests/''',
+  '''\.env\.example''',
+]
