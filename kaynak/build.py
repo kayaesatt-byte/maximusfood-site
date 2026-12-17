@@ -64,6 +64,7 @@ def js_sabitleri_oku(metin):
     desen = {
         "acilis_ucreti": r"ACILIS:\s*([\d.]+)",
         "km_ucreti": r"KM_UCRET:\s*([\d.]+)",
+        "km_ucreti_buyuk": r"KM_UCRET_BUYUK:\s*([\d.]+)",
         "dahil_km": r"DAHIL_KM:\s*([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE:\s*([\d.]+)",
         "yol_katsayisi": r"YOL_KATSAYI:\s*([\d.]+)",
@@ -91,6 +92,7 @@ if create_php.exists():
     php_desen = {
         "acilis_ucreti": r"ACILIS_UCRETI\W+([\d.]+)",
         "km_ucreti": r"KM_UCRETI\W+([\d.]+)",
+        "km_ucreti_buyuk": r"KM_UCRETI_BUYUK\W+([\d.]+)",
         "dahil_km": r"DAHIL_KM\W+([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE\W+([\d.]+)",
         "min_km": r"MIN_KM\W+([\d.]+)",
@@ -127,14 +129,16 @@ def esc(s):
 def para_goster(dil, deger):
     """Statik metinlerdeki tutar bicimi ({base}, {perkm})."""
     if dil == "en":
-        s = f"{deger:.2f}".rstrip("0").rstrip(".")
+        s = f"{deger:.0f}" if float(deger).is_integer() else f"{deger:.2f}"   # 10 / 2.50 / 1.99
         return f"€{s}"
-    s = f"{deger:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    s = (f"{deger:.0f}" if float(deger).is_integer() else f"{deger:.2f}").replace(".", ",")
     return f"{s} €"
 
 
-def fiyat_hesapla(km):
-    toplam = round(SABIT["acilis_ucreti"] + max(0, km - SABIT["dahil_km"]) * SABIT["km_ucreti"] + 1e-9, 2)
+def fiyat_hesapla(km, arac="eco"):
+    """Toplam / kapora / kalan. Buyuk arac (vip = Kia PV5) km ucreti ayri."""
+    km_ucreti = SABIT["km_ucreti_buyuk"] if arac == "vip" else SABIT["km_ucreti"]
+    toplam = round(SABIT["acilis_ucreti"] + max(0, km - SABIT["dahil_km"]) * km_ucreti + 1e-9, 2)
     kapora = round(toplam * SABIT["kapora_yuzde"] / 100 + 1e-9, 2)
     return toplam, kapora, round(toplam - kapora, 2)
 
@@ -142,9 +146,9 @@ def fiyat_hesapla(km):
 # Musteri onayli "des" (baslangic) fiyatlari: SADECE gorunen kartlarda kullanilir.
 # Odeme tutari her zaman fiyat_hesapla() (acilis + km) ile hesaplanir; bu tablo onu degistirmez.
 DES_FIYAT = {
-    ("brussels", "bru"): 30, ("brussels", "crl"): 120, ("gent", "bru"): 120, ("antwerpen", "bru"): 80,
-    ("brugge", "bru"): 220, ("liege", "bru"): 190, ("brussels", "ams"): 400, ("brussels", "paris"): 640,
-    ("brussels", "luxembourg"): 440, ("brussels", "koln"): 430,
+    ("brussels", "bru"): 40, ("brussels", "crl"): 145, ("gent", "bru"): 150, ("antwerpen", "bru"): 100,
+    ("brugge", "bru"): 275, ("liege", "bru"): 235, ("brussels", "ams"): 490, ("brussels", "paris"): 795,
+    ("brussels", "luxembourg"): 560, ("brussels", "koln"): 545,
 }
 # sayfa ustundeki havalimani sabit fiyat kartlari (alis, varis)
 HAVA_KARTLARI = [("brussels", "bru"), ("brussels", "crl"), ("brussels", "ams")]
@@ -469,6 +473,7 @@ for dil in DILLER:
         "HIZLI_SEKMELER": "\n          ".join(hizli),
         "KM_UCRETI": para_goster(dil, SABIT["km_ucreti"]),
         "KM_UCRETI_SAYI": str(SABIT["km_ucreti"]),
+        "KM_UCRETI_BUYUK": para_goster(dil, SABIT["km_ucreti_buyuk"]),
         "HEAD_EK": "",   # SEO asamasi dolduracak (head sonu)
         "WHATSAPP": isletme["whatsapp"],
         "TELEFON": isletme["telefon"],

@@ -2,7 +2,7 @@
 // ============================================================
 // EUROPA TAXI — fiyat hesabi (sunucu tarafi, tek dogruluk kaynagi).
 //
-//   toplam = 10 + max(0, km - 3) * 2,00 (ilk 3 km acilis ucretine dahil)   kapora = %20 (yarim yukari)   kalan = toplam - kapora
+//   toplam = 15 + max(0, km - 3) * 2,50 (buyuk arac: 3,00) (ilk 3 km acilis ucretine dahil)   kapora = %20 (yarim yukari)   kalan = toplam - kapora
 //
 // Butun hesap TAMSAYI SENT aritmetigiyle yapilir (ondalik kayan nokta hatasi yok).
 // Sabitler mesafe.json'dan gelir; o dosya kaynak/mesafe-verisi.json'dan uretilir ve
@@ -20,7 +20,8 @@ function tamSent(deger, ad) {
 }
 
 const ACILIS_SENT = tamSent(S.acilis_ucreti, 'acilis_ucreti');   // 1000
-const KM_SENT = tamSent(S.km_ucreti, 'km_ucreti');               // 200
+const KM_SENT = tamSent(S.km_ucreti, 'km_ucreti');               // 250 (kucuk araclar)
+const KM_SENT_BUYUK = tamSent(S.km_ucreti_buyuk, 'km_ucreti_buyuk'); // 300 (buyuk arac: vip = Kia PV5)
 const DAHIL_KM = S.dahil_km;                                     // 3 (acilis ucretine dahil km)
 const YUZDE_100 = tamSent(S.kapora_yuzde, 'kapora_yuzde');       // 2000 (yuzde x 100)
 const MIN_KM = S.min_km;
@@ -40,9 +41,10 @@ function kmGecerli(km) {
  *   kaporaSent = floor((toplamSent * yuzde100 + 5000) / 10000)
  * Doner: sent degerleri + ondalik gosterim + Mollie amount.value metni.
  */
-function fiyatHesapla(km) {
+function fiyatHesapla(km, arac) {
   if (!Number.isInteger(km)) throw new Error('km tamsayi olmali');
-  const toplamSent = ACILIS_SENT + Math.max(0, km - DAHIL_KM) * KM_SENT;
+  const kmSent = arac === 'vip' ? KM_SENT_BUYUK : KM_SENT;
+  const toplamSent = ACILIS_SENT + Math.max(0, km - DAHIL_KM) * kmSent;
   const kaporaSent = Math.floor((toplamSent * YUZDE_100 + 5000) / 10000);
   const kalanSent = toplamSent - kaporaSent;
   return {

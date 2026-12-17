@@ -1,8 +1,9 @@
 {
   "_aciklama": "europetaxi24 mesafe motoru verisi. build.py bu dosyayi template.html icine gomer. 'yerler' = dahili sehir/havalimani tablosu (Google yedegi), 'kesin' = gercek karayolu km tablosu, 'sabitler' = fiyat sabitleri. Takma adlar kucuk harf ve aksansiz yazilir (normalize edilmis).",
   "sabitler": {
-    "acilis_ucreti": 10.0,
-    "km_ucreti": 2.0,
+    "acilis_ucreti": 15.0,
+    "km_ucreti": 2.5,
+    "km_ucreti_buyuk": 3.0,
     "dahil_km": 3,
     "kapora_yuzde": 20,
     "yol_katsayisi": 1.17,

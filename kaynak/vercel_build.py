@@ -121,6 +121,7 @@ def js_sabitleri_oku(metin, kaynak_adi, zorunlu):
     desen = {
         "acilis_ucreti": r"ACILIS:\s*([\d.]+)",
         "km_ucreti": r"KM_UCRET:\s*([\d.]+)",
+        "km_ucreti_buyuk": r"KM_UCRET_BUYUK:\s*([\d.]+)",
         "dahil_km": r"DAHIL_KM:\s*([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE:\s*([\d.]+)",
         "yol_katsayisi": r"YOL_KATSAYI:\s*([\d.]+)",
@@ -157,6 +158,7 @@ if create_php.is_file():
     php_desen = {
         "acilis_ucreti": r"ACILIS_UCRETI\W+([\d.]+)",
         "km_ucreti": r"KM_UCRETI\W+([\d.]+)",
+        "km_ucreti_buyuk": r"KM_UCRETI_BUYUK\W+([\d.]+)",
         "dahil_km": r"DAHIL_KM\W+([\d.]+)",
         "kapora_yuzde": r"KAPORA_YUZDE\W+([\d.]+)",
         "min_km": r"MIN_KM\W+([\d.]+)",
@@ -187,9 +189,9 @@ def normalize(s):
 def para_goster(dil, deger):
     """Statik metinlerdeki tutar bicimi ({base}, {perkm}) — build.py ile ayni."""
     if dil == "en":
-        s = f"{deger:.2f}".rstrip("0").rstrip(".")
+        s = f"{deger:.0f}" if float(deger).is_integer() else f"{deger:.2f}"   # 10 / 2.50 / 1.99
         return f"€{s}"
-    s = f"{deger:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    s = (f"{deger:.0f}" if float(deger).is_integer() else f"{deger:.2f}").replace(".", ",")
     return f"{s} €"
 
 
@@ -201,6 +203,7 @@ def statik_doldur(dil, metin):
     degerler = {
         "base": para_goster(dil, SABIT["acilis_ucreti"]),
         "perkm": para_goster(dil, SABIT["km_ucreti"]),
+        "perkm_big": para_goster(dil, SABIT["km_ucreti_buyuk"]),
         "incl": str(int(SABIT["dahil_km"])),
         "pct": str(SABIT["kapora_yuzde"]),
         "company": isletme["unvan"],

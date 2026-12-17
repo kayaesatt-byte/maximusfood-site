@@ -15,8 +15,9 @@
 /* ---- Fiyat sabitleri: pay/create.php ile BIREBIR AYNI olmali.
    build.py derlemede esitligi kontrol eder. ---- */
 var SABIT = {
-  ACILIS: 10.00,        // indi-bindi (EUR)
-  KM_UCRET: 2.0,       // km basina (EUR)
+  ACILIS: 15.00,        // indi-bindi (EUR)
+  KM_UCRET: 2.5,       // km basina, kucuk araclar: Tesla Model 3 / Model Y (EUR)
+  KM_UCRET_BUYUK: 3.0, // km basina, buyuk arac: Kia PV5 (EUR)
   DAHIL_KM: 3,          // acilis ucretine dahil ilk km (ucretsiz)
   KAPORA_YUZDE: 20,     // on odeme yuzdesi
   YOL_KATSAYI: 1.17,    // haversine -> karayolu katsayisi
@@ -24,6 +25,9 @@ var SABIT = {
   MAX_KM: 800,
   ORT_HIZ: 70           // yedek mod sure tahmini (km/s)
 };
+
+/* km basina ucret araca gore: yalniz "vip" (Kia PV5) buyuk arac */
+function kmUcret(arac){ return arac === "vip" ? SABIT.KM_UCRET_BUYUK : SABIT.KM_UCRET; }
 
 /* ---- Sayfa verisi: derlemede #et-data blogu olarak gomulur ---- */
 var ET = {};
@@ -151,7 +155,7 @@ function paneliGuncelle(){
     odemeNotuYaz();
     return;
   }
-  var toplam = Math.round((SABIT.ACILIS + Math.max(0, durum.km - SABIT.DAHIL_KM) * SABIT.KM_UCRET) * 100) / 100;
+  var toplam = Math.round((SABIT.ACILIS + Math.max(0, durum.km - SABIT.DAHIL_KM) * kmUcret(durum.arac)) * 100) / 100;
   var kapora = Math.round(toplam * SABIT.KAPORA_YUZDE) / 100;
   var kalan  = Math.round((toplam - kapora) * 100) / 100;
   degerYaz("toplam", paraFormat(toplam));
@@ -454,6 +458,7 @@ document.querySelectorAll("[data-sayac]").forEach(function(btn){
 /* ---- arac secimi ---- */
 function aracSec(kod){
   durum.arac = kod;
+  paneliGuncelle();   /* km ucreti araca gore degisir (buyuk arac) */
   document.querySelectorAll(".arac-kart").forEach(function(k){
     k.setAttribute("aria-pressed", k.getAttribute("data-arac") === kod ? "true" : "false");
   });

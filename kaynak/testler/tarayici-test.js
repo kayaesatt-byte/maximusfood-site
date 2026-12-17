@@ -7,6 +7,13 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
 
 (async () => {
   const b = await chromium.launch();
+  /* canli config.js'te gercek Google anahtari var: aksi belirtilmedikce testler anahtarsiz (dahili mod) calissin */
+  const yeniSayfa = b.newPage.bind(b);
+  b.newPage = async (o) => {
+    const p = await yeniSayfa(o);
+    await p.route('**/assets/config.js', r => r.fulfill({ contentType: 'application/javascript', body: 'window.EUROPA_CONFIG={googleMapsKey:""};' }));
+    return p;
+  };
 
   /* ---------- masaustu ---------- */
   const sayfa = await b.newPage({ viewport: { width: 1280, height: 900 } });
@@ -48,19 +55,19 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   await sayfa.waitForTimeout(400);
   kontrol((await sayfa.inputValue('#f-alis')).length > 0 && (await sayfa.inputValue('#f-varis')).includes('Charleroi'),
     'Hizli sekme alis/varis alanlarini doldurmali');
-  kontrol((await sayfa.textContent('#p-fiyat')).includes('113,48'), 'Hizli sekme fiyati aninda gostermeli (113,48)');
+  kontrol((await sayfa.textContent('#p-fiyat')).includes('145,00'), 'Hizli sekme fiyati aninda gostermeli (145,00)');
   kontrol((await sayfa.getAttribute('.hizli-sekme[data-varis="crl"]', 'aria-pressed')) === 'true', 'Secili sekme aria-pressed=true olmali');
   await sayfa.fill('#f-alis', 'Gent');
   kontrol((await sayfa.getAttribute('.hizli-sekme[data-varis="crl"]', 'aria-pressed')) === 'false', 'Elle yazinca sekme secimi kalkmali');
 
-  // 3. Bruxelles -> Zaventem : 13 km, 29,90 EUR
+  // 3. Bruxelles -> Zaventem : 13 km, 40,00 EUR
   await sayfa.fill('#f-alis', 'Bruxelles');
   await sayfa.fill('#f-varis', 'Zaventem');
   await sayfa.waitForTimeout(600);
   let fiyat = await sayfa.textContent('#p-fiyat');
   let mesafe = await sayfa.textContent('#p-mesafe');
   kontrol(mesafe.trim() === '13 km', 'Bruxelles->Zaventem 13 km bekleniyordu: ' + mesafe);
-  kontrol(fiyat.includes('29,90'), 'Bruxelles->Zaventem 29,90 EUR bekleniyordu: ' + fiyat);
+  kontrol(fiyat.includes('40,00'), 'Bruxelles->Zaventem 40,00 EUR bekleniyordu: ' + fiyat);
 
   // 4. Taninmayan adres -> fiyat YOK + uyari
   await sayfa.fill('#f-varis', 'qwertyasdf sokagi 12');
@@ -70,13 +77,13 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   kontrol(fiyat.trim() === '—', 'Taninmayan adreste fiyat kalmamali: ' + fiyat);
   kontrol(durumSinif.includes('hata'), 'Taninmayan adreste uyari gorunmeli');
 
-  // 5. Chip: Gand -> Aeroport (kesin 56 km, 116,00 EUR)
+  // 5. Chip: Gand -> Aeroport (kesin 56 km, 147,50 EUR)
   await sayfa.click('.chip[data-alis="gent"][data-varis="bru"]');
   await sayfa.waitForTimeout(600);
   fiyat = await sayfa.textContent('#p-fiyat');
   const kapora = await sayfa.textContent('#p-kapora');
-  kontrol(fiyat.includes('116,00'), 'Gent->BRU 116,00 EUR bekleniyordu: ' + fiyat);
-  kontrol(kapora.includes('23,20'), 'Gent->BRU kapora 23,20 EUR bekleniyordu: ' + kapora);
+  kontrol(fiyat.includes('147,50'), 'Gent->BRU 147,50 EUR bekleniyordu: ' + fiyat);
+  kontrol(kapora.includes('29,50'), 'Gent->BRU kapora 29,50 EUR bekleniyordu: ' + kapora);
 
   // 6. Adim 1: tarih yokken "Continuer" engellenmeli (hata adim 1'de gorunur)
   await sayfa.click('#btn-ileri-1');
@@ -91,7 +98,7 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   await sayfa.click('#btn-ileri-1');
   await sayfa.waitForTimeout(250);
   kontrol(await sayfa.isVisible('.adim[data-adim="2"] .arac-kart'), 'Adim 2 (arac secimi) acilmali');
-  kontrol((await sayfa.textContent('.adim[data-adim="2"] [data-v="toplam"]')).includes('116,00'), 'Adim 2 toplam satiri fiyati gostermeli');
+  kontrol((await sayfa.textContent('.adim[data-adim="2"] [data-v="toplam"]')).includes('147,50'), 'Adim 2 toplam satiri fiyati gostermeli');
   await sayfa.click('.arac-kart[data-arac="wagon"]');
   kontrol((await sayfa.getAttribute('.arac-kart[data-arac="wagon"]', 'aria-pressed')) === 'true', 'Arac karti secilebilmeli');
   await sayfa.click('#btn-ileri-2');
@@ -99,7 +106,7 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   kontrol(await sayfa.isVisible('#ozet'), 'Adim 3 ozeti acilmali');
   kontrol((await sayfa.textContent('#o-varis')).includes('Brussels Airport'), 'Ozet varis adresini gostermeli');
   kontrol((await sayfa.textContent('#o-arac')).includes('Tesla Model Y'), 'Ozet secilen araci gostermeli');
-  kontrol((await sayfa.textContent('.ozet-fiyat .on [data-v="kapora"]')).includes('23,20'), 'Ozet kaporayi gostermeli (23,20)');
+  kontrol((await sayfa.textContent('.ozet-fiyat .on [data-v="kapora"]')).includes('29,50'), 'Ozet kaporayi gostermeli (29,50)');
   await sayfa.click('.adim[data-adim="3"] .btn-geri');
   await sayfa.waitForTimeout(200);
   kontrol(await sayfa.isVisible('.adim[data-adim="2"] .arac-kart'), 'Geri dugmesi adim 2yi acmali');
@@ -152,7 +159,7 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
     await s2.fill('#f-varis', 'Antwerpen');
     await s2.waitForTimeout(600);
     const f2 = await s2.textContent('#p-fiyat');
-    kontrol(f2.includes('93') && f2.includes('58'), '[' + dil + '] Brussel->Antwerpen 93,58 bekleniyordu: ' + f2);
+    kontrol(f2.includes('120'), '[' + dil + '] Brussel->Antwerpen 120,00 bekleniyordu: ' + f2);
     kontrol(kh.length === 0, '[' + dil + '] konsol hatalari: ' + JSON.stringify(kh));
     await s2.close();
   }
@@ -298,8 +305,8 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   await g1.fill('#f-alis', 'Bruxelles');
   await g1.fill('#f-varis', 'Anvers');
   await g1.waitForTimeout(600);
-  kontrol((await g1.textContent('#p-fiyat')).includes('93,58'),
-    'authFailure sonrasi fiyat yine hesaplanmali (93,58 EUR)');
+  kontrol((await g1.textContent('#p-fiyat')).includes('120,00'),
+    'authFailure sonrasi fiyat yine hesaplanmali (120,00 EUR)');
   // kalan sayac sinirlari: buyuk 6, kucuk 4 (sartname §14-C); valiz sayaclari adim 2'dedir
   await g1.fill('#f-tarih', new Date(Date.now() + 86400000).toISOString().slice(0, 10));
   await g1.fill('#f-saat', '09:00');
@@ -338,8 +345,8 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   await g2.fill('#f-alis', 'Gent');
   await g2.fill('#f-varis', 'Zaventem');
   await g2.waitForTimeout(600);
-  kontrol((await g2.textContent('#p-fiyat')).includes('116,00'),
-    'Gecersiz anahtarla site TAM islevsel kalmali (116,00 EUR)');
+  kontrol((await g2.textContent('#p-fiyat')).includes('147,50'),
+    'Gecersiz anahtarla site TAM islevsel kalmali (147,50 EUR)');
   const tasmaG2 = await g2.evaluate(() => document.scrollingElement.scrollWidth - window.innerWidth);
   kontrol(tasmaG2 <= 0, 'Gecersiz anahtar durumunda form bozulmamali (yatay tasma yok)');
   kontrol(g2h.length === 0, 'Gecersiz anahtar testinde konsol hatasi: ' + JSON.stringify(g2h));
@@ -358,31 +365,35 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   await g3.route('**maps.googleapis.com/**', r => {
     g3Url = r.request().url();
     r.fulfill({ contentType: 'application/javascript', body: `
-      window.__ac = [];
+      window.__sug = [];
+      var mk = function(adres, lat){ var pl = { fetchFields: function(){ return Promise.resolve(); }, formattedAddress: adres, location: { lat: lat, lng: 4.4 }, types: ['street_address'] };
+        return { placePrediction: { text: { toString: function(){ return adres; } }, toPlace: function(){ return pl; } } }; };
+      var rue = mk('Rue de la Loi 16, 1000 Bruxelles', 50.8), gent = mk('Sint-Baafsplein, 9000 Gent', 51.0);
       window.google = { maps: {
-        places: {
-          PlacesServiceStatus: { OK: 'OK', ZERO_RESULTS: 'ZERO_RESULTS' },
-          AutocompleteService: function(){ this.getPlacePredictions = function(o, cb){ cb([], 'OK'); }; },
-          Autocomplete: function(input, opts){ var self = this; this.opts = opts; this.addListener = function(ev, fn){ self._l = fn; }; this.getPlace = function(){ return self._yer; }; window.__ac.push(self); }
+        importLibrary: function(n){
+          if (n === 'places') return Promise.resolve({});
+          return Promise.resolve({ Route: { computeRoutes: function(){ return Promise.resolve({ routes: [{ distanceMeters: 56000, durationMillis: 3300000 }] }); } } });
         },
-        DirectionsService: function(){ this.route = function(req, cb){ cb({ routes: [{ legs: [{ distance: { value: 56000 }, duration: { value: 3300 } }] }] }, 'OK'); }; },
-        TravelMode: { DRIVING: 'DRIVING' }
+        places: { AutocompleteSessionToken: function(){}, AutocompleteSuggestion: { fetchAutocompleteSuggestions: function(o){
+          window.__sug.push(o); return Promise.resolve({ suggestions: [/rue|loi|bruxelles/i.test(o.input) ? rue : gent] }); } } }
       } };
       if (window.initGoogleMaps) window.initGoogleMaps();` });
   });
   await g3.goto(TABAN + '/fr/', { waitUntil: 'networkidle' });
   await g3.waitForTimeout(800);
-  kontrol(g3Url.includes('key=TEST_ANAHTAR') && g3Url.includes('callback=initGoogleMaps') && g3Url.includes('libraries=places'),
+  kontrol(g3Url.includes('key=TEST_ANAHTAR') && g3Url.includes('callback=initGoogleMaps'),
     'Anahtar varken Google betigi dogru parametrelerle yuklenmeli: ' + g3Url);
   kontrol((await g3.getAttribute('#f-alis', 'list')) === null, 'Google aktifken datalist kapali olmali');
-  kontrol((await g3.evaluate(() => JSON.stringify(window.__ac.map(a => a.opts.componentRestrictions)))) === '[{"country":["be","de","fr","lu","nl"]},{"country":["be","de","fr","lu","nl"]}]',
-    'Autocomplete ulke kisitlamasi be,de,fr,lu,nl olmali');
-  await g3.evaluate(() => {
-    window.__ac[0]._yer = { formatted_address: 'Rue de la Loi 16, 1000 Bruxelles', geometry: { location: {} } }; window.__ac[0]._l();
-    window.__ac[1]._yer = { formatted_address: 'Sint-Baafsplein, 9000 Gent', geometry: { location: {} } }; window.__ac[1]._l();
-  });
-  await g3.waitForTimeout(400);
-  kontrol((await g3.textContent('#p-fiyat')).includes('116,00'), 'Google mesafesi (56 km) fiyata yansimali: 116,00');
+  await g3.click('#f-alis'); await g3.type('#f-alis', 'Rue de la Loi', { delay: 20 });
+  await g3.waitForTimeout(700);
+  await g3.locator('.gm-oneri:not([hidden]) li').first().dispatchEvent('pointerdown');
+  await g3.click('#f-varis'); await g3.type('#f-varis', 'Gent', { delay: 20 });
+  await g3.waitForTimeout(700);
+  await g3.locator('.gm-oneri:not([hidden]) li').first().dispatchEvent('pointerdown');
+  await g3.waitForTimeout(600);
+  kontrol((await g3.evaluate(() => JSON.stringify(window.__sug[window.__sug.length - 1].includedRegionCodes))) === '["be","de","fr","lu","nl"]',
+    'Places API (New) ulke kisitlamasi be,de,fr,lu,nl olmali');
+  kontrol((await g3.textContent('#p-fiyat')).includes('147,50'), 'Google mesafesi (56 km) fiyata yansimali: 147,50');
   kontrol((await g3.textContent('#p-mesafe')).trim() === '56 km', 'Google mesafesi 56 km gorunmeli');
   kontrol((await g3.textContent('#p-durum')).includes('Google'), 'Google durum satiri gorunmeli');
   kontrol(g3h.length === 0, 'Google mutlu yol konsol hatasi: ' + JSON.stringify(g3h));

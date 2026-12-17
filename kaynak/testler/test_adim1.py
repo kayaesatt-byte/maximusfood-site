@@ -180,8 +180,8 @@ kontrol(strings["tr"]["airport_wa_btn"] == "Güncel havalimanı fiyatını sor",
 
 # ================================================================ B. SABITLER
 print("— B. fiyat sabitleri")
-kontrol(SABIT["acilis_ucreti"] == 10.0, "acilis_ucreti 10.0 olmali")
-kontrol(SABIT["km_ucreti"] == 2.0, "km_ucreti 2.0 olmali")
+kontrol(SABIT["acilis_ucreti"] == 15.0, "acilis_ucreti 15.0 olmali")
+kontrol(SABIT["km_ucreti"] == 2.5 and SABIT["km_ucreti_buyuk"] == 3.0, "km_ucreti 2.5 / buyuk 3.0 olmali")
 kontrol(SABIT["kapora_yuzde"] == 20, "kapora_yuzde 20 olmali")
 kontrol(SABIT["yol_katsayisi"] == 1.17, "yol_katsayisi 1.17 olmali")
 kontrol(SABIT["min_km"] == 1 and SABIT["max_km"] == 800, "km siniri 1-800 olmali")
@@ -224,10 +224,10 @@ for a, b, km in KESIN:
 print("— E. sartname §5 rota hedefleri")
 hedefler = [
     # (girdi A, girdi B, beklenen km, beklenen toplam €, beklenen kapora €)
-    ("Bruxelles", "Antwerpen", 45, 94.00, 18.80),
-    ("Brüksel", "Liège", 100, 204.00, 40.80),
-    ("Gent", "Brussels Airport", 56, 116.00, 23.20),
-    ("Gand", "Aéroport de Charleroi", 115, 234.00, 46.80),
+    ("Bruxelles", "Antwerpen", 45, 120.00, 24.00),
+    ("Brüksel", "Liège", 100, 257.50, 51.50),
+    ("Gent", "Brussels Airport", 56, 147.50, 29.50),
+    ("Gand", "Aéroport de Charleroi", 115, 295.00, 59.00),
     ("Leuven", "Zaventem", 22, None, None),
     ("Brussel", "Luxembourg", 220, None, None),
     ("Brussels", "Paris", 315, None, None),
@@ -293,7 +293,7 @@ kontrol(km is not None and 50 <= km <= 110,
 
 # Sinir kontrolu: fiyat formulu ornek degerler
 toplam, kapora, kalan = fiyat_hesapla(45)
-kontrol((toplam, kapora, kalan) == (94.0, 18.8, 75.2),
+kontrol((toplam, kapora, kalan) == (120.0, 24.0, 96.0),
         f"45 km fiyat bekleneni vermedi: {toplam}/{kapora}/{kalan}")
 
 # ================================================================ H. EK VERILER

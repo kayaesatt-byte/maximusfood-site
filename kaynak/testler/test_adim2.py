@@ -284,8 +284,9 @@ print("— G. fiyat sabitleri ve boyut butcesi")
 S = veri["sabitler"]
 JS_METIN = APP_JS
 for desen, deger in [
-    (r"ACILIS:\s*10\.00", S["acilis_ucreti"] == 10.0),
-    (r"KM_UCRET:\s*2\.0", S["km_ucreti"] == 2.0),
+    (r"ACILIS:\s*15\.00", S["acilis_ucreti"] == 15.0),
+    (r"KM_UCRET:\s*2\.5", S["km_ucreti"] == 2.5),
+    (r"KM_UCRET_BUYUK:\s*3\.0", S["km_ucreti_buyuk"] == 3.0),
     (r"KAPORA_YUZDE:\s*20", S["kapora_yuzde"] == 20),
     (r"YOL_KATSAYI:\s*1\.17", S["yol_katsayisi"] == 1.17),
     (r"MAX_KM:\s*800", S["max_km"] == 800),

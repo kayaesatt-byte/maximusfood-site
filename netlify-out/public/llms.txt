@@ -1,8 +1,8 @@
 # EuropaTaxi24
 
-> EuropaTaxi24 is a taxi and airport transfer service based in Zaventem, Belgium, operated by CAN COMPANY (VAT BE 1016.219.906). Every ride has a price fixed in advance: a base fare of €10 (first 3 km included) plus €2 per kilometre beyond that. The service runs 24/7 across Belgium and to Germany, France, Luxembourg and the Netherlands. The website is available in French (Belgium), Dutch (Belgium), English and Turkish.
+> EuropaTaxi24 is a taxi and airport transfer service based in Zaventem, Belgium, operated by CAN COMPANY (VAT BE 1016.219.906). Every ride has a price fixed in advance: a base fare of €15 (first 3 km included) plus €2.50 per kilometre beyond that (€3 for the Kia PV5 van). The service runs 24/7 across Belgium and to Germany, France, Luxembourg and the Netherlands. The website is available in French (Belgium), Dutch (Belgium), English and Turkish.
 
-Last updated: 2026-12-09. Currency: EUR. Website: https://europetaxi24.be
+Last updated: 2026-12-17. Currency: EUR. Website: https://europetaxi24.be
 
 ## Website (one page per language)
 - [English](https://europetaxi24.be/en/): booking form, prices, fleet, FAQ and legal information in English.
@@ -18,7 +18,8 @@ Last updated: 2026-12-09. Currency: EUR. Website: https://europetaxi24.be
 - Booking: the online form on each language page ([English booking form](https://europetaxi24.be/en/#rezervasyon)) or WhatsApp (https://wa.me/32493839898).
 
 ## Pricing
-- Formula: total price = €10 base fare (first 3 km included) + €2 for each kilometre beyond 3 km.
+- Formula: total price = €15 base fare (first 3 km included) + €2.50 for each kilometre beyond 3 km (Tesla Model 3 and Tesla Model Y).
+- Larger vehicle: the Kia PV5 (up to 6 passengers) costs €3 for each kilometre beyond 3 km, with the same €15 base fare.
 - The price shown at booking is final. There is no night or weekend surcharge.
 - Airport flat rate: for airports a fixed airport price is also offered; today's price can be requested on WhatsApp (https://wa.me/32493839898).
 - Deposit: 20% is paid online at booking (Bancontact, credit card or Apple Pay, processed by Mollie). The balance is paid to the driver, in cash or by card.
@@ -26,16 +27,16 @@ Last updated: 2026-12-09. Currency: EUR. Website: https://europetaxi24.be
 
 | Route | Distance | Total price | Deposit online | Balance to driver |
 |---|---|---|---|---|
-| Brussels → Brussels Airport (Zaventem) | 13 km | €30.00 | €6.00 | €24.00 |
-| Brussels → Charleroi Airport (CRL) | 55 km | €114.00 | €22.80 | €91.20 |
-| Ghent → Brussels Airport (Zaventem) | 56 km | €116.00 | €23.20 | €92.80 |
-| Antwerp → Brussels Airport (Zaventem) | 37 km | €78.00 | €15.60 | €62.40 |
-| Brussels → Antwerp | 45 km | €94.00 | €18.80 | €75.20 |
-| Brussels → Ghent | 56 km | €116.00 | €23.20 | €92.80 |
-| Brussels → Amsterdam Schiphol (AMS) | 193 km | €390.00 | €78.00 | €312.00 |
-| Brussels → Paris | 315 km | €634.00 | €126.80 | €507.20 |
-| Bruges → Brussels Airport (Zaventem) | 107 km | €218.00 | €43.60 | €174.40 |
-| Liège → Brussels Airport (Zaventem) | 90 km | €184.00 | €36.80 | €147.20 |
+| Brussels → Brussels Airport (Zaventem) | 13 km | €40.00 | €8.00 | €32.00 |
+| Brussels → Charleroi Airport (CRL) | 55 km | €145.00 | €29.00 | €116.00 |
+| Ghent → Brussels Airport (Zaventem) | 56 km | €147.50 | €29.50 | €118.00 |
+| Antwerp → Brussels Airport (Zaventem) | 37 km | €100.00 | €20.00 | €80.00 |
+| Brussels → Antwerp | 45 km | €120.00 | €24.00 | €96.00 |
+| Brussels → Ghent | 56 km | €147.50 | €29.50 | €118.00 |
+| Brussels → Amsterdam Schiphol (AMS) | 193 km | €490.00 | €98.00 | €392.00 |
+| Brussels → Paris | 315 km | €795.00 | €159.00 | €636.00 |
+| Bruges → Brussels Airport (Zaventem) | 107 km | €275.00 | €55.00 | €220.00 |
+| Liège → Brussels Airport (Zaventem) | 90 km | €232.50 | €46.50 | €186.00 |
 
 ## Waiting time and cancellation
 - Airports: waiting is free for 60 minutes after landing.
@@ -56,16 +57,16 @@ Last updated: 2026-12-09. Currency: EUR. Website: https://europetaxi24.be
 - Company: CAN COMPANY, VAT BE 1016.219.906. Trading name: EuropaTaxi24.
 
 ## Frequently asked questions (summary)
-- How is the price calculated? A base fare of €10 (up to 3 km included) plus €2 per additional kilometre. The price shown at booking is final: no night or weekend surcharges.
+- How is the price calculated? A base fare of €15 (up to 3 km included) plus €2.50 per additional kilometre (€3 for the Kia PV5). The price shown at booking is final: no night or weekend surcharges.
 - How does payment work? You pay a 20% deposit online via Bancontact, credit card or Apple Pay (secured by Mollie). The rest is paid to the driver, in cash or by card.
 - Can I cancel my booking? Yes. Cancel more than 24 hours before departure and the deposit is fully refunded. Within 24 hours of departure, the deposit is non-refundable.
 - What if my flight is delayed? At airports, waiting is free for 60 minutes after landing. At other addresses, the first 15 minutes are free, then 0.50 € per minute.
 - Do you drive abroad? Yes: Germany, France, Luxembourg and the Netherlands. Paris, Amsterdam, Cologne or Schiphol, the price is calculated the same way.
 - How many passengers and bags fit? Up to 6 passengers and 6 large suitcases in our Kia PV5. For 4 passengers or fewer, the Tesla Model 3 or the Tesla Model Y is plenty.
-- How much is a taxi from Brussels to Brussels Airport (Zaventem, BRU)? From central Brussels to Brussels Airport (Zaventem), the airport transfer is about 13 km, so €30.00 at the per-kilometre rate (€10 (up to 3 km) + €2 per km beyond). From Ghent (about 56 km) it is €116.00. The price confirmed at booking is final; for the fixed airport price, ask for today's price on WhatsApp. Pay a 20% deposit online and the rest to the driver.
-- How much is a taxi from Brussels to Charleroi Airport (CRL)? From Brussels to Charleroi Airport it is about 55 km, so €114.00 at the per-kilometre rate (€10 (up to 3 km) + €2 per km beyond). The price confirmed at booking is final. At the airport, waiting is free for 60 minutes after landing.
+- How much is a taxi from Brussels to Brussels Airport (Zaventem, BRU)? From central Brussels to Brussels Airport (Zaventem), the airport transfer is about 13 km, so €40.00 at the per-kilometre rate (€15 (up to 3 km) + €2.50 per km beyond). From Ghent (about 56 km) it is €147.50. The price confirmed at booking is final; for the fixed airport price, ask for today's price on WhatsApp. Pay a 20% deposit online and the rest to the driver.
+- How much is a taxi from Brussels to Charleroi Airport (CRL)? From Brussels to Charleroi Airport it is about 55 km, so €145.00 at the per-kilometre rate (€15 (up to 3 km) + €2.50 per km beyond). The price confirmed at booking is final. At the airport, waiting is free for 60 minutes after landing.
 - Do you drive at night and early in the morning? Yes, we are available every day, 24 hours a day, including for early flights and late arrivals. There is no night or weekend surcharge: the price confirmed at booking does not change.
-- How much is a cross-border taxi from Brussels to Paris or Amsterdam? We drive to Germany, France, Luxembourg and the Netherlands with the same formula (€10 (up to 3 km) + €2 per km beyond). From Brussels: Amsterdam Schiphol is about 193 km, so €390.00; Paris is about 315 km, so €634.00. The exact price is shown before you book.
+- How much is a cross-border taxi from Brussels to Paris or Amsterdam? We drive to Germany, France, Luxembourg and the Netherlands with the same formula (€15 (up to 3 km) + €2.50 per km beyond). From Brussels: Amsterdam Schiphol is about 193 km, so €490.00; Paris is about 315 km, so €795.00. The exact price is shown before you book.
 
 ## Optional
 - [Full text in four languages](https://europetaxi24.be/llms-full.txt): all site sections and FAQ in French, Dutch, English and Turkish.

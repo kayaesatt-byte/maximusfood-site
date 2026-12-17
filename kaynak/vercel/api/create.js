@@ -134,7 +134,7 @@ module.exports = sarmala('create', async function handler(req, res, ctx) {
   }
 
   // ---- fiyati SUNUCUDA hesapla (tamsayi sent)
-  const f = fiyatHesapla(km);
+  const f = fiyatHesapla(km, g.arac);
   const tam = form.ilk('odeme') === 'tam';   // musteri tamamini online odemeyi secti (tutar yine SUNUCUDA hesaplanir)
   const no = siparisNoUret();
   ctx.no = no;

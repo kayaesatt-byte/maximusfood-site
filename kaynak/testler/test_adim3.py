@@ -204,7 +204,7 @@ try:
     if len(yeni) == 1:
         dosya = next(iter(yeni))
         siparis = json.loads(dosya.read_text(encoding="utf-8"))
-        kontrol(siparis["toplam"] == 116.0 and siparis["kapora"] == 23.20 and siparis["kalan"] == 92.80,
+        kontrol(siparis["toplam"] == 147.5 and siparis["kapora"] == 29.50 and siparis["kalan"] == 118.00,
                 f"sunucu fiyati bagimsiz hesaplamali: {siparis['toplam']}/{siparis['kapora']}/{siparis['kalan']}")
         kontrol(siparis["km"] == 56 and siparis["km_sunucu"] is None and siparis["km_kaynak"] == "dahili" and siparis["km_istemci"] == 1,
                 "km=1 gonderilse de dahili tablo 56 km'yi kullanmali (Google yok)")

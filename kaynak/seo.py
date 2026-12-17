@@ -150,9 +150,9 @@ def _sayi(x):
 def para_goster(dil, deger):
     """Statik metinlerdeki tutar bicimi ({base}, {perkm}). build.py para_goster ile birebir."""
     if dil == "en":
-        s = f"{deger:.2f}".rstrip("0").rstrip(".")
+        s = f"{deger:.0f}" if float(deger).is_integer() else f"{deger:.2f}"   # 10 / 2.50 / 1.99
         return f"€{s}"
-    s = f"{deger:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    s = (f"{deger:.0f}" if float(deger).is_integer() else f"{deger:.2f}").replace(".", ",")
     return f"{s} €"
 
 
@@ -209,6 +209,7 @@ def _yer_tutucular(dil, ctx):
     d = {
         "base": para_goster(dil, sabit["acilis_ucreti"]),
         "perkm": para_goster(dil, sabit["km_ucreti"]),
+        "perkm_big": para_goster(dil, sabit["km_ucreti_buyuk"]),
         "incl": str(int(sabit["dahil_km"])),
         "pct": str(sabit["kapora_yuzde"]),
         "company": isl["unvan"],
@@ -430,6 +431,8 @@ def jsonld_graph(dil, ctx):
              "price": _sayi(sabit["acilis_ucreti"]), "priceCurrency": "EUR"},
             {"@type": "UnitPriceSpecification", "name": s["ld_per_km"],
              "price": _sayi(sabit["km_ucreti"]), "priceCurrency": "EUR", "unitCode": "KMT"},
+            {"@type": "UnitPriceSpecification", "name": s["ld_per_km"] + " (Kia PV5)",
+             "price": _sayi(sabit["km_ucreti_buyuk"]), "priceCurrency": "EUR", "unitCode": "KMT"},
         ],
         "url": url + "#rezervasyon",
     }
@@ -662,6 +665,7 @@ def llms_txt(ctx):
     en = "en"
     s = _s(en, ctx)
     base, perkm = para_goster(en, sabit["acilis_ucreti"]), para_goster(en, sabit["km_ucreti"])
+    perkm_big = para_goster(en, sabit["km_ucreti_buyuk"])
     pct = sabit["kapora_yuzde"]
     incl = int(sabit["dahil_km"])
     havalimanlari = ", ".join(f'{yer_adi(ctx, k, en)}' for k in ALAN_HAVALIMANLARI)
@@ -670,7 +674,7 @@ def llms_txt(ctx):
     L.append("")
     L.append(f'> {isl["marka"]} is a taxi and airport transfer service based in Zaventem, Belgium, operated by '
              f'{isl["unvan"]} (VAT {isl["kdv"]}). Every ride has a price fixed in advance: a base fare of {base} '
-             f'(first {incl} km included) plus {perkm} per kilometre beyond that. The service runs 24/7 across Belgium and to Germany, France, '
+             f'(first {incl} km included) plus {perkm} per kilometre beyond that ({perkm_big} for the Kia PV5 van). The service runs 24/7 across Belgium and to Germany, France, '
              f'Luxembourg and the Netherlands. The website is available in French (Belgium), Dutch (Belgium), '
              f'English and Turkish.')
     L.append("")
@@ -698,7 +702,8 @@ def llms_txt(ctx):
              f'or WhatsApp ({isl["whatsapp"]}).')
     L.append("")
     L.append("## Pricing")
-    L.append(f"- Formula: total price = {base} base fare (first {incl} km included) + {perkm} for each kilometre beyond {incl} km.")
+    L.append(f"- Formula: total price = {base} base fare (first {incl} km included) + {perkm} for each kilometre beyond {incl} km (Tesla Model 3 and Tesla Model Y).")
+    L.append(f"- Larger vehicle: the Kia PV5 (up to 6 passengers) costs {perkm_big} for each kilometre beyond {incl} km, with the same {base} base fare.")
     L.append("- The price shown at booking is final. There is no night or weekend surcharge.")
     L.append(f"- Airport flat rate: for airports a fixed airport price is also offered; today's price can be "
              f"requested on WhatsApp ({isl['whatsapp']}).")
@@ -753,7 +758,7 @@ def llms_full_txt(ctx):
     L.append(f'- Business address: {isl["adres"]}.')
     L.append(f'- Phone and WhatsApp: {isl["telefon"]} ({isl["whatsapp"]}). Email: {isl["eposta"]}.')
     L.append(f"- Price formula: {para_goster('en', sabit['acilis_ucreti'])} base fare (first {int(sabit['dahil_km'])} km included) + "
-             f"{para_goster('en', sabit['km_ucreti'])} per additional kilometre. Deposit {sabit['kapora_yuzde']}% online, "
+             f"{para_goster('en', sabit['km_ucreti'])} per additional kilometre ({para_goster('en', sabit['km_ucreti_buyuk'])} for the Kia PV5). Deposit {sabit['kapora_yuzde']}% online, "
              f"balance to the driver.")
     L.append("- Availability: every day, 24 hours a day. Area: Belgium, Germany, France, Luxembourg, Netherlands.")
     L.append("")

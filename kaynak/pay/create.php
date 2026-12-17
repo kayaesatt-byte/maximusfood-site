@@ -13,8 +13,9 @@ declare(strict_types=1);
 
 // ---- Fiyat sabitleri — template.html icindeki SABIT ile BIREBIR AYNI olmali.
 //      build.py derleme sirasinda esitligi kontrol eder (sartname §4).
-const ACILIS_UCRETI  = 10.00;  // indi-bindi (EUR)
-const KM_UCRETI      = 2.0;   // km basina (EUR)
+const ACILIS_UCRETI  = 15.00;  // indi-bindi (EUR)
+const KM_UCRETI      = 2.5;   // km basina, kucuk araclar (EUR)
+const KM_UCRETI_BUYUK = 3.0;   // km basina, buyuk arac: Kia PV5 / "vip" (EUR)
 const DAHIL_KM        = 3;      // acilis ucretine dahil ilk km
 const KAPORA_YUZDE   = 20;     // on odeme yuzdesi
 const MIN_KM         = 1;
@@ -26,9 +27,10 @@ require_once __DIR__ . '/mesafe.php';
 require_once __DIR__ . '/mailer.php';
 
 /** Toplam / kapora / aracta odenecek. Iki ondalik. */
-function fiyat_hesapla(int $km): array
+function fiyat_hesapla(int $km, string $arac = 'eco'): array
 {
-    $toplam = round(ACILIS_UCRETI + max(0, $km - DAHIL_KM) * KM_UCRETI, 2);
+    $km_ucreti = $arac === 'vip' ? KM_UCRETI_BUYUK : KM_UCRETI;
+    $toplam = round(ACILIS_UCRETI + max(0, $km - DAHIL_KM) * $km_ucreti, 2);
     $kapora = round($toplam * KAPORA_YUZDE / 100, 2);
     $kalan  = round($toplam - $kapora, 2);
     return [$toplam, $kapora, $kalan];
@@ -155,7 +157,7 @@ if ($karar['km'] === null) {
 $km = $karar['km'];
 
 // ---- 3. fiyati SUNUCUDA yeniden hesapla (sartname §8.4)
-[$toplam, $kapora, $kalan] = fiyat_hesapla($km);
+[$toplam, $kapora, $kalan] = fiyat_hesapla($km, (string) $g['arac']);
 
 // ---- 4. siparisi kaydet (klasor web kokunun disinda; kaydedilemezse ODEME BASLATILMAZ)
 $no = siparis_no_uret();

@@ -319,7 +319,8 @@ function metadataDanSiparis(odeme) {
   if (!siparisNoGecerli(m.n)) return null;
   const km = m.k;
   if (!kmGecerli(km)) return null;
-  const f0 = fiyatHesapla(km);
+  const aracKodu = ['eco', 'wagon', 'vip'].includes(m.c) ? m.c : 'eco';
+  const f0 = fiyatHesapla(km, aracKodu);
   const tam = m.f === 1;
   // tam odemede online tutar = toplam, araca kalan = 0
   const f = tam ? Object.assign({}, f0, { kaporaSent: f0.toplamSent, kalanSent: 0, kapora: f0.toplam, kalan: 0, kaporaStr: f0.toplamStr, kalanStr: sentMetni(0) }) : f0;

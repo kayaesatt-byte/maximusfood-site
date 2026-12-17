@@ -37,10 +37,13 @@ function dogru(bool $kosul, string $ad): void
 }
 
 // ---- fiyat formulu (sartname §4 + §5 dogrulama hedefleri)
-esit([94.0, 18.8, 75.2], fiyat_hesapla(45), 'fiyat 45 km (Bruksel-Antwerpen)');
-esit([116.0, 23.20, 92.80], fiyat_hesapla(56), 'fiyat 56 km (Gent-BRU)');
-esit([204.0, 40.8, 163.2], fiyat_hesapla(100), 'fiyat 100 km (Bruksel-Liege)');
-esit([234.0, 46.8, 187.2], fiyat_hesapla(115), 'fiyat 115 km (Gent-CRL)');
+esit([120.0, 24.0, 96.0], fiyat_hesapla(45), 'fiyat 45 km (Bruksel-Antwerpen)');
+esit([147.5, 29.50, 118.00], fiyat_hesapla(56), 'fiyat 56 km (Gent-BRU)');
+esit([257.5, 51.5, 206.0], fiyat_hesapla(100), 'fiyat 100 km (Bruksel-Liege)');
+esit([295.0, 59.0, 236.0], fiyat_hesapla(115), 'fiyat 115 km (Gent-CRL)');
+
+esit([87.0, 17.4, 69.6], fiyat_hesapla(27, 'vip'), 'fiyat 27 km buyuk arac (Kia PV5: 15 + 24 x 3)');
+esit([75.0, 15.0, 60.0], fiyat_hesapla(27), 'fiyat 27 km kucuk arac (15 + 24 x 2,5)');
 
 // ---- km sinirlari (sartname §14-B: 0, negatif, 801, 9999 -> RET)
 foreach ([0, -5, 801, 9999] as $kotu) {
@@ -119,19 +122,19 @@ if (is_file($payDizini . '/mesafe.json')) {
 require_once $payDizini . '/mailer.php';
 $ornek = [
     'no' => 'ET-260829-TEST01', 'dil' => 'nl', 'alis' => 'Gent', 'varis' => 'Brussels Airport (Zaventem)',
-    'km' => 56, 'km_istemci' => 56, 'km_sunucu' => 56, 'toplam' => 116.0, 'kapora' => 23.20, 'kalan' => 92.80,
+    'km' => 56, 'km_istemci' => 56, 'km_sunucu' => 56, 'toplam' => 147.5, 'kapora' => 29.50, 'kalan' => 118.00,
     'tarih' => '2026-09-01', 'saat' => '06:30', 'donus_tarih' => '2026-09-08', 'donus_saat' => '18:00',
     'yolcu' => 3, 'buyuk' => 2, 'kucuk' => 1, 'arac' => 'wagon',
     'ad' => 'Jan Peeters', 'eposta' => 'jan@voorbeeld.be', 'telefon' => '+32 470 11 22 33',
 ];
 $html = musteri_eposta_html($ornek);
-foreach (['ET-260829-TEST01', 'Gent', 'Jan Peeters', '92,80', '23,20', 'voorschot'] as $bekle) {
+foreach (['ET-260829-TEST01', 'Gent', 'Jan Peeters', '118,00', '29,50', 'voorschot'] as $bekle) {
     dogru(stripos($html, $bekle) !== false, 'musteri e-postasinda olmali: ' . $bekle);
 }
 dogru(stripos($html, 'necatican') === false && stripos($html, 'ceylan') === false, 'e-postada yonetici adi olmamali');
 
 $metin = sirket_eposta_metni($ornek);
-foreach (['ET-260829-TEST01', 'Jan Peeters', '+32 470 11 22 33', 'ARACTA TAHSIL: 92,80', 'Gent -> Brussels Airport'] as $bekle) {
+foreach (['ET-260829-TEST01', 'Jan Peeters', '+32 470 11 22 33', 'ARACTA TAHSIL: 118,00', 'Gent -> Brussels Airport'] as $bekle) {
     dogru(str_contains($metin, $bekle), 'is emrinde olmali: ' . $bekle);
 }
 $kirli = $ornek;
