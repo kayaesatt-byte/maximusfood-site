@@ -6,3 +6,9 @@
   directory = "netlify-out/netlify/functions"
   node_bundler = "esbuild"
   included_files = ["netlify-out/netlify/api/**"]
+
+# Netlify "secrets scanning" Google Maps TARAYICI anahtarini (herkese acik; alan kisitli) ve test sahte degerlerini
+# sizdirilmis sir sanip yayini durduruyordu. Bunlar bilerek kodda; gercek sirlar (Mollie, SMTP, sunucu anahtari) yalniz Netlify ortam degiskenlerinde.
+[build.environment]
+  SECRETS_SCAN_OMIT_PATHS = "kaynak/assets/config.js,netlify-out/public/assets/config.js,www/assets/config.js,kaynak/testler/**"
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyB4OdXkv2NGfPG1YJPgPaYTjB6U06f5DlQ,AIzaSirGoogleAnahtari0123456789,AIzaDeneme0123456789"
