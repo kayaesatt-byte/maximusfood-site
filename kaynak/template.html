@@ -171,6 +171,7 @@
         </div>
         <datalist id="yer-listesi">{{DATALIST}}</datalist>
         <p class="servis-notu">{{service_note}}</p>
+        <p class="odeme-kapali odeme-kapali--ust" id="odeme-kapali-ust" hidden>{{pay_off_note}}</p>
         <p class="hata-kutu" role="alert" data-adim-hata="1"></p>
 
         <div class="ikili">
@@ -317,6 +318,7 @@
         </div>
 
         <p class="hata-kutu" id="hata-kutu" role="alert" data-adim-hata="3"></p>
+        <p class="odeme-kapali" id="odeme-kapali-not" hidden>{{wa_book_note}}</p>
 
         <div class="odeme-secim" role="radiogroup">
           <label class="odeme-sec"><input type="radio" name="odeme" value="kapora" checked><span><b>{{pay_opt_deposit}}</b><i data-v="kapora">—</i></span></label>
@@ -326,6 +328,7 @@
         <div class="odeme-final">
           <button type="button" class="btn btn--amber btn--tam" id="btn-online">{{paychoice_online}}<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
+        <a class="btn btn--wa btn--tam" id="btn-wa-rez" href="{{WHATSAPP}}" target="_blank" rel="noopener" hidden><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>{{wa_book_btn}}</a>
         <button type="button" class="btn btn--hayalet btn-geri" data-git="2">{{btn_prev}}</button>
       </div>
     </form>

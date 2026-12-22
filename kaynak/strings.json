@@ -237,7 +237,11 @@
     "paym_full_d": "{total} maintenant via Bancontact, carte de crédit ou Apple Pay. Rien à payer au chauffeur.",
     "succ_paid_full_d": "Merci ! Nous avons bien reçu votre paiement. Vous recevrez la confirmation par e-mail dans quelques instants. Rien à régler au chauffeur.",
     "em_paid_full": "Montant payé",
-    "addr_hint": "Ajoutez le numéro de rue (ex. 43) pour un prix précis et une prise en charge facile."
+    "addr_hint": "Ajoutez le numéro de rue (ex. 43) pour un prix précis et une prise en charge facile.",
+    "wa_book_btn": "Réserver sur WhatsApp",
+    "wa_book_note": "Le paiement en ligne est momentanément indisponible. Envoyez votre demande sur WhatsApp : nous confirmons votre réservation et vous payez le chauffeur (espèces ou carte).",
+    "pay_off_note": "Paiement en ligne momentanément indisponible : la réservation se confirme par WhatsApp.",
+    "wa_pay_driver": "Paiement : au chauffeur"
   },
   "nl": {
     "dil_kod": "nl",
@@ -476,7 +480,11 @@
     "paym_full_d": "{total} nu via Bancontact, kredietkaart of Apple Pay. U hoeft niets aan de chauffeur te betalen.",
     "succ_paid_full_d": "Bedankt! Uw betaling is ontvangen. U ontvangt zo meteen de bevestiging per e-mail. U hoeft niets aan de chauffeur te betalen.",
     "em_paid_full": "Betaald bedrag",
-    "addr_hint": "Voeg het huisnummer toe (bv. 43) voor een nauwkeurige prijs en gemakkelijke ophaling."
+    "addr_hint": "Voeg het huisnummer toe (bv. 43) voor een nauwkeurige prijs en gemakkelijke ophaling.",
+    "wa_book_btn": "Reserveren via WhatsApp",
+    "wa_book_note": "Online betalen is tijdelijk niet beschikbaar. Stuur uw aanvraag via WhatsApp: wij bevestigen uw reservatie en u betaalt de chauffeur (contant of met kaart).",
+    "pay_off_note": "Online betalen tijdelijk niet beschikbaar: de reservatie wordt bevestigd via WhatsApp.",
+    "wa_pay_driver": "Betaling: aan de chauffeur"
   },
   "en": {
     "dil_kod": "en",
@@ -715,7 +723,11 @@
     "paym_full_d": "{total} now via Bancontact, credit card or Apple Pay. Nothing to pay the driver.",
     "succ_paid_full_d": "Thank you! We have received your payment. You will receive the confirmation by e-mail in a few moments. Nothing to pay the driver.",
     "em_paid_full": "Amount paid",
-    "addr_hint": "Add the house number (e.g. 43) for an accurate price and easy pickup."
+    "addr_hint": "Add the house number (e.g. 43) for an accurate price and easy pickup.",
+    "wa_book_btn": "Book on WhatsApp",
+    "wa_book_note": "Online payment is temporarily unavailable. Send your request on WhatsApp: we confirm your booking and you pay the driver (cash or card).",
+    "pay_off_note": "Online payment is temporarily unavailable: bookings are confirmed on WhatsApp.",
+    "wa_pay_driver": "Payment: to the driver"
   },
   "tr": {
     "dil_kod": "tr",
@@ -954,6 +966,10 @@
     "paym_full_d": "{total} şimdi Bancontact, kredi kartı veya Apple Pay ile. Şoföre ödeme yok.",
     "succ_paid_full_d": "Teşekkürler! Ödemeniz alındı. Onay e-postası birkaç saniye içinde gelecek. Şoföre ödeme yapmanız gerekmiyor.",
     "em_paid_full": "Ödenen tutar",
-    "addr_hint": "Doğru fiyat ve kolay buluşma için kapı numarasını ekleyin (örn. 43)."
+    "addr_hint": "Doğru fiyat ve kolay buluşma için kapı numarasını ekleyin (örn. 43).",
+    "wa_book_btn": "WhatsApp ile rezervasyon",
+    "wa_book_note": "Online ödeme geçici olarak kapalı. Talebinizi WhatsApp'tan gönderin: rezervasyonunuzu onaylarız, ödemeyi şoföre (nakit ya da kartla) yaparsınız.",
+    "pay_off_note": "Online ödeme geçici olarak kapalı: rezervasyon WhatsApp'tan onaylanır.",
+    "wa_pay_driver": "Ödeme: şoföre (araçta)"
   }
 }

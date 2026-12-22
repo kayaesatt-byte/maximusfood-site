@@ -399,6 +399,33 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   kontrol(g3h.length === 0, 'Google mutlu yol konsol hatasi: ' + JSON.stringify(g3h));
   await g3.close();
 
+  /* ---------- D4. Online odeme KAPALI modu (config.js onlineOdeme:false): WhatsApp ile rezervasyon ---------- */
+  const w4 = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const w4h = [];
+  w4.on('pageerror', e => w4h.push('pageerror: ' + e.message));
+  await w4.route('**/assets/config.js', r => r.fulfill({ contentType: 'application/javascript', body: 'window.EUROPA_CONFIG={googleMapsKey:"",onlineOdeme:false};' }));
+  await w4.goto(TABAN + '/tr/', { waitUntil: 'networkidle' });
+  kontrol(await w4.locator('#odeme-kapali-ust').isVisible(), 'Kapali modda ust uyari gorunmeli');
+  await w4.fill('#f-alis', 'Gent'); await w4.fill('#f-varis', 'Zaventem'); await w4.waitForTimeout(600);
+  const gun4 = new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10);
+  await w4.fill('#f-tarih', gun4); await w4.fill('#f-saat', '10:00');
+  await w4.locator('.adim[data-adim="1"] button:has-text("Devam")').first().click();
+  await w4.fill('#f-ad', 'Test Kisi'); await w4.fill('#f-eposta', 'a@b.be'); await w4.fill('#f-telefon', '+32 470 00 00 00');
+  await w4.click('#btn-ileri-2'); await w4.waitForTimeout(400);
+  kontrol(!(await w4.locator('#btn-online').isVisible()), 'Kapali modda "Online ode" gizli olmali');
+  kontrol(!(await w4.locator('.odeme-secim').isVisible()), 'Kapali modda kapora/tam secimi gizli olmali');
+  kontrol(!(await w4.locator('.onay-satir').isVisible()), 'Kapali modda iptal onay kutusu gizli olmali');
+  kontrol(await w4.locator('#btn-wa-rez').isVisible(), 'Kapali modda WhatsApp ile rezervasyon dugmesi gorunmeli');
+  await w4.evaluate(() => document.getElementById('btn-wa-rez').addEventListener('click', e => e.preventDefault()));
+  await w4.click('#btn-wa-rez');
+  const href4 = await w4.getAttribute('#btn-wa-rez', 'href');
+  const metin4 = decodeURIComponent((href4.split('?text=')[1] || ''));
+  kontrol(href4.startsWith('https://wa.me/32493839898?text='), 'WhatsApp baglantisi wa.me/32493839898 olmali: ' + href4.slice(0, 50));
+  kontrol(metin4.includes('Gent → Zaventem') && metin4.includes('Test Kisi') && metin4.includes('+32 470 00 00 00') && metin4.includes('147,50'),
+    'WhatsApp mesaji guzergah, ad, telefon ve fiyat icermeli: ' + metin4);
+  kontrol(w4h.length === 0, 'Kapali mod konsol hatasi: ' + JSON.stringify(w4h));
+  await w4.close();
+
   await b.close();
 
   console.log('');

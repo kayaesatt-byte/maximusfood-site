@@ -37,6 +37,8 @@ var VERI = ET.veri;      /* {yerler:{anahtar:{a:gorunen ad, l:[lat,lng], h:haval
 var SOZ = ET.soz;        /* calisma zamani metinleri */
 var DIL = ET.dil;
 var WA_LINK = ET.wa;
+/* config.js onlineOdeme:false -> online odeme kapali; "WhatsApp ile rezervasyon" gosterilir (varsayilan: acik) */
+var ONLINE_ODEME = (window.EUROPA_CONFIG || {}).onlineOdeme !== false;
 
 /* ---- yardimcilar ---- */
 function $(id){ return document.getElementById(id); }
@@ -584,7 +586,7 @@ function adim1Dogrula(){
 function ortakDogrula(){
   var h = adim1Dogrula();
   if (h) return h;
-  if (!$("f-iptal").checked)
+  if (ONLINE_ODEME && !$("f-iptal").checked)
     return {mesaj: SOZ.val_cancel, odak: $("f-iptal")};
   return null;
 }
@@ -711,6 +713,43 @@ $("btn-online").addEventListener("click", function(){
   odemeGonderildi = true;
   f.submit();
 });
+
+/* ---- online odeme KAPALI modu: WhatsApp ile rezervasyon ---- */
+function waMetni(){
+  var sat = [SOZ.wa_title];
+  sat.push(doldur(SOZ.wa_route, {from: $("f-alis").value.trim(), to: $("f-varis").value.trim()}));
+  sat.push(doldur(SOZ.wa_date, {date: tarihYaz($("f-tarih").value, $("f-saat").value)}));
+  if ($("f-donus").checked && $("f-donus-tarih").value)
+    sat.push(doldur(SOZ.wa_return, {date: tarihYaz($("f-donus-tarih").value, $("f-donus-saat").value)}));
+  sat.push(doldur(SOZ.wa_vehicle, {vehicle: aracAdi()}));
+  sat.push(doldur(SOZ.wa_pax, {pax: durum.sayac.yolcu}));
+  if (durum.sayac.buyuk + durum.sayac.kucuk > 0)
+    sat.push(doldur(SOZ.wa_bags, {big: durum.sayac.buyuk, small: durum.sayac.kucuk}));
+  sat.push(doldur(SOZ.wa_price, {price: document.querySelector('[data-v="toplam"]').textContent}));
+  sat.push(SOZ.wa_pay_driver);
+  sat.push(doldur(SOZ.wa_name, {name: $("f-ad").value.trim()}));
+  sat.push(doldur(SOZ.wa_phone, {phone: $("f-telefon").value.trim()}));
+  sat.push(doldur(SOZ.wa_email, {email: $("f-eposta").value.trim()}));
+  return sat.join("\n");
+}
+if (!ONLINE_ODEME){
+  ["btn-online", "odeme-online-detay"].forEach(function(id){ $(id).hidden = true; });
+  document.querySelector(".odeme-secim").hidden = true;
+  document.querySelector(".onay-satir").hidden = true;
+  $("odeme-kapali-not").hidden = false;
+  $("odeme-kapali-ust").hidden = false;
+  $("btn-wa-rez").hidden = false;
+  /* kapora / "aracta odenecek" satirlari online odemeye aittir: hepsi sofore odenecegi icin gizle */
+  document.querySelectorAll('.fiyat-kutu, .ozet-fiyat > div').forEach(function(el){
+    if (el.querySelector('[data-v="kapora"], [data-v="kalan"]')) el.hidden = true;
+  });
+  $("btn-wa-rez").addEventListener("click", function(ev){
+    hataTemizle();
+    var h = ortakDogrula() || iletisimDogrula();
+    if (h){ ev.preventDefault(); hataGoster(h.mesaj, h.odak); return; }
+    this.href = WA_LINK + "?text=" + encodeURIComponent(waMetni());
+  });
+}
 
 /* baslangic durumu */
 paneliGuncelle();

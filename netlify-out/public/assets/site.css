@@ -647,3 +647,9 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 
 .gm-ipucu{display:block;margin:3px 0 0;padding:0;font-size:.74rem;line-height:1.25;font-weight:500;color:#8a6d00}
 .gm-ipucu[hidden]{display:none}
+
+/* online odeme kapali modu (config.js onlineOdeme:false): WhatsApp ile rezervasyon */
+.odeme-kapali{margin:10px 0;padding:12px 14px;border-radius:var(--r-m);background:#FFF8E4;border:1.5px solid #F7B32B;color:#5b4500;font-size:.92rem;line-height:1.4}
+.odeme-kapali--ust{font-size:.85rem;padding:8px 12px}
+.fiyat-kutu[hidden],.ozet-fiyat>div[hidden],.odeme-kapali[hidden],#btn-wa-rez[hidden],.odeme-secim[hidden],.onay-satir[hidden],#btn-online[hidden],#odeme-online-detay[hidden]{display:none!important}
+#btn-wa-rez{margin-top:8px;text-align:center;justify-content:center}
