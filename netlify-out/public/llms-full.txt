@@ -1,6 +1,6 @@
 # EuropaTaxi24 (full text)
 
-> Full text of https://europetaxi24.be in French (Belgium), Dutch (Belgium), English and Turkish. EuropaTaxi24 is a taxi and airport transfer service based in Zaventem, Belgium, operated by CAN COMPANY (VAT BE 1016.219.906). Last updated: 2026-12-22.
+> Full text of https://europetaxi24.be in French (Belgium), Dutch (Belgium), English and Turkish. EuropaTaxi24 is a taxi and airport transfer service based in Zaventem, Belgium, operated by CAN COMPANY (VAT BE 1016.219.906). Last updated: 2026-12-24.
 
 ## Company facts (language independent)
 - Trading name: EuropaTaxi24. Legal entity: CAN COMPANY. VAT: BE 1016.219.906.
@@ -53,7 +53,7 @@ Prix indicatifs arrondis, de centre-ville à centre-ville au départ de Bruxelle
 - Trajets transfrontaliers: Breda (102 km, 262,50 €); Maastricht (115 km, 295,00 €); Eindhoven (122 km, 312,50 €); Rotterdam (148 km, 377,50 €); La Haye (172 km, 437,50 €); Utrecht (180 km, 457,50 €); Amsterdam (210 km, 532,50 €); Lille (112 km, 287,50 €); Dunkerque (165 km, 420,00 €); Calais (203 km, 515,00 €); Paris (315 km, 795,00 €); Aix-la-Chapelle (142 km, 362,50 €); Cologne (215 km, 545,00 €); Düsseldorf (222 km, 562,50 €); Francfort (400 km, 1007,50 €); Luxembourg (220 km, 557,50 €)
 
 ### Mode de paiement
-- Vous payez un acompte de 20 % en ligne via Bancontact, carte de crédit ou Apple Pay (paiement sécurisé par Mollie). Le solde se règle au chauffeur, en espèces ou par carte.
+- Vous payez un acompte de 20 % en ligne via Bancontact, carte de crédit ou Apple Pay (paiement sécurisé). Le solde se règle au chauffeur, en espèces ou par carte.
 - Aux aéroports, l'attente est gratuite pendant 60 minutes après l'atterrissage. Aux autres adresses, les 15 premières minutes sont offertes, ensuite 0,50 € par minute.
 - Annulation à plus de 24 heures du départ : remboursement intégral. À moins de 24 heures du départ, l'acompte n'est pas remboursé.
 
@@ -62,7 +62,7 @@ Prix indicatifs arrondis, de centre-ville à centre-ville au départ de Bruxelle
 Prise en charge de 15 € (jusqu'à 3 km inclus) plus 2,50 € par kilomètre supplémentaire (3 € pour le Kia PV5). Le prix affiché à la réservation est définitif : aucun supplément de nuit ou de week-end.
 
 **Comment se passe le paiement ?**
-Vous payez un acompte de 20 % en ligne via Bancontact, carte de crédit ou Apple Pay (paiement sécurisé par Mollie). Le solde se règle au chauffeur, en espèces ou par carte.
+Vous payez un acompte de 20 % en ligne via Bancontact, carte de crédit ou Apple Pay (paiement sécurisé). Le solde se règle au chauffeur, en espèces ou par carte.
 
 **Puis-je annuler ma réservation ?**
 Oui. À plus de 24 heures du départ, l'acompte est intégralement remboursé. À moins de 24 heures, l'acompte reste dû.
@@ -137,7 +137,7 @@ Afgeronde richtprijzen van stadscentrum naar stadscentrum, vanuit Brussel. De ex
 - Grensoverschrijdende ritten: Breda (102 km, 262,50 €); Maastricht (115 km, 295,00 €); Eindhoven (122 km, 312,50 €); Rotterdam (148 km, 377,50 €); Den Haag (172 km, 437,50 €); Utrecht (180 km, 457,50 €); Amsterdam (210 km, 532,50 €); Rijsel (112 km, 287,50 €); Duinkerke (165 km, 420,00 €); Calais (203 km, 515,00 €); Parijs (315 km, 795,00 €); Aken (142 km, 362,50 €); Keulen (215 km, 545,00 €); Düsseldorf (222 km, 562,50 €); Frankfurt (400 km, 1007,50 €); Luxemburg (220 km, 557,50 €)
 
 ### Betaalwijze
-- U betaalt een voorschot van 20 % online via Bancontact, kredietkaart of Apple Pay (beveiligd door Mollie). De rest betaalt u aan de chauffeur, cash of met de kaart.
+- U betaalt een voorschot van 20 % online via Bancontact, kredietkaart of Apple Pay (beveiligde betaling). De rest betaalt u aan de chauffeur, cash of met de kaart.
 - Op de luchthaven wachten we gratis tot 60 minuten na de landing. Op andere adressen zijn de eerste 15 minuten gratis, daarna rekenen we 0,50 € per minuut aan.
 - Annuleert u meer dan 24 uur voor vertrek, dan wordt het voorschot volledig terugbetaald. Minder dan 24 uur voor vertrek wordt het voorschot niet terugbetaald.
 
@@ -146,7 +146,7 @@ Afgeronde richtprijzen van stadscentrum naar stadscentrum, vanuit Brussel. De ex
 Instapgeld van 15 € (tot 3 km inbegrepen) plus 2,50 € per extra kilometer (3 € voor de Kia PV5). De prijs bij de reservering is definitief: geen nacht- of weekendtoeslag.
 
 **Hoe verloopt de betaling?**
-U betaalt een voorschot van 20 % online via Bancontact, kredietkaart of Apple Pay (beveiligd door Mollie). De rest betaalt u aan de chauffeur, cash of met de kaart.
+U betaalt een voorschot van 20 % online via Bancontact, kredietkaart of Apple Pay (beveiligde betaling). De rest betaalt u aan de chauffeur, cash of met de kaart.
 
 **Kan ik mijn reservering annuleren?**
 Ja. Annuleert u meer dan 24 uur voor vertrek, dan krijgt u het voorschot volledig terug. Binnen de 24 uur wordt het voorschot niet terugbetaald.
@@ -221,7 +221,7 @@ Rounded indicative prices, city centre to city centre, from Brussels. The exact 
 - Cross-border rides: Breda (102 km, €262.50); Maastricht (115 km, €295.00); Eindhoven (122 km, €312.50); Rotterdam (148 km, €377.50); The Hague (172 km, €437.50); Utrecht (180 km, €457.50); Amsterdam (210 km, €532.50); Lille (112 km, €287.50); Dunkirk (165 km, €420.00); Calais (203 km, €515.00); Paris (315 km, €795.00); Aachen (142 km, €362.50); Cologne (215 km, €545.00); Düsseldorf (222 km, €562.50); Frankfurt (400 km, €1 007.50); Luxembourg (220 km, €557.50)
 
 ### Payment method
-- You pay a 20% deposit online via Bancontact, credit card or Apple Pay (secured by Mollie). The rest is paid to the driver, in cash or by card.
+- You pay a 20% deposit online via Bancontact, credit card or Apple Pay (secure payment). The rest is paid to the driver, in cash or by card.
 - At airports, waiting is free for 60 minutes after landing. At other addresses, the first 15 minutes are free, then 0.50 € per minute.
 - Cancel more than 24 hours before departure: full refund. Less than 24 hours before departure, the deposit is non-refundable.
 
@@ -230,7 +230,7 @@ Rounded indicative prices, city centre to city centre, from Brussels. The exact 
 A base fare of €15 (up to 3 km included) plus €2.50 per additional kilometre (€3 for the Kia PV5). The price shown at booking is final: no night or weekend surcharges.
 
 **How does payment work?**
-You pay a 20% deposit online via Bancontact, credit card or Apple Pay (secured by Mollie). The rest is paid to the driver, in cash or by card.
+You pay a 20% deposit online via Bancontact, credit card or Apple Pay (secure payment). The rest is paid to the driver, in cash or by card.
 
 **Can I cancel my booking?**
 Yes. Cancel more than 24 hours before departure and the deposit is fully refunded. Within 24 hours of departure, the deposit is non-refundable.
@@ -305,7 +305,7 @@ Yuvarlatılmış tahmini fiyatlar, Brüksel'den şehir merkezinden şehir merkez
 - Sınır ötesi yolculuklar: Breda (102 km, 262,50 €); Maastricht (115 km, 295,00 €); Eindhoven (122 km, 312,50 €); Rotterdam (148 km, 377,50 €); Lahey (172 km, 437,50 €); Utrecht (180 km, 457,50 €); Amsterdam (210 km, 532,50 €); Lille (112 km, 287,50 €); Dunkerque (165 km, 420,00 €); Calais (203 km, 515,00 €); Paris (315 km, 795,00 €); Aachen (142 km, 362,50 €); Köln (215 km, 545,00 €); Düsseldorf (222 km, 562,50 €); Frankfurt (400 km, 1007,50 €); Lüksemburg (220 km, 557,50 €)
 
 ### Ödeme yöntemi
-- %20 kaporayı Bancontact, kredi kartı veya Apple Pay ile online ödersiniz (Mollie güvencesiyle). Kalanı şoföre nakit veya kartla ödersiniz.
+- %20 kaporayı Bancontact, kredi kartı veya Apple Pay ile online ödersiniz (güvenli ödeme). Kalanı şoföre nakit veya kartla ödersiniz.
 - Havalimanlarında iniş sonrası 60 dakika bekleme ücretsizdir. Diğer adreslerde ilk 15 dakika ücretsiz, sonrası dakika başına 0,50 €.
 - Rezervasyona 24 saatten fazla süre varken yapılan iptallerde tam iade. Son 24 saat içinde kapora iade edilmez.
 
@@ -314,7 +314,7 @@ Yuvarlatılmış tahmini fiyatlar, Brüksel'den şehir merkezinden şehir merkez
 15 € açılış ücreti (ilk 3 km dahil) artı sonraki her kilometre için 2,50 € (Kia PV5 için 3 €). Rezervasyondaki fiyat kesindir: gece veya hafta sonu farkı yok.
 
 **Ödeme nasıl yapılıyor?**
-%20 kaporayı Bancontact, kredi kartı veya Apple Pay ile online ödersiniz (Mollie güvencesiyle). Kalanı şoföre nakit veya kartla ödersiniz.
+%20 kaporayı Bancontact, kredi kartı veya Apple Pay ile online ödersiniz (güvenli ödeme). Kalanı şoföre nakit veya kartla ödersiniz.
 
 **Rezervasyonumu iptal edebilir miyim?**
 Evet. Kalkışa 24 saatten fazla süre varsa kapora tam iade edilir. Son 24 saat içinde kapora iade edilmez.

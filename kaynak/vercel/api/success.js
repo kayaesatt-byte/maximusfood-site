@@ -14,6 +14,7 @@ const { t, dilSec, isletme, para } = require('./_lib/dil');
 const { h, miniSayfa, yanitHtml, yanitMetin } = require('./_lib/html');
 const { sarmala, cerezOku, odemeCerezindenId } = require('./_lib/guvenlik');
 const { odemeGetir, odemeListele } = require('./_lib/mollie');
+const { sumupAktif, sumupGetir, sumupBul } = require('./_lib/sumup');
 const { metadataDanSiparis, siparisNoGecerli } = require('./_lib/siparis');
 const { kayit } = require('./_lib/log');
 
@@ -31,12 +32,19 @@ function sorgu(req) {
 /** Cerez varsa ve order ile eslesiyorsa o odemeyi, yoksa listeden buluruz. Doner: odeme | null | 'ulasilamadi' */
 async function odemeBul(req, siparisNo) {
   let mollieUlasilamadi = false;
+  const sumupIle = sumupAktif();
 
   const cerezId = odemeCerezindenId(cerezOku(req).et_p);
   if (cerezId) {
-    const { kod, veri } = await odemeGetir(cerezId);
+    const { kod, veri } = await (sumupIle ? sumupGetir : odemeGetir)(cerezId);
     if (kod === 200 && veri.metadata && veri.metadata.n === siparisNo) return veri;
     if (kod !== 200 && kod !== 404) mollieUlasilamadi = true;
+  }
+
+  if (sumupIle) {
+    const { kod, veri } = await sumupBul(siparisNo);
+    if (kod === 200) return veri;
+    return 'ulasilamadi';
   }
 
   const { kod, veri } = await odemeListele(100);

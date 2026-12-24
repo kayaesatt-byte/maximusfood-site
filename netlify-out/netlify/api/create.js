@@ -18,6 +18,7 @@ const { fiyatHesapla } = require('./_lib/fiyat');
 const { googleKm, dahiliMesafe, kmKarar } = require('./_lib/mesafe');
 const { dogrula, yapisalHata, idemAnahtari, iptalOnayli, siparisNoUret, metadataOlustur, ALAN_MESAJI, BILINEN_ALANLAR } = require('./_lib/siparis');
 const { mollie } = require('./_lib/mollie');
+const { sumupAktif, sumupOlustur } = require('./_lib/sumup');
 const { kayit } = require('./_lib/log');
 
 const MOLLIE_YEREL = { fr: 'fr_BE', nl: 'nl_BE', en: 'en_GB', tr: 'fr_BE' }; // Mollie Turkce desteklemez
@@ -40,7 +41,8 @@ function checkoutGuvenli(href) {
     if (u.username || u.password) return null;
     if (u.protocol === 'https:') return u.href;
     const c = cfg();
-    const yerel = u.protocol === 'http:' && u.hostname === '127.0.0.1' && !!c.mollieBase && new URL(c.mollieBase).host === u.host;
+    const yerel = u.protocol === 'http:' && u.hostname === '127.0.0.1'
+      && [c.mollieBase, c.sumupBase].some((b) => !!b && new URL(b).host === u.host);
     return yerel ? u.href : null;
   } catch (_) {
     return null;
@@ -139,8 +141,9 @@ module.exports = sarmala('create', async function handler(req, res, ctx) {
   const no = siparisNoUret();
   ctx.no = no;
 
-  // ---- Mollie odemesi
-  if (!c.mollieKey) {
+  // ---- odeme: SumUp (anahtarlari varsa) ya da Mollie
+  const sumupIle = sumupAktif();
+  if (!sumupIle && !c.mollieKey) {
     kayit('hata', 'create: MOLLIE_API_KEY bos; odeme baslatilamadi. Siparis: ' + no);
     hataSayfasi(res, dil, 503, t(dil, 'err_pay'));
     return;
@@ -153,6 +156,17 @@ module.exports = sarmala('create', async function handler(req, res, ctx) {
     src: kmGoogle !== null ? 'g' : 'd',
   });
   const site = c.siteUrl;
+  if (sumupIle) {
+    const r = await sumupOlustur({ no, tutar: tam ? f.toplamStr : f.kaporaStr, metadata, site, dil });
+    const adres = checkoutGuvenli(r.checkoutUrl);
+    if (!r.odeme || !adres) {
+      kayit('hata', 'create: SumUp checkout olusturulamadi (HTTP ' + r.kod + '). Siparis: ' + no);
+      hataSayfasi(res, dil, 502, t(dil, 'err_pay'));
+      return;
+    }
+    odemeyeGonder(res, no, r.odeme.id, adres);
+    return;
+  }
   // Istemci uretimi idem belirteci (16-64 [A-Za-z0-9-]) Idempotency-Key olur; yoksa 'et-<siparis no>'.
   const { kod, veri: odeme } = await mollie('POST', 'payments', {
     amount: { currency: 'EUR', value: tam ? f.toplamStr : f.kaporaStr },
@@ -173,14 +187,19 @@ module.exports = sarmala('create', async function handler(req, res, ctx) {
     hataSayfasi(res, dil, 502, t(dil, 'err_pay'));
     return;
   }
-  kayit('bilgi', 'create: odeme olusturuldu ' + no + ' ' + odeme.id);
+  odemeyeGonder(res, no, odeme.id, checkout);
+});
+
+function odemeyeGonder(res, no, odemeId, checkout) {
+  const c = cfg();
+  kayit('bilgi', 'create: odeme olusturuldu ' + no + ' ' + odemeId);
 
   // ---- et_p cerezi: <odemeId>.<HMAC(secret, odemeId)> — success.js durumu cerezle canli sorar
-  const cerez = odemeCerezDegeri(odeme.id);
+  const cerez = odemeCerezDegeri(odemeId);
   if (cerez) {
     cerezEkle(res, cerezYaz('et_p', cerez, { maxAge: 7200, httpOnly: true, secure: c.siteHttps, sameSite: 'Lax', path: '/' }));
   }
 
   // ---- checkout'a 303
   yanitYonlendir(res, 303, checkout);
-});
+}

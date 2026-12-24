@@ -17,6 +17,7 @@ const {
 } = require('./_lib/guvenlik');
 const { siparisOdemeleri } = require('./_lib/mollie');
 const { metadataDanSiparis } = require('./_lib/siparis');
+const { sumupAktif } = require('./_lib/sumup');
 const { kayit } = require('./_lib/log');
 
 const PANEL_ADRESI = '/pay/orders.php';
@@ -227,6 +228,14 @@ module.exports = sarmala('orders', async function handler(req, res, ctx) {
   // ---- oturum yoksa giris formu
   if (!oturumVarMi(req)) {
     yanitHtml(res, 200, girisFormu(''));
+    return;
+  }
+
+  // ---- SumUp'ta checkout listeleme ucu yok: is emirleri e-postada, odemeler SumUp panelinde
+  if (sumupAktif()) {
+    yanitHtml(res, 200, miniSayfa('tr', 'Rezervasyonlar',
+      '<p>Ödemeler SumUp ile alınıyor. Rezervasyon ayrıntıları şirket e-postanıza gelir; ödemeleri SumUp panelinde görebilirsiniz.</p>' +
+      '<div class="btnler"><a class="btn" href="https://me.sumup.com" rel="noopener">SumUp paneli</a></div>'));
     return;
   }
 

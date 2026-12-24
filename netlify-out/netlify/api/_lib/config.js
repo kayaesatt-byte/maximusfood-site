@@ -3,6 +3,8 @@
 // EUROPA TAXI — yapilandirma. YALNIZ ortam degiskenlerinden okunur.
 //
 //   MOLLIE_API_KEY        Mollie API anahtari (test_... / live_...)
+//   SUMUP_API_KEY         SumUp gizli API anahtari   } ikisi de doluysa odeme Mollie yerine
+//   SUMUP_MERCHANT_CODE   SumUp isyeri kodu (M...)   } SumUp ile alinir (_lib/sumup.js)
 //   SITE_URL              varsayilan https://europetaxi24.be
 //   COMPANY_EMAIL         is emirlerinin gidecegi adres
 //   MAIL_FROM             gonderen adres (Brevo'da dogrulanmis olmali)
@@ -24,6 +26,7 @@ const { birKez } = require('./log');
 const VARSAYILAN = {
   siteUrl: 'https://europetaxi24.be',
   mollieBase: 'https://api.mollie.com/v2',
+  sumupBase: 'https://api.sumup.com',
   brevoBase: 'https://api.brevo.com/v3',
   googleBase: 'https://maps.googleapis.com',
 };
@@ -114,6 +117,8 @@ function cfg() {
   try { siteHost = new URL(site).host.toLowerCase(); } catch (_) { /* yok */ }
   return {
     mollieKey,
+    sumupKey: envMetin('SUMUP_API_KEY'),
+    sumupMerchant: envMetin('SUMUP_MERCHANT_CODE'),
     siteUrl: site,
     siteHost,
     siteHttps: site.startsWith('https://'),
@@ -126,6 +131,7 @@ function cfg() {
     signingDerived: imza.turetilmis,
     tolerancePct: tolerans(),
     mollieBase: tabanUrl('MOLLIE_API_BASE', VARSAYILAN.mollieBase),
+    sumupBase: tabanUrl('SUMUP_API_BASE', VARSAYILAN.sumupBase),
     brevoBase: tabanUrl('BREVO_API_BASE', VARSAYILAN.brevoBase),
     googleBase: tabanUrl('GOOGLE_API_BASE', VARSAYILAN.googleBase),
     methods: ODEME_YONTEMLERI.slice(),

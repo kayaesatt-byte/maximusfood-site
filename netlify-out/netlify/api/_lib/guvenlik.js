@@ -203,7 +203,7 @@ function odemeCerezindenId(deger) {
   if (nokta < 1) return null;
   const id = deger.slice(0, nokta);
   const imza = deger.slice(nokta + 1);
-  if (!/^tr_[A-Za-z0-9]+$/.test(id) || !/^[0-9a-f]{64}$/.test(imza)) return null;
+  if (!/^(tr_[A-Za-z0-9]+|[0-9a-fA-F-]{36})$/.test(id) || !/^[0-9a-f]{64}$/.test(imza)) return null;
   return zamanSabitEsit(imza, hmacHex(s, id)) ? id : null;
 }
 

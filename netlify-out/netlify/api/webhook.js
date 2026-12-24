@@ -1,6 +1,7 @@
 'use strict';
 // ============================================================
-// EUROPA TAXI — Mollie webhook'u (POST /pay/webhook.php -> /api/webhook)
+// EUROPA TAXI — odeme webhook'u (POST /pay/webhook.php -> /api/webhook)
+// SumUp: JSON {event_type, id} + adreste sifreli siparis (?s=); asagidaki kontroller ortaktir.
 // Mollie durum degisince buraya `id=tr_...` gonderir. POST verisine GUVENILMEZ:
 // durum ve tutar her zaman Mollie API'sinden dogrulanir.
 //
@@ -17,6 +18,7 @@
 
 const { formCoz, govdeOku, sarmala } = require('./_lib/guvenlik');
 const { odemeGetir, mollie, ODEME_ID } = require('./_lib/mollie');
+const { sumupAktif, sumupGetir, sumupIsaretle, adrestenBelirtec, CHECKOUT_ID } = require('./_lib/sumup');
 const { metadataDanSiparis } = require('./_lib/siparis');
 const { epostaGonder, musteriEpostaHtml, sirketEpostaMetni } = require('./_lib/mail');
 const { whatsappAktif, whatsappGonder } = require('./_lib/wa');
@@ -67,17 +69,25 @@ module.exports = sarmala('webhook', async function handler(req, res, ctx) {
     if (e && e.kod === 413) { yanitMetin(res, 413, 'govde cok buyuk', { Connection: 'close' }); return; }
     throw e;
   }
-  const odemeId = String(formCoz(govde).ilk('id') || '');
+  const sumupIle = sumupAktif();
+  let odemeId;
+  if (sumupIle) {
+    try { odemeId = String(JSON.parse(String(govde)).id || ''); } catch (_) { odemeId = ''; }
+  } else {
+    odemeId = String(formCoz(govde).ilk('id') || '');
+  }
 
   // Mollie'yi tekrar denemeye zorlama: gecersiz id -> 200
-  if (!ODEME_ID.test(odemeId)) {
+  if (!(sumupIle ? CHECKOUT_ID : ODEME_ID).test(odemeId)) {
     yanitMetin(res, 200, 'gecersiz istek');
     return;
   }
 
   await kilitli(odemeId, async () => {
     // ---- durumu Mollie'den DOGRULA (POST'a guvenme)
-    const { kod, veri: odeme } = await odemeGetir(odemeId);
+    const { kod, veri: odeme } = sumupIle
+      ? await sumupGetir(odemeId, adrestenBelirtec(req.url))
+      : await odemeGetir(odemeId);
     if (kod === 404) {
       kayit('uyari', 'webhook: Mollie odemeyi bilmiyor ' + odemeId);
       yanitMetin(res, 200, 'odeme yok');
@@ -185,7 +195,9 @@ module.exports = sarmala('webhook', async function handler(req, res, ctx) {
 
     // ---- Mollie'de kalici isaret (best-effort): sonraki webhook'lar (baska orneklerde de) tekrar gondermez
     const yeniMeta = Object.assign({}, odeme.metadata, { m: 1 });
-    const guncelle = await mollie('PATCH', 'payments/' + odemeId, { metadata: yeniMeta });
+    const guncelle = sumupIle
+      ? await sumupIsaretle(odemeId, s.no)
+      : await mollie('PATCH', 'payments/' + odemeId, { metadata: yeniMeta });
     if (guncelle.kod !== 200) {
       kayit('uyari', 'webhook: ' + s.no + ' m:1 isareti yazilamadi (HTTP ' + guncelle.kod + '); yalniz surec hafizasi/paidAt penceresi korur');
     }
