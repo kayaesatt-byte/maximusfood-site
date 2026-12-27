@@ -459,6 +459,7 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 .alt-grup ul{display:grid;gap:12px;padding:0 0 20px}
 .alt-grup a{color:#D8D2C4;text-decoration:none}
 .alt-grup a:hover{color:#fff;text-decoration:underline}
+.alt-adres{color:#D8D2C4;line-height:1.5}
 .haklar{max-width:1240px;margin:8px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:.82rem;color:#B8B2A4}
 .haklar .adres-notu{color:#B8B2A4}
 
