@@ -77,6 +77,11 @@ async function sumup(yontem, yol, govde) {
     const r = await fetch(c.sumupBase + '/v0.1/checkouts' + yol, ayar);
     let veri = {};
     try { veri = JSON.parse(await r.text()) || {}; } catch (_) { /* JSON degil */ }
+    if (r.status >= 400) {
+      // yalniz SumUp'in hata kodu (kisisel veri/anahtar icermez)
+      const hk = String(veri.error_code || veri.error_message || veri.title || '').replace(/[^A-Za-z0-9_ .-]/g, '').slice(0, 60);
+      kayit('uyari', 'SumUp HTTP ' + r.status + ' (' + yontem + ') ' + hk);
+    }
     return { kod: r.status, veri };
   } catch (e) {
     kayit('uyari', 'SumUp ag hatasi (' + yontem + '): ' + (e && (e.name || e.code)));
