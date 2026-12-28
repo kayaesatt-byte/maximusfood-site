@@ -36,7 +36,7 @@ async function odemeBul(req, siparisNo) {
 
   const cerezId = odemeCerezindenId(cerezOku(req).et_p);
   if (cerezId) {
-    const { kod, veri } = await (sumupIle ? sumupGetir : odemeGetir)(cerezId);
+    const { kod, veri } = await (sumupIle ? sumupGetir(cerezId, cerezOku(req).et_s) : odemeGetir(cerezId));
     if (kod === 200 && veri.metadata && veri.metadata.n === siparisNo) return veri;
     if (kod !== 200 && kod !== 404) mollieUlasilamadi = true;
   }

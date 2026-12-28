@@ -7,5 +7,5 @@
 window.EUROPA_CONFIG = {
   googleMapsKey: "AIzaSyB4OdXkv2NGfPG1YJPgPaYTjB6U06f5DlQ",   // ornek: "AIzaSy..."
   /* false: online odeme KAPALI, "Online ode" yerine "WhatsApp ile rezervasyon" (Mollie hesabi kapatildi). Yeni odeme saglayicisi calisinca true yapin. */
-  onlineOdeme: false
+  onlineOdeme: true
 };

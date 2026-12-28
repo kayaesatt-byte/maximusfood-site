@@ -164,6 +164,8 @@ module.exports = sarmala('create', async function handler(req, res, ctx) {
       hataSayfasi(res, dil, 502, t(dil, 'err_pay'));
       return;
     }
+    // success.js SumUp yanitindaki return_url'e bagli kalmasin: ayni sifreli belirtec cerezde de durur
+    cerezEkle(res, cerezYaz('et_s', r.belirtec, { maxAge: 7200, httpOnly: true, secure: c.siteHttps, sameSite: 'Lax', path: '/pay/' }));
     odemeyeGonder(res, no, r.odeme.id, adres);
     return;
   }

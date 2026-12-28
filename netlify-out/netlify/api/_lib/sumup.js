@@ -125,7 +125,7 @@ async function sumupOlustur({ no, tutar, metadata, site, dil }) {
     hosted_checkout: { enabled: true },
   });
   if (kod !== 201 || !CHECKOUT_ID.test(String(veri.id))) return { kod, odeme: null, checkoutUrl: null };
-  return { kod, odeme: odemeBicimi(veri, metadata), checkoutUrl: veri.hosted_checkout_url };
+  return { kod, odeme: odemeBicimi(veri, metadata), checkoutUrl: veri.hosted_checkout_url, belirtec: s };
 }
 
 /** belirtec verilmezse checkout'un kendi return_url'inden okunur. */

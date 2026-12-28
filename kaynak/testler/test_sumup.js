@@ -58,7 +58,7 @@ sv.listen(0, '127.0.0.1', async () => {
   ok(a.amount === Math.round(toplam * 20) / 100 && typeof sonIstek.amount === 'number', 'kapora %20: ' + a.amount);
   ok(a.currency === 'EUR' && a.merchant_code === 'MTEST1' && a.hosted_checkout.enabled === true, 'istek alanlari');
   ok(!/demo|Demo|3247/.test(a.return_url + Buffer.from(belirtec(a), 'base64url').toString('latin1')), 'adreste kisisel veri okunamaz');
-  const cerez = String([].concat(y.h['set-cookie'])[0]).split(';')[0];
+  const cerez = [].concat(y.h['set-cookie']).map((x) => String(x).split(';')[0]).join('; ');
   const don = (c, bas) => cagir('success', 'GET', '/pay/success.php?order=' + c.checkout_reference + '&dil=fr', null, bas);
 
   y = await don(a, { cookie: cerez }); ok(y.kod === 200 && /refresh/i.test(y.b + JSON.stringify(y.h)), 'beklerken isleniyor sayfasi');
@@ -82,6 +82,7 @@ sv.listen(0, '127.0.0.1', async () => {
   y = await don(a, {}); ok(/confirm/i.test(y.b) && !/refresh/i.test(y.b), 'odendi sayfasi (cerezsiz arama)');
   returnGizle = true; ode(b);
   y = await bildir(b.id, belirtec(b)); ok(mailler.length === 4, 'yanitta return_url olmasa da e-posta gider'); returnGizle = false;
+  returnGizle = true; y = await don(a, { cookie: cerez }); ok(/confirm/i.test(y.b) && !/refresh/i.test(y.b), 'return_url donmese de odendi sayfasi'); returnGizle = false;
   await olustur({}); const c = son(); ode(c); c.transactions[0].status = 'REFUNDED';
   await bildir(c.id, belirtec(c)); ok(mailler.length === 4, 'iade edilende e-posta yok');
   c.status = 'FAILED'; y = await don(c, {}); ok(y.kod === 200 && /wa\.me/.test(y.b), 'basarisiz sayfasi');
