@@ -217,10 +217,12 @@ function attachGoogle(){
   $("f-varis").removeAttribute("list");
   oneriKur($("f-alis"), "alis");
   oneriKur($("f-varis"), "varis");
+  gCoz.alis(); gCoz.varis();   /* Google acilmadan once doldurulmus adresler */
 }
 
 /* Adres onerileri: Places API (New) AutocompleteSuggestion + kendi acilir listemiz (eski Autocomplete widget'i kapali) */
 var gOturum = null;
+var gCoz = {};                            // rol -> yazilip secilmemis adresi Google ile tanima
 var gAnahtar = { alis: "", varis: "" };   // secilen yerin ilk parcasi (sokak/sehir adi): numara eklenince secim korunsun
 function gSecimKorunur(rol, deger){
   var an = gAnahtar[rol];
@@ -307,7 +309,31 @@ function oneriKur(girdi, rol){
     else if (ev.key === "Escape"){ gizle(); }
     else if (ev.key === "Enter" && aktif >= 0){ ev.preventDefault(); liste.children[aktif].dispatchEvent(new Event("pointerdown", { cancelable: true })); }
   });
-  girdi.addEventListener("blur", function(){ setTimeout(gizle, 150); });
+  /* Otomatik doldurma / listeden secmeden gecme: tek ve tam eslesen oneri varsa onu sec, birden fazlaysa listeyi goster */
+  function sadelestir(m){ return m.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function coz(){
+    var v = girdi.value.trim();
+    if (v.length < 5 || gSecim[rol] || ESLESME[normalize(v)]) return;
+    clearTimeout(zamanlayici);
+    var bu = ++sira;
+    var kelimeler = sadelestir(v).split(/[^a-z0-9]+/).filter(Boolean);
+    google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+      input: v, includedRegionCodes: ["be", "de", "fr", "lu", "nl"], language: DIL
+    }).then(function(r){
+      if (bu !== sira || girdi.value.trim() !== v || gSecim[rol]) return;
+      var oneriler = (r.suggestions || []).filter(function(o){ return o.placePrediction; });
+      var uyan = oneriler.filter(function(o){
+        var parca = sadelestir(o.placePrediction.text.toString()).split(/[^a-z0-9]+/);
+        return kelimeler.every(function(k){ return parca.indexOf(k) !== -1; });
+      });
+      if (uyan.length === 1) sec(uyan[0].placePrediction);
+      else if (!yerBul(v)) ciz(uyan.length ? uyan : oneriler);
+    }).catch(function(){});
+  }
+  gCoz[rol] = coz;
+  girdi.addEventListener("blur", function(){ setTimeout(function(){ gizle(); coz(); }, 150); });
+  girdi.addEventListener("change", function(){ if (document.activeElement !== girdi) coz(); });
+  document.addEventListener("pointerdown", function(ev){ if (!kutu.contains(ev.target)) gizle(); });
 }
 
 /* Bir ucun konumu: Google'dan secilmisse o; degilse dahili listedeki taninan yer (mesela havalimani karti) */

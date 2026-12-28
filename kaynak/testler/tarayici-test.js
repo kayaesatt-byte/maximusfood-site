@@ -396,6 +396,15 @@ function kontrol(kosul, mesaj){ if (!kosul) hatalar.push(mesaj); }
   kontrol((await g3.textContent('#p-fiyat')).includes('147,50'), 'Google mesafesi (56 km) fiyata yansimali: 147,50');
   kontrol((await g3.textContent('#p-mesafe')).trim() === '56 km', 'Google mesafesi 56 km gorunmeli');
   kontrol((await g3.textContent('#p-durum')).includes('Google'), 'Google durum satiri gorunmeli');
+  /* otomatik doldurma: listeden secilmeden yazilan tam adres kendiliginden taninir */
+  await g3.fill('#f-alis', ''); await g3.waitForTimeout(500);
+  await g3.fill('#f-alis', 'rue de la loi 16'); await g3.locator('#f-alis').blur(); await g3.waitForTimeout(1100);
+  kontrol((await g3.inputValue('#f-alis')) === 'Rue de la Loi 16, 1000 Bruxelles', 'Otomatik doldurulan adres taninmali: ' + await g3.inputValue('#f-alis'));
+  kontrol((await g3.textContent('#p-fiyat')).includes('147,50'), 'Otomatik taninan adresle fiyat cikmali');
+  kontrol(await g3.locator('.gm-oneri:not([hidden])').count() === 0, 'Tanindiktan sonra oneri listesi kapali olmali');
+  /* numara uymuyorsa tahmin edilmez, liste gosterilir */
+  await g3.fill('#f-alis', 'rue de la loi 99'); await g3.locator('#f-alis').blur(); await g3.waitForTimeout(900);
+  kontrol((await g3.inputValue('#f-alis')) === 'rue de la loi 99' && await g3.locator('.gm-oneri:not([hidden]) li').count() === 1, 'Uymayan numarada adres degistirilmemeli, liste gosterilmeli');
   kontrol(g3h.length === 0, 'Google mutlu yol konsol hatasi: ' + JSON.stringify(g3h));
   await g3.close();
 

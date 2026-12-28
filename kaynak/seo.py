@@ -41,7 +41,7 @@ ADRES_BOLGE = "Vlaams-Brabant"   # PostalAddress.addressRegion (Zaventem bu ilde
 # listeyi daralt veya bos birak (bos: availableLanguage, knowsLanguage, Preferred-Languages yazilmaz).
 ILETISIM_DILLERI = ("fr", "nl", "en", "tr")
 
-ODEME_YONTEMLERI = "Bancontact, Credit card, Apple Pay, Cash"   # cevrimici kapora + kalan soforde (nakit/kart)
+ODEME_YONTEMLERI = "Credit card, Debit card, Apple Pay, Google Pay, Cash"   # cevrimici kapora + kalan soforde (nakit/kart)
 FIYAT_ARALIGI = "€€"
 
 OG_GORSEL_YOL = "/assets/og.jpg"
@@ -707,7 +707,7 @@ def llms_txt(ctx):
     L.append("- The price shown at booking is final. There is no night or weekend surcharge.")
     L.append(f"- Airport flat rate: for airports a fixed airport price is also offered; today's price can be "
              f"requested on WhatsApp ({isl['whatsapp']}).")
-    L.append(f"- Deposit: {pct}% is paid online at booking (Bancontact, credit card or Apple Pay, processed by "
+    L.append(f"- Deposit: {pct}% is paid online at booking (credit card, Apple Pay or Google Pay, processed by "
              f"a licensed payment provider). The balance is paid to the driver, in cash or by card.")
     L.append(f"- Example prices from the formula (distance in road km, prices in EUR, deposit {pct}%):")
     L.append("")

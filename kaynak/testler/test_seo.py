@@ -459,7 +459,7 @@ for d in DILLER:
     kontrol(isl["geo"]["latitude"] == seo.KOORDINAT[0] and isl["geo"]["longitude"] == seo.KOORDINAT[1],
             f"[{d}] geo seo.KOORDINAT ile ayni olmali")
     kontrol(isl["currenciesAccepted"] == "EUR", f"[{d}] currenciesAccepted")
-    for y in ("Bancontact", "Credit card", "Apple Pay"):
+    for y in ("Credit card", "Apple Pay", "Google Pay"):
         kontrol(y in isl["paymentAccepted"], f"[{d}] paymentAccepted '{y}' icermeli")
     kontrol(bool(isl.get("priceRange")), f"[{d}] priceRange")
     kontrol(isl["parentOrganization"] == {"@id": org["@id"]} and isl["logo"] == {"@id": ALAN + "/#logo"},
@@ -649,7 +649,7 @@ for d in DILLER:
     kontrol(ALAN + strings[d]["dil_yol"] in LLMS_FULL, f"llms-full.txt {d} URL'si eksik")
 for parca in ("€15", "€2.50", "€3", "per kilometre", isletme["telefon"], isletme["eposta"], isletme["adres"],
               isletme["kdv"], isletme["unvan"], isletme["whatsapp"], "24/7", f"Last updated: {BUGUN}",
-              "60 minutes", "15 minutes", "€0.50", "24 hours", "Bancontact", "Apple Pay", "20%",
+              "60 minutes", "15 minutes", "€0.50", "24 hours", "Google Pay", "Apple Pay", "20%",
               "Tesla Model 3", "Kia PV5", ALAN + "/llms-full.txt", ALAN + "/sitemap.xml"):
     kontrol(parca in LLMS, f"llms.txt '{parca}' icermeli")
 kontrol(len(LLMS.encode("utf-8")) <= 20 * 1024, f"llms.txt {len(LLMS.encode('utf-8'))} bayt > 20KB")
